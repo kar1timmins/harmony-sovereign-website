@@ -7,103 +7,113 @@ function InteractiveCliWizard($$renderer, $$props) {
   let { embedded = false } = $$props;
   let machine = "host";
   let step = 1;
-  let binaryName = "ai-swarm";
-  const steps = [
+  let binaryName = "./ai-swarm";
+  let shellPrompt = derived(() => `$ ${binaryName}`);
+  let steps = derived(() => [
     {
       id: 1,
-      label: "1. Launch & Auto-Scan",
-      hostTitle: "Run with zero flags to scan your machine",
-      hostExplain: "The binary detects CPU cores, free RAM, and discrete GPUs automatically—keeping 2 GB RAM and 350 MB VRAM free for your desktop.",
+      label: "1. Launch & Hardware Scan",
+      hostTitle: "Run the binary with zero flags to scan your machine",
+      hostExplain: "Run ./ai-swarm (after chmod +x ai-swarm) on macOS/Linux, or .\\ai-swarm.exe in PowerShell. It detects CPU cores, free RAM, and GPUs while reserving 350 MB VRAM for display.",
       hostTerminal: [
-        "$ ai-swarm",
+        shellPrompt(),
         "  [NODE-0] ━━▶ [GATEWAY] ━━▶ [NODE-1]   (750ms · NO_COLOR supported)",
-        "  Hardware scan complete:",
-        "  • CPU: 8 cores · RAM: 16.0 GB free",
-        "  • GPU: NVIDIA GTX 1070 (8.0 GB VRAM · 350 MB display reserve)",
-        "  • Saved profile: none (starting guided setup)"
+        "=== Detected Hardware ===",
+        "CPU: 8 cores | RAM: 16384 MB free / 16384 MB total",
+        "GPUs: NVIDIA GeForce GTX 1070 (8192 MB total, 7842 MB usable)"
       ],
-      joinTitle: "Launch on a second laptop or desktop on the same Wi-Fi",
-      joinExplain: "Download the same binary on Machine 2 and run it with zero arguments. It scans its own RAM and GPU before asking to join.",
+      joinTitle: "Launch on a second machine on the same Wi-Fi",
+      joinExplain: "Run the same binary with zero flags on Machine 2. It prints its detected hardware before asking whether to create or join a swarm.",
       joinTerminal: [
-        "$ ai-swarm",
+        shellPrompt(),
         "  [NODE-0] ━━▶ [GATEWAY] ━━▶ [NODE-1]",
-        "  Hardware scan complete:",
-        "  • CPU: 10 cores · RAM: 24.0 GB free",
-        "  • GPU: Apple Silicon Unified Memory",
-        "  • LAN discovery ready on UDP :7777"
+        "=== Detected Hardware ===",
+        "CPU: 10 cores | RAM: 24576 MB free / 24576 MB total",
+        "GPUs: Apple Silicon Unified Memory"
       ]
     },
     {
       id: 2,
-      label: "2. Role & LAN Pairing",
-      hostTitle: "Create your local swarm & copy the pairing link",
-      hostExplain: "Machine 1 generates ~/.ai-swarm/identity.key and cluster.secret, binds UDP 0.0.0.0:7777 (auto-stepping to 7778+ if busy), and prints a one-line join URI.",
+      label: "2. [Step 1/3] Swarm Role",
+      hostTitle: "Create a new Swarm (Gateway + Worker)",
+      hostExplain: "Choose [1] to generate ~/.ai-swarm/identity.key and cluster.secret, bind UDP 0.0.0.0:7777 (auto-incrementing to 7778+ if busy), and act as the local gateway.",
       hostTerminal: [
-        "? Select node role:",
-        "  > [1] Start a new swarm (Gateway + Worker)",
-        "    [2] Join an existing swarm (Worker only)",
-        "  ✓ Generated ~/.ai-swarm/identity.key & cluster.secret",
-        "  ✓ Listening QUIC mTLS on 0.0.0.0:7777",
-        "  Share this link with Machine 2:",
-        "  swarm://7f9a4c...81e2@192.168.1.42:7777?token=9b4e10a7c3f8"
+        "[Step 1/3] Swarm Role",
+        "  [1] Create a new Swarm (Gateway + Worker)  [default]",
+        "  [2] Join an existing Swarm (Worker only)",
+        "Select role [1/2] (default: 1) > 1",
+        "  ✓ Generated ~/.ai-swarm/identity.key & cluster.secret"
       ],
-      joinTitle: "Paste the pairing link from Machine 1",
-      joinExplain: "Choose Worker only and paste the swarm:// link. Machine 2 pins Machine 1’s certificate hash automatically—no CA or manual config files needed.",
+      joinTitle: "Join an existing Swarm with the swarm:// URI",
+      joinExplain: "Choose [2] Worker only and paste the swarm:// URI printed by Machine 1. Machine 2 pins the host certificate hash automatically.",
       joinTerminal: [
-        "? Select node role:",
-        "    [1] Start a new swarm (Gateway + Worker)",
-        "  > [2] Join an existing swarm (Worker only)",
-        "? Paste swarm:// pairing link:",
-        "  > swarm://7f9a4c...81e2@192.168.1.42:7777?token=9b4e10a7c3f8",
+        "[Step 1/3] Swarm Role",
+        "  [1] Create a new Swarm (Gateway + Worker)  [default]",
+        "  [2] Join an existing Swarm (Worker only)",
+        "Select role [1/2] (default: 1) > 2",
+        "Paste swarm://<PEER_ID>@<HOST>:<PORT>?token=<SECRET> (or PEER_ID@HOST:PORT) > swarm://7f9a4c...81e2@192.168.1.42:7777?token=9b4e10a7c3f8",
         "  ✓ Pinned PeerId 7f9a4c...81e2 · QUIC mTLS handshake OK"
       ]
     },
     {
       id: 3,
-      label: "3. Model, Slice & Preset",
-      hostTitle: "Choose your model, layer slice & Balanced preset",
-      hostExplain: "Point to a local model folder (tokenizer.json is resolved automatically) or enter a Hugging Face repo ID. Future launches reload ~/.ai-swarm/config.toml with one [Enter] key.",
+      label: "3. [Step 2–3/3] Model & Preset",
+      hostTitle: "Pick model weights, layer slice & resource allocation",
+      hostExplain: "Point to a local model folder (auto-resolving tokenizer.json) or Hugging Face repo, choose auto layers, and select [1] Balanced (50% RAM / 80% VRAM). Saved to ~/.ai-swarm/config.toml.",
       hostTerminal: [
-        "? Local model folder or HF repo ID:",
-        "  > ./models/qwen_2_5_14b  (auto-detected tokenizer.json)",
-        "? Layer assignment:",
-        "  > [1] auto (memory-sized slice, e.g. 0-24)",
-        "? Resource donation preset:",
-        "  > [1] Balanced (50% RAM / 80% VRAM)",
-        "  ✓ Saved ~/.ai-swarm/config.toml  ([Enter] to reuse next time)"
+        "[Step 2/3] Model Weights & Layer Slice",
+        "  [1] Local model directory or file (Safetensors / GGUF)",
+        "  [2] Download from Hugging Face  [default]",
+        "Select model source [1/2] (default: 2) > 1",
+        "Path to local model directory or .safetensors/.gguf file > ./models/qwen_2_5_14b",
+        "  Layer Slice Assignment:",
+        "    [1] auto (auto-assign & live-split across nodes)  [default]",
+        "    [2] Custom layer range (e.g. 0-14 or 14-28)",
+        "Select layers [1/2] (default: 1) > 1",
+        "[Step 3/3] Resource Allocation",
+        "  [1] Balanced (8.0 GB RAM, 6.1 GB VRAM)  [default]",
+        "  [2] Maximum  (12.0 GB RAM, 6.9 GB VRAM)",
+        "  [3] Custom GB limits",
+        "Select allocation [1-3] (default: 1) > 1"
       ],
-      joinTitle: "Auto-claim the remaining layers on Machine 2",
-      joinExplain: "Machine 2 asks the host for the uncovered layers, downloads or loads only its half of the weights, and saves its own config.toml.",
+      joinTitle: "Auto-claim uncovered layers & save config.toml",
+      joinExplain: "Machine 2 selects auto layers to claim the remaining slice from Machine 1, picks Balanced allocation, and saves ~/.ai-swarm/config.toml.",
       joinTerminal: [
-        "? Layer assignment:",
-        "  > [1] auto (claims remaining uncovered slice 24-48)",
-        "? Resource donation preset:",
-        "  > [1] Balanced (50% RAM / 80% VRAM)",
-        "  ✓ Assigned layer range [24..48) · TurboQuant KV enabled",
-        "  ✓ Saved ~/.ai-swarm/config.toml"
+        "[Step 2/3] Model Weights & Layer Slice",
+        "Select model source [1/2] (default: 2) > 1",
+        "Path to local model directory or .safetensors/.gguf file > ./models/qwen_2_5_14b",
+        "Select layers [1/2] (default: 1) > 1",
+        "[Step 3/3] Resource Allocation",
+        "  [1] Balanced (12.0 GB RAM, 0.0 GB VRAM)  [default]",
+        "  [2] Maximum  (18.0 GB RAM, 0.0 GB VRAM)",
+        "  [3] Custom GB limits",
+        "Select allocation [1-3] (default: 1) > 1"
       ]
     },
     {
       id: 4,
-      label: "4. Dashboard + Add Machine 2",
-      hostTitle: "Gateway health check passes & opens the dashboard",
-      hostExplain: "Once /healthz responds, the wizard opens http://127.0.0.1:8787/dashboard (--open). Add Machine 2 at any time—the cluster rebalances automatically.",
+      label: "4. AI Swarm Ready",
+      hostTitle: "Dashboard opens & Join URI is ready for Machine 2",
+      hostExplain: "Once /healthz is ready, AI Swarm opens http://127.0.0.1:8787/dashboard (--open) and prints the Join URI. Future runs press [Enter] to reload config.toml.",
       hostTerminal: [
-        "  ✓ Waiting for /healthz on 127.0.0.1:8787 ... ready (180ms)",
-        "  ✓ Opening http://127.0.0.1:8787/dashboard",
-        "  • Pipeline coverage: [0..24) on Machine 1 (awaiting or pooled)",
-        "  • OpenAI API ready: http://127.0.0.1:8787/v1/chat/completions"
+        "=== AI Swarm Ready ===",
+        "Dashboard: http://127.0.0.1:8787/dashboard",
+        "QUIC Mesh: 0.0.0.0:7777",
+        "Join URI:  swarm://7f9a4c...81e2@192.168.1.42:7777?token=9b4e10a7c3f8",
+        `Next node: run \`${binaryName}\` on another terminal/machine and choose [2] Join an existing Swarm.`
       ],
-      joinTitle: "Both machines pooled—full pipeline live on your LAN",
-      joinExplain: "Machine 2 streams activations over encrypted QUIC to Machine 1. Your work laptop now runs a larger model locally at $0/mo.",
+      joinTitle: "Both machines pooled—full pipeline live on LAN",
+      joinExplain: "Machine 2 connects over QUIC mTLS, hosts its assigned slice, and pools memory with Machine 1 at $0/mo cloud spend.",
       joinTerminal: [
+        "=== AI Swarm Ready ===",
+        "Dashboard: http://127.0.0.1:8787/dashboard",
+        "QUIC Mesh: 0.0.0.0:7778",
         "  ✓ Connected to Gateway 192.168.1.42:7777 (RTT 0.8ms)",
-        "  ✓ Full pipeline covered: [0..24) Machine 1 + [24..48) Machine 2",
-        "  ✓ Ready for chat, local docs RAG & MCP clients"
+        "  ✓ Full pipeline covered across Machine 1 + Machine 2"
       ]
     }
-  ];
-  let activeSpec = derived(() => steps.find((s) => s.id === step) ?? steps[0]);
+  ]);
+  let activeSpec = derived(() => steps().find((s) => s.id === step) ?? steps()[0]);
   $$renderer.push(`<section${attr("id", embedded ? void 0 : "cli-wizard")}${attr("aria-labelledby", embedded ? void 0 : "wizard-heading")}${attr_class("svelte-1x9zwm7", void 0, { "section-block": !embedded, "embedded-wizard": embedded })}><div${attr_class("", void 0, { "container": !embedded })}>`);
   if (!embedded) {
     $$renderer.push(`<!--[0--><div class="section-header svelte-1x9zwm7"><h2 id="wizard-heading" class="svelte-1x9zwm7">Zero-flag terminal setup for everyday users</h2> <p class="section-lead svelte-1x9zwm7">Download the binary and run it with no arguments. Click through the 4-step guided
@@ -111,8 +121,8 @@ function InteractiveCliWizard($$renderer, $$props) {
   } else {
     $$renderer.push("<!--[-1-->");
   }
-  $$renderer.push(`<!--]--> <div class="wizard-shell svelte-1x9zwm7"><div class="wizard-topbar svelte-1x9zwm7"><div class="machine-switch svelte-1x9zwm7" role="tablist" aria-label="Wizard machine view"><button type="button" role="tab"${attr("aria-selected", machine === "host")}${attr_class("machine-btn svelte-1x9zwm7", void 0, { "active": machine === "host" })}>Machine 1 (Host)</button> <button type="button" role="tab"${attr("aria-selected", machine === "join")}${attr_class("machine-btn svelte-1x9zwm7", void 0, { "active": machine === "join" })}>Machine 2 (Join)</button></div> <div class="launch-copy-group svelte-1x9zwm7"><div class="os-toggle mono svelte-1x9zwm7" role="group" aria-label="Binary filename"><button type="button"${attr_class("os-btn svelte-1x9zwm7", void 0, { "active": binaryName === "ai-swarm" })}>macOS / Linux</button> <button type="button"${attr_class("os-btn svelte-1x9zwm7", void 0, { "active": binaryName === "ai-swarm.exe" })}>Windows</button></div> <button type="button" class="copy-cmd-btn mono svelte-1x9zwm7"${attr("aria-label", `Copy ${stringify(binaryName)} launch command`)}><span>$ ${escape_html(binaryName)}</span> <span class="copy-pill svelte-1x9zwm7">${escape_html("Copy Command")}</span></button></div></div> <div class="step-tabs svelte-1x9zwm7" role="tablist" aria-label="CLI wizard stages"><!--[-->`);
-  const each_array = ensure_array_like(steps);
+  $$renderer.push(`<!--]--> <div class="wizard-shell svelte-1x9zwm7"><div class="wizard-topbar svelte-1x9zwm7"><div class="machine-switch svelte-1x9zwm7" role="tablist" aria-label="Wizard machine view"><button type="button" role="tab"${attr("aria-selected", machine === "host")}${attr_class("machine-btn svelte-1x9zwm7", void 0, { "active": machine === "host" })}>Machine 1 (Host)</button> <button type="button" role="tab"${attr("aria-selected", machine === "join")}${attr_class("machine-btn svelte-1x9zwm7", void 0, { "active": machine === "join" })}>Machine 2 (Join)</button></div> <div class="launch-copy-group svelte-1x9zwm7"><div class="os-toggle mono svelte-1x9zwm7" role="group" aria-label="Executable path"><button type="button"${attr_class("os-btn svelte-1x9zwm7", void 0, { "active": binaryName === "./ai-swarm" })}>macOS / Linux</button> <button type="button"${attr_class("os-btn svelte-1x9zwm7", void 0, { "active": binaryName === ".\\ai-swarm.exe" })}>Windows</button> <button type="button"${attr_class("os-btn svelte-1x9zwm7", void 0, { "active": binaryName === ".\\target\\release\\ai-swarm.exe" })}>Source Build</button></div> <button type="button" class="copy-cmd-btn mono svelte-1x9zwm7"${attr("aria-label", `Copy ${stringify(binaryName)} launch command`)}><span>${escape_html(shellPrompt())}</span> <span class="copy-pill svelte-1x9zwm7">${escape_html("Copy Command")}</span></button></div></div> <div class="step-tabs svelte-1x9zwm7" role="tablist" aria-label="CLI wizard stages"><!--[-->`);
+  const each_array = ensure_array_like(steps());
   for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
     let item = each_array[$$index];
     $$renderer.push(`<button type="button" role="tab"${attr("aria-selected", step === item.id)}${attr_class("wiz-tab svelte-1x9zwm7", void 0, { "active": step === item.id })}>${escape_html(item.label)}</button>`);
@@ -128,9 +138,9 @@ function InteractiveCliWizard($$renderer, $$props) {
   for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
     let line = each_array_1[$$index_1];
     $$renderer.push(`<span${attr_class("term-line svelte-1x9zwm7", void 0, {
-      "term-prompt": line.startsWith("$") || line.startsWith("?"),
-      "term-ok": line.includes("✓") || line.includes("swarm://"),
-      "term-choice": line.includes("> [")
+      "term-prompt": line.startsWith("$") || line.startsWith("PS>") || line.startsWith("===") || line.startsWith("[Step"),
+      "term-ok": line.includes("✓") || line.includes("Join URI:") || line.includes("Dashboard:"),
+      "term-choice": line.includes("[default]") || line.includes("> 1") || line.includes("> 2")
     })}>${escape_html(line)}</span>
 `);
   }

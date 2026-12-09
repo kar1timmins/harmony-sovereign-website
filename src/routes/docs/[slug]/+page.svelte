@@ -79,18 +79,24 @@
 </article>
 
 <style>
+	.doc-article, .doc-section, .doc-block { min-width: 0; max-width: 100%; }
 	.doc-header { padding-bottom: 22px; border-bottom: 1px solid var(--hairline); margin-bottom: 28px; }
-	.wizard-embed-wrap { margin-bottom: 30px; }
+	.wizard-embed-wrap { margin-bottom: 30px; min-width: 0; max-width: 100%; }
 	.doc-header h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); margin-bottom: 10px; }
 	.doc-summary { font-size: 1.04rem; color: var(--ink-muted); max-width: 64ch; }
 	.doc-sections { display: flex; flex-direction: column; gap: 34px; }
 	.doc-section h2 { font-size: 1.28rem; margin-bottom: 12px; }
 	.doc-p { color: var(--ink-muted); max-width: 72ch; margin-bottom: 12px; }
 	.doc-block { margin-top: 14px; }
-	.doc-pager { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; gap: 16px; }
+	.doc-pager { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 	.pager-right { text-align: right; }
-	.pager-link { display: inline-flex; flex-direction: column; gap: 3px; padding: 10px 14px; border: 1px solid var(--hairline-strong); background-color: var(--bg-surface); transition: border-color 120ms ease, background-color 120ms ease; }
+	.pager-link { min-height: 44px; display: inline-flex; flex-direction: column; gap: 3px; padding: 10px 14px; border: 1px solid var(--hairline-strong); background-color: var(--bg-surface); transition: border-color 120ms ease, background-color 120ms ease; }
 	.pager-link:hover { border-color: var(--ink-primary); background-color: var(--bg-well); }
 	.pager-dir { font-size: 0.76rem; color: var(--ink-subtle); }
 	.pager-title { font-family: var(--font-display); font-weight: 600; font-size: 0.96rem; }
+	@media (max-width: 540px) {
+		.doc-pager { flex-direction: column; }
+		.pager-right { text-align: left; }
+		.pager-link { width: 100%; }
+	}
 </style>

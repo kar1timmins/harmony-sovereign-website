@@ -7,12 +7,15 @@
 
 	type MachineView = 'host' | 'join';
 	type WizardStepId = 1 | 2 | 3 | 4;
+	type BinaryVariant = './ai-swarm' | '.\\ai-swarm.exe' | '.\\target\\release\\ai-swarm.exe';
 
 	let machine = $state<MachineView>('host');
 	let step = $state<WizardStepId>(1);
-	let binaryName = $state<'ai-swarm' | 'ai-swarm.exe'>('ai-swarm');
+	let binaryName = $state<BinaryVariant>('./ai-swarm');
 	let copied = $state(false);
 	let copyTimer: ReturnType<typeof setTimeout> | undefined;
+
+	let shellPrompt = $derived(binaryName === './ai-swarm' ? `$ ${binaryName}` : `PS> ${binaryName}`);
 
 	interface StepSpec {
 		id: WizardStepId;
@@ -25,109 +28,118 @@
 		joinTerminal: string[];
 	}
 
-	const steps: StepSpec[] = [
+	let steps = $derived<StepSpec[]>([
 		{
 			id: 1,
-			label: '1. Launch & Auto-Scan',
-			hostTitle: 'Run with zero flags to scan your machine',
+			label: '1. Launch & Hardware Scan',
+			hostTitle: 'Run the binary with zero flags to scan your machine',
 			hostExplain:
-				'The binary detects CPU cores, free RAM, and discrete GPUs automatically—keeping 2 GB RAM and 350 MB VRAM free for your desktop.',
+				'Run ./ai-swarm (after chmod +x ai-swarm) on macOS/Linux, or .\\ai-swarm.exe in PowerShell. It detects CPU cores, free RAM, and GPUs while reserving 350 MB VRAM for display.',
 			hostTerminal: [
-				'$ ai-swarm',
+				shellPrompt,
 				'  [NODE-0] ━━▶ [GATEWAY] ━━▶ [NODE-1]   (750ms · NO_COLOR supported)',
-				'  Hardware scan complete:',
-				'  • CPU: 8 cores · RAM: 16.0 GB free',
-				'  • GPU: NVIDIA GTX 1070 (8.0 GB VRAM · 350 MB display reserve)',
-				'  • Saved profile: none (starting guided setup)'
+				'=== Detected Hardware ===',
+				'CPU: 8 cores | RAM: 16384 MB free / 16384 MB total',
+				'GPUs: NVIDIA GeForce GTX 1070 (8192 MB total, 7842 MB usable)'
 			],
-			joinTitle: 'Launch on a second laptop or desktop on the same Wi-Fi',
+			joinTitle: 'Launch on a second machine on the same Wi-Fi',
 			joinExplain:
-				'Download the same binary on Machine 2 and run it with zero arguments. It scans its own RAM and GPU before asking to join.',
+				'Run the same binary with zero flags on Machine 2. It prints its detected hardware before asking whether to create or join a swarm.',
 			joinTerminal: [
-				'$ ai-swarm',
+				shellPrompt,
 				'  [NODE-0] ━━▶ [GATEWAY] ━━▶ [NODE-1]',
-				'  Hardware scan complete:',
-				'  • CPU: 10 cores · RAM: 24.0 GB free',
-				'  • GPU: Apple Silicon Unified Memory',
-				'  • LAN discovery ready on UDP :7777'
+				'=== Detected Hardware ===',
+				'CPU: 10 cores | RAM: 24576 MB free / 24576 MB total',
+				'GPUs: Apple Silicon Unified Memory'
 			]
 		},
 		{
 			id: 2,
-			label: '2. Role & LAN Pairing',
-			hostTitle: 'Create your local swarm & copy the pairing link',
+			label: '2. [Step 1/3] Swarm Role',
+			hostTitle: 'Create a new Swarm (Gateway + Worker)',
 			hostExplain:
-				'Machine 1 generates ~/.ai-swarm/identity.key and cluster.secret, binds UDP 0.0.0.0:7777 (auto-stepping to 7778+ if busy), and prints a one-line join URI.',
+				'Choose [1] to generate ~/.ai-swarm/identity.key and cluster.secret, bind UDP 0.0.0.0:7777 (auto-incrementing to 7778+ if busy), and act as the local gateway.',
 			hostTerminal: [
-				'? Select node role:',
-				'  > [1] Start a new swarm (Gateway + Worker)',
-				'    [2] Join an existing swarm (Worker only)',
-				'  ✓ Generated ~/.ai-swarm/identity.key & cluster.secret',
-				'  ✓ Listening QUIC mTLS on 0.0.0.0:7777',
-				'  Share this link with Machine 2:',
-				'  swarm://7f9a4c...81e2@192.168.1.42:7777?token=9b4e10a7c3f8'
+				'[Step 1/3] Swarm Role',
+				'  [1] Create a new Swarm (Gateway + Worker)  [default]',
+				'  [2] Join an existing Swarm (Worker only)',
+				'Select role [1/2] (default: 1) > 1',
+				'  ✓ Generated ~/.ai-swarm/identity.key & cluster.secret'
 			],
-			joinTitle: 'Paste the pairing link from Machine 1',
+			joinTitle: 'Join an existing Swarm with the swarm:// URI',
 			joinExplain:
-				'Choose Worker only and paste the swarm:// link. Machine 2 pins Machine 1’s certificate hash automatically—no CA or manual config files needed.',
+				'Choose [2] Worker only and paste the swarm:// URI printed by Machine 1. Machine 2 pins the host certificate hash automatically.',
 			joinTerminal: [
-				'? Select node role:',
-				'    [1] Start a new swarm (Gateway + Worker)',
-				'  > [2] Join an existing swarm (Worker only)',
-				'? Paste swarm:// pairing link:',
-				'  > swarm://7f9a4c...81e2@192.168.1.42:7777?token=9b4e10a7c3f8',
+				'[Step 1/3] Swarm Role',
+				'  [1] Create a new Swarm (Gateway + Worker)  [default]',
+				'  [2] Join an existing Swarm (Worker only)',
+				'Select role [1/2] (default: 1) > 2',
+				'Paste swarm://<PEER_ID>@<HOST>:<PORT>?token=<SECRET> (or PEER_ID@HOST:PORT) > swarm://7f9a4c...81e2@192.168.1.42:7777?token=9b4e10a7c3f8',
 				'  ✓ Pinned PeerId 7f9a4c...81e2 · QUIC mTLS handshake OK'
 			]
 		},
 		{
 			id: 3,
-			label: '3. Model, Slice & Preset',
-			hostTitle: 'Choose your model, layer slice & Balanced preset',
+			label: '3. [Step 2–3/3] Model & Preset',
+			hostTitle: 'Pick model weights, layer slice & resource allocation',
 			hostExplain:
-				'Point to a local model folder (tokenizer.json is resolved automatically) or enter a Hugging Face repo ID. Future launches reload ~/.ai-swarm/config.toml with one [Enter] key.',
+				'Point to a local model folder (auto-resolving tokenizer.json) or Hugging Face repo, choose auto layers, and select [1] Balanced (50% RAM / 80% VRAM). Saved to ~/.ai-swarm/config.toml.',
 			hostTerminal: [
-				'? Local model folder or HF repo ID:',
-				'  > ./models/qwen_2_5_14b  (auto-detected tokenizer.json)',
-				'? Layer assignment:',
-				'  > [1] auto (memory-sized slice, e.g. 0-24)',
-				'? Resource donation preset:',
-				'  > [1] Balanced (50% RAM / 80% VRAM)',
-				'  ✓ Saved ~/.ai-swarm/config.toml  ([Enter] to reuse next time)'
+				'[Step 2/3] Model Weights & Layer Slice',
+				'  [1] Local model directory or file (Safetensors / GGUF)',
+				'  [2] Download from Hugging Face  [default]',
+				'Select model source [1/2] (default: 2) > 1',
+				'Path to local model directory or .safetensors/.gguf file > ./models/qwen_2_5_14b',
+				'  Layer Slice Assignment:',
+				'    [1] auto (auto-assign & live-split across nodes)  [default]',
+				'    [2] Custom layer range (e.g. 0-14 or 14-28)',
+				'Select layers [1/2] (default: 1) > 1',
+				'[Step 3/3] Resource Allocation',
+				'  [1] Balanced (8.0 GB RAM, 6.1 GB VRAM)  [default]',
+				'  [2] Maximum  (12.0 GB RAM, 6.9 GB VRAM)',
+				'  [3] Custom GB limits',
+				'Select allocation [1-3] (default: 1) > 1'
 			],
-			joinTitle: 'Auto-claim the remaining layers on Machine 2',
+			joinTitle: 'Auto-claim uncovered layers & save config.toml',
 			joinExplain:
-				'Machine 2 asks the host for the uncovered layers, downloads or loads only its half of the weights, and saves its own config.toml.',
+				'Machine 2 selects auto layers to claim the remaining slice from Machine 1, picks Balanced allocation, and saves ~/.ai-swarm/config.toml.',
 			joinTerminal: [
-				'? Layer assignment:',
-				'  > [1] auto (claims remaining uncovered slice 24-48)',
-				'? Resource donation preset:',
-				'  > [1] Balanced (50% RAM / 80% VRAM)',
-				'  ✓ Assigned layer range [24..48) · TurboQuant KV enabled',
-				'  ✓ Saved ~/.ai-swarm/config.toml'
+				'[Step 2/3] Model Weights & Layer Slice',
+				'Select model source [1/2] (default: 2) > 1',
+				'Path to local model directory or .safetensors/.gguf file > ./models/qwen_2_5_14b',
+				'Select layers [1/2] (default: 1) > 1',
+				'[Step 3/3] Resource Allocation',
+				'  [1] Balanced (12.0 GB RAM, 0.0 GB VRAM)  [default]',
+				'  [2] Maximum  (18.0 GB RAM, 0.0 GB VRAM)',
+				'  [3] Custom GB limits',
+				'Select allocation [1-3] (default: 1) > 1'
 			]
 		},
 		{
 			id: 4,
-			label: '4. Dashboard + Add Machine 2',
-			hostTitle: 'Gateway health check passes & opens the dashboard',
+			label: '4. AI Swarm Ready',
+			hostTitle: 'Dashboard opens & Join URI is ready for Machine 2',
 			hostExplain:
-				'Once /healthz responds, the wizard opens http://127.0.0.1:8787/dashboard (--open). Add Machine 2 at any time—the cluster rebalances automatically.',
+				'Once /healthz is ready, AI Swarm opens http://127.0.0.1:8787/dashboard (--open) and prints the Join URI. Future runs press [Enter] to reload config.toml.',
 			hostTerminal: [
-				'  ✓ Waiting for /healthz on 127.0.0.1:8787 ... ready (180ms)',
-				'  ✓ Opening http://127.0.0.1:8787/dashboard',
-				'  • Pipeline coverage: [0..24) on Machine 1 (awaiting or pooled)',
-				'  • OpenAI API ready: http://127.0.0.1:8787/v1/chat/completions'
+				'=== AI Swarm Ready ===',
+				'Dashboard: http://127.0.0.1:8787/dashboard',
+				'QUIC Mesh: 0.0.0.0:7777',
+				'Join URI:  swarm://7f9a4c...81e2@192.168.1.42:7777?token=9b4e10a7c3f8',
+				`Next node: run \`${binaryName}\` on another terminal/machine and choose [2] Join an existing Swarm.`
 			],
-			joinTitle: 'Both machines pooled—full pipeline live on your LAN',
+			joinTitle: 'Both machines pooled—full pipeline live on LAN',
 			joinExplain:
-				'Machine 2 streams activations over encrypted QUIC to Machine 1. Your work laptop now runs a larger model locally at $0/mo.',
+				'Machine 2 connects over QUIC mTLS, hosts its assigned slice, and pools memory with Machine 1 at $0/mo cloud spend.',
 			joinTerminal: [
+				'=== AI Swarm Ready ===',
+				'Dashboard: http://127.0.0.1:8787/dashboard',
+				'QUIC Mesh: 0.0.0.0:7778',
 				'  ✓ Connected to Gateway 192.168.1.42:7777 (RTT 0.8ms)',
-				'  ✓ Full pipeline covered: [0..24) Machine 1 + [24..48) Machine 2',
-				'  ✓ Ready for chat, local docs RAG & MCP clients'
+				'  ✓ Full pipeline covered across Machine 1 + Machine 2'
 			]
 		}
-	];
+	]);
 
 	let activeSpec = $derived(steps.find((s) => s.id === step) ?? steps[0]);
 
@@ -196,22 +208,30 @@
 				</div>
 
 				<div class="launch-copy-group">
-					<div class="os-toggle mono" role="group" aria-label="Binary filename">
+					<div class="os-toggle mono" role="group" aria-label="Executable path">
 						<button
 							type="button"
 							class="os-btn"
-							class:active={binaryName === 'ai-swarm'}
-							onclick={() => (binaryName = 'ai-swarm')}
+							class:active={binaryName === './ai-swarm'}
+							onclick={() => (binaryName = './ai-swarm')}
 						>
 							macOS / Linux
 						</button>
 						<button
 							type="button"
 							class="os-btn"
-							class:active={binaryName === 'ai-swarm.exe'}
-							onclick={() => (binaryName = 'ai-swarm.exe')}
+							class:active={binaryName === '.\\ai-swarm.exe'}
+							onclick={() => (binaryName = '.\\ai-swarm.exe')}
 						>
 							Windows
+						</button>
+						<button
+							type="button"
+							class="os-btn"
+							class:active={binaryName === '.\\target\\release\\ai-swarm.exe'}
+							onclick={() => (binaryName = '.\\target\\release\\ai-swarm.exe')}
+						>
+							Source Build
 						</button>
 					</div>
 
@@ -221,7 +241,7 @@
 						onclick={copyLaunchCmd}
 						aria-label="Copy {binaryName} launch command"
 					>
-						<span>$ {binaryName}</span>
+						<span>{shellPrompt}</span>
 						<span class="copy-pill">{copied ? 'Copied' : 'Copy Command'}</span>
 					</button>
 				</div>
@@ -281,9 +301,9 @@
 					</div>
 					<pre class="terminal-screen mono">{#each (machine === 'host' ? activeSpec.hostTerminal : activeSpec.joinTerminal) as line}<span
 								class="term-line"
-								class:term-prompt={line.startsWith('$') || line.startsWith('?')}
-								class:term-ok={line.includes('✓') || line.includes('swarm://')}
-								class:term-choice={line.includes('> [')}
+								class:term-prompt={line.startsWith('$') || line.startsWith('PS>') || line.startsWith('===') || line.startsWith('[Step')}
+								class:term-ok={line.includes('✓') || line.includes('Join URI:') || line.includes('Dashboard:')}
+								class:term-choice={line.includes('[default]') || line.includes('> 1') || line.includes('> 2')}
 							>{line}</span>{'\n'}{/each}</pre>
 				</div>
 			</div>
@@ -297,33 +317,34 @@
 	.section-header { max-width: 66ch; margin-bottom: 28px; }
 	.section-header h2 { font-size: clamp(1.6rem, 2.7vw, 2.2rem); margin-bottom: 10px; }
 	.section-lead { color: var(--ink-muted); font-size: 1.02rem; }
-	.wizard-shell { border: 1px solid var(--hairline-strong); background-color: var(--bg-surface); }
+	.wizard-shell { min-width: 0; max-width: 100%; border: 1px solid var(--hairline-strong); background-color: var(--bg-surface); }
 	.wizard-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--hairline); background-color: var(--bg-well); }
-	.machine-switch, .os-toggle { display: inline-flex; border: 1px solid var(--hairline-strong); background-color: var(--bg-paper); }
-	.machine-btn, .os-btn { padding: 6px 12px; border: 0; background: transparent; font-size: 0.84rem; font-weight: 600; color: var(--ink-muted); cursor: pointer; transition: background-color 120ms ease, color 120ms ease; }
-	.os-btn { font-size: 0.76rem; padding: 6px 10px; }
+	.machine-switch, .os-toggle { display: inline-flex; max-width: 100%; border: 1px solid var(--hairline-strong); background-color: var(--bg-paper); }
+	.machine-btn, .os-btn { min-height: 44px; padding: 8px 12px; border: 0; background: transparent; font-size: 0.84rem; font-weight: 600; color: var(--ink-muted); cursor: pointer; transition: background-color 120ms ease, color 120ms ease; }
+	.os-btn { font-size: 0.76rem; padding: 8px 10px; }
 	.machine-btn.active { background-color: var(--accent-mesh); color: #ffffff; }
 	.os-btn.active { background-color: var(--ink-primary); color: var(--bg-paper); }
-	.launch-copy-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-	.copy-cmd-btn { display: inline-flex; align-items: center; gap: 10px; padding: 4px 6px 4px 12px; background-color: var(--bg-paper); border: 1px solid var(--hairline-strong); font-size: 0.8rem; color: var(--ink-primary); cursor: pointer; }
-	.copy-pill { padding: 3px 9px; background-color: var(--ink-primary); color: var(--bg-paper); font-size: 0.74rem; font-weight: 600; }
+	.launch-copy-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 100%; }
+	.copy-cmd-btn { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 4px 6px 4px 12px; background-color: var(--bg-paper); border: 1px solid var(--hairline-strong); font-size: 0.8rem; color: var(--ink-primary); cursor: pointer; }
+	.copy-pill { padding: 6px 10px; background-color: var(--ink-primary); color: var(--bg-paper); font-size: 0.74rem; font-weight: 600; }
 	.copy-cmd-btn:hover .copy-pill { background-color: var(--accent-signal); }
 	.step-tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--hairline); background-color: var(--bg-paper); }
-	.wiz-tab { padding: 11px 12px; border: 0; border-right: 1px solid var(--hairline); background: transparent; font-size: 0.84rem; font-weight: 600; color: var(--ink-muted); text-align: left; cursor: pointer; transition: background-color 120ms ease, color 120ms ease; }
+	.wiz-tab { min-height: 44px; padding: 11px 12px; border: 0; border-right: 1px solid var(--hairline); background: transparent; font-size: 0.84rem; font-weight: 600; color: var(--ink-muted); text-align: left; cursor: pointer; transition: background-color 120ms ease, color 120ms ease; }
 	.wiz-tab:last-child { border-right: 0; }
 	.wiz-tab.active { background-color: var(--ink-primary); color: var(--bg-paper); }
-	.wizard-body { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); gap: 24px; padding: 24px; align-items: start; }
+	.wizard-body { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); gap: 24px; padding: 24px; align-items: start; min-width: 0; }
+	.explain-col, .terminal-col { min-width: 0; max-width: 100%; }
 	.role-label { font-size: 0.76rem; font-weight: 600; color: var(--accent-mesh); margin-bottom: 8px; }
 	.explain-col h3 { font-size: 1.28rem; margin-bottom: 10px; }
 	.explain-text { color: var(--ink-muted); font-size: 0.95rem; margin-bottom: 20px; }
 	.step-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-	.nav-step-btn { padding: 8px 14px; font-size: 0.86rem; }
+	.nav-step-btn { min-height: 44px; padding: 8px 14px; font-size: 0.86rem; }
 	.nav-step-btn:disabled { opacity: 0.42; cursor: not-allowed; }
-	.switch-machine-btn { padding: 8px 14px; background-color: var(--accent-mesh-soft); color: var(--accent-mesh); border: 1px solid var(--accent-mesh); font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+	.switch-machine-btn { min-height: 44px; padding: 8px 14px; background-color: var(--accent-mesh-soft); color: var(--accent-mesh); border: 1px solid var(--accent-mesh); font-size: 0.86rem; font-weight: 600; cursor: pointer; }
 	.switch-machine-btn:hover { background-color: var(--accent-mesh); color: #ffffff; }
 	.terminal-col { border: 1px solid var(--ink-primary); background-color: #111315; color: #f7f6f2; }
 	.terminal-chrome { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; border-bottom: 1px solid #2a2e33; background-color: #191c20; font-size: 0.74rem; color: #b9b3a8; }
-	.terminal-screen { margin: 0; padding: 16px; font-size: 0.8rem; line-height: 1.62; overflow-x: auto; white-space: pre; }
+	.terminal-screen { margin: 0; max-width: 100%; padding: 16px; font-size: 0.8rem; line-height: 1.62; overflow-x: auto; white-space: pre; }
 	.term-line { color: #d8d4cc; }
 	.term-prompt { color: #f7f6f2; font-weight: 600; }
 	.term-ok { color: #5eead4; }
@@ -333,6 +354,12 @@
 		.wiz-tab:nth-child(2) { border-right: 0; }
 		.wiz-tab:nth-child(1), .wiz-tab:nth-child(2) { border-bottom: 1px solid var(--hairline); }
 		.wizard-body { grid-template-columns: 1fr; padding: 18px; }
+	}
+	@media (max-width: 600px) {
+		.section-block { padding-block: 48px; }
+		.machine-switch, .launch-copy-group, .os-toggle, .copy-cmd-btn { width: 100%; }
+		.machine-btn, .os-btn { flex: 1 1 50%; }
+		.copy-cmd-btn { justify-content: space-between; }
 	}
 	@media (max-width: 520px) {
 		.step-tabs { grid-template-columns: 1fr; }

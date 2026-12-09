@@ -22,7 +22,7 @@
 				'Pin explicit identities with --bootstrap-peers <peer-id>@<host:port>',
 				'Gate cluster admission with --cluster-secret or --allowed-peers-file'
 			],
-			command: 'ai-swarm scan --workload all-rounder --preset balanced'
+			command: './ai-swarm scan --workload all-rounder --preset balanced'
 		},
 		{
 			id: 2,
@@ -36,7 +36,7 @@
 				'--wire-dtype f16 cuts wire traffic by 50%; int8 saves ~75%',
 				'Live --rebalance-on-join splits contiguous slices when new peers arrive'
 			],
-			command: 'ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto contribute'
+			command: './ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto contribute'
 		},
 		{
 			id: 3,
@@ -51,7 +51,7 @@
 				'Expose swarm_search_knowledge & swarm_deep_research over MCP v2'
 			],
 			command:
-				'ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve'
+				'./ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve'
 		}
 	];
 
@@ -162,20 +162,24 @@
 	.step-num { font-size: 0.75rem; color: var(--ink-subtle); }
 	.step-tab.active .step-num { color: #d8d4cc; }
 	.step-name { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; }
-	.step-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 24px; padding: 26px; align-items: center; }
-	.panel-spec { font-size: 0.78rem; font-weight: 500; color: var(--accent-mesh); margin-bottom: 8px; }
+	.step-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 24px; padding: 26px; align-items: center; min-width: 0; }
+	.panel-main, .panel-diagram { min-width: 0; max-width: 100%; }
+	.panel-spec { font-size: 0.78rem; font-weight: 500; color: var(--accent-mesh); margin-bottom: 8px; overflow-wrap: anywhere; }
 	.panel-main h3 { font-size: 1.38rem; margin-bottom: 10px; }
 	.panel-summary { color: var(--ink-muted); margin-bottom: 16px; }
 	.detail-list { margin: 0 0 18px; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--ink-primary); font-size: 0.93rem; }
-	.cmd-strip { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background-color: var(--bg-well); border: 1px solid var(--hairline); font-size: 0.8rem; overflow-x: auto; }
-	.cmd-prefix { color: var(--accent-signal); font-weight: 600; }
+	.cmd-strip { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background-color: var(--bg-well); border: 1px solid var(--hairline); font-size: 0.8rem; max-width: 100%; overflow-x: auto; white-space: pre; }
+	.cmd-prefix { color: var(--accent-signal); font-weight: 600; flex-shrink: 0; }
 	.diag-title { font-family: var(--font-display); font-size: 12px; font-weight: 600; fill: #111315; }
 	.diag-mono { font-family: var(--font-mono); font-size: 9.5px; fill: #4a4f55; }
 	@media (max-width: 960px) {
 		.stepper-shell { grid-template-columns: 1fr; }
 		.step-rail { flex-direction: row; border-right: 0; border-bottom: 1px solid var(--hairline); overflow-x: auto; }
-		.step-tab { flex: 1 0 180px; border-bottom: 0; border-right: 1px solid var(--hairline); }
+		.step-tab { flex: 1 0 180px; min-height: 54px; border-bottom: 0; border-right: 1px solid var(--hairline); }
 		.step-tab:last-child { border-right: 0; }
 	}
-	@media (max-width: 720px) { .step-panel { grid-template-columns: 1fr; padding: 20px; } }
+	@media (max-width: 720px) {
+		.section-block { padding-block: 48px; }
+		.step-panel { grid-template-columns: 1fr; padding: 18px; }
+	}
 </style>

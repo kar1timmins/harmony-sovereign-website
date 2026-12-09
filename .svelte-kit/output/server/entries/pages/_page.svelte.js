@@ -21,33 +21,35 @@ function HomeSwarmCanvas($$renderer) {
 }
 function HeroSovereign($$renderer) {
   let activeTab = "scan";
-  const snippets = {
+  let execBin = "./ai-swarm";
+  let snippets = derived(() => ({
     scan: {
       label: "1. Inspect local RAM, VRAM & LAN peers",
-      code: "ai-swarm scan --workload coding --preset balanced",
+      code: `${execBin} scan --workload coding --preset balanced`,
       note: "Profiles usable memory (reserving 2 GB OS RAM and 350 MB display VRAM) and ranks models."
     },
     serve: {
       label: "2. Start gateway + host auto-sized layers",
-      code: "ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve",
+      code: `${execBin} --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve`,
       note: "Exposes OpenAI-compatible HTTP on 127.0.0.1:8787 and encrypted QUIC mesh on UDP :7777."
     },
     contribute: {
       label: "3. Join a second machine on your LAN",
-      code: "ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --bootstrap-peers 192.168.1.10:7777 contribute",
+      code: `${execBin} --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --bootstrap-peers 192.168.1.10:7777 contribute`,
       note: "Auto-discovers uncovered layers, downloads only its slice, and joins over mutual TLS 1.3."
     }
-  };
-  let currentSnippet = derived(() => snippets[activeTab]);
-  $$renderer.push(`<section class="hero-section svelte-1eanah0"><div class="container hero-grid svelte-1eanah0"><div class="hero-copy"><h1 class="hero-title svelte-1eanah0">Pool the hardware you already own. Keep every token on your network.</h1> <p class="hero-lead svelte-1eanah0">Link work laptops, mini-PCs, Apple Silicon Macs, and desktop GPUs over encrypted QUIC to
+  }));
+  let currentSnippet = derived(() => snippets()[activeTab]);
+  $$renderer.push(`<section class="hero-section svelte-1eanah0"><div class="container hero-grid svelte-1eanah0"><div class="hero-copy svelte-1eanah0"><h1 class="hero-title svelte-1eanah0">Pool the hardware you already own. Keep every token on your network.</h1> <p class="hero-lead svelte-1eanah0">Link work laptops, mini-PCs, Apple Silicon Macs, and desktop GPUs over encrypted QUIC to
 				shard open-weight models and search private local documents—with zero cloud data leakage
-				and $0/mo API bills.</p> <div class="hero-actions svelte-1eanah0"><a href="#pool-simulator" class="btn-primary">Calculate Your Pool</a> <a href="/docs/quickstart" class="btn-secondary">Read Quickstart</a></div> <div class="quickstart-box svelte-1eanah0"><div class="tab-bar svelte-1eanah0" role="tablist" aria-label="Quickstart CLI steps"><button type="button" role="tab"${attr("aria-selected", activeTab === "scan")}${attr_class("tab-btn svelte-1eanah0", void 0, { "active": activeTab === "scan" })}>Scan</button> <button type="button" role="tab"${attr("aria-selected", activeTab === "serve")}${attr_class("tab-btn svelte-1eanah0", void 0, { "active": activeTab === "serve" })}>Serve Gateway</button> <button type="button" role="tab"${attr("aria-selected", activeTab === "contribute")}${attr_class("tab-btn svelte-1eanah0", void 0, { "active": activeTab === "contribute" })}>Add Peer</button></div> `);
+				and $0/mo API bills.</p> <div class="hero-actions svelte-1eanah0"><a href="#pool-simulator" class="btn-primary svelte-1eanah0">Calculate Your Pool</a> <a href="/docs/quickstart" class="btn-secondary svelte-1eanah0">Read Quickstart</a></div> <div class="quickstart-box svelte-1eanah0"><div class="quickstart-controls svelte-1eanah0"><div class="tab-bar svelte-1eanah0" role="tablist" aria-label="Quickstart CLI steps"><button type="button" role="tab"${attr("aria-selected", activeTab === "scan")}${attr_class("tab-btn svelte-1eanah0", void 0, { "active": activeTab === "scan" })}>Scan</button> <button type="button" role="tab"${attr("aria-selected", activeTab === "serve")}${attr_class("tab-btn svelte-1eanah0", void 0, { "active": activeTab === "serve" })}>Serve Gateway</button> <button type="button" role="tab"${attr("aria-selected", activeTab === "contribute")}${attr_class("tab-btn svelte-1eanah0", void 0, { "active": activeTab === "contribute" })}>Add Peer</button></div> <div class="exec-bar mono svelte-1eanah0" role="group" aria-label="Executable path"><button type="button"${attr_class("exec-btn svelte-1eanah0", void 0, { "active": execBin === "./ai-swarm" })}>./ai-swarm</button> <button type="button"${attr_class("exec-btn svelte-1eanah0", void 0, { "active": execBin === ".\\ai-swarm.exe" })}>.\\ai-swarm.exe</button></div></div> `);
   CodeCopyBlock($$renderer, {
     label: currentSnippet().label,
     code: currentSnippet().code,
     compact: true
   });
-  $$renderer.push(`<!----> <p class="snippet-note svelte-1eanah0">${escape_html(currentSnippet().note)}</p></div></div> <div class="hero-visual">`);
+  $$renderer.push(`<!----> <p class="snippet-note svelte-1eanah0">${escape_html(currentSnippet().note)} On macOS/Linux run <code class="mono">chmod +x ai-swarm</code> once;
+					from Windows source builds use <code class="mono">.\\target\\release\\ai-swarm.exe</code>.</p></div></div> <div class="hero-visual svelte-1eanah0">`);
   HomeSwarmCanvas($$renderer);
   $$renderer.push(`<!----></div></div></section>`);
 }
@@ -64,7 +66,7 @@ function HowItWorksTransition($$renderer) {
         "Pin explicit identities with --bootstrap-peers <peer-id>@<host:port>",
         "Gate cluster admission with --cluster-secret or --allowed-peers-file"
       ],
-      command: "ai-swarm scan --workload all-rounder --preset balanced"
+      command: "./ai-swarm scan --workload all-rounder --preset balanced"
     },
     {
       id: 2,
@@ -77,7 +79,7 @@ function HowItWorksTransition($$renderer) {
         "--wire-dtype f16 cuts wire traffic by 50%; int8 saves ~75%",
         "Live --rebalance-on-join splits contiguous slices when new peers arrive"
       ],
-      command: "ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto contribute"
+      command: "./ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto contribute"
     },
     {
       id: 3,
@@ -90,7 +92,7 @@ function HowItWorksTransition($$renderer) {
         "Index PDFs, markdown, code, images, and audio via --knowledge-dir",
         "Expose swarm_search_knowledge & swarm_deep_research over MCP v2"
       ],
-      command: "ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve"
+      command: "./ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve"
     }
   ];
   let activeStep = 1;
@@ -108,7 +110,7 @@ function HowItWorksTransition($$renderer) {
     let item = each_array_1[$$index_1];
     $$renderer.push(`<li>${escape_html(item)}</li>`);
   }
-  $$renderer.push(`<!--]--></ul> <div class="cmd-strip mono svelte-x9lkyg"><span class="cmd-prefix svelte-x9lkyg">$</span> <code>${escape_html(current().command)}</code></div></div> <div class="panel-diagram" aria-hidden="true"><svg viewBox="0 0 360 220" width="100%"><rect x="8" y="8" width="344" height="204" rx="3" fill="#FBF9F5" stroke="#D8D4CC"></rect>`);
+  $$renderer.push(`<!--]--></ul> <div class="cmd-strip mono svelte-x9lkyg"><span class="cmd-prefix svelte-x9lkyg">$</span> <code>${escape_html(current().command)}</code></div></div> <div class="panel-diagram svelte-x9lkyg" aria-hidden="true"><svg viewBox="0 0 360 220" width="100%"><rect x="8" y="8" width="344" height="204" rx="3" fill="#FBF9F5" stroke="#D8D4CC"></rect>`);
   {
     $$renderer.push(`<!--[0--><rect x="28" y="34" width="124" height="62" rx="2" fill="#EFECE6" stroke="#111315"></rect><text x="40" y="58" class="diag-title svelte-x9lkyg">Node A (Seed)</text><text x="40" y="76" class="diag-mono svelte-x9lkyg">PeerId: 7f9a...c31b</text><rect x="208" y="34" width="124" height="62" rx="2" fill="#EFECE6" stroke="#111315"></rect><text x="220" y="58" class="diag-title svelte-x9lkyg">Node B (LAN)</text><text x="220" y="76" class="diag-mono svelte-x9lkyg">PeerId: 4e12...88a0</text><line x1="152" y1="65" x2="208" y2="65" stroke="#0F766E" stroke-width="2"></line><rect x="78" y="130" width="204" height="54" rx="2" fill="#E0F0EE" stroke="#0F766E"></rect><text x="180" y="153" text-anchor="middle" class="diag-title svelte-x9lkyg" fill="#0F766E">Mutual TLS 1.3 Verified</text><text x="180" y="171" text-anchor="middle" class="diag-mono svelte-x9lkyg" fill="#0F766E">UDP Beacon + Pinned Identity</text>`);
   }
@@ -419,6 +421,7 @@ function HardwarePoolSimulator($$renderer, $$props) {
     let selectedIds = HARDWARE_DEVICES.filter((d) => d.defaultSelected).map((d) => d.id);
     let preset = "balanced";
     let workload = "all-rounder";
+    let execBin = "./ai-swarm";
     let selectedDevices = derived(() => HARDWARE_DEVICES.filter((d) => selectedIds.includes(d.id)));
     let deviceBudgets = derived(() => selectedDevices().map((d) => ({ device: d, budgetGb: computeNodeBudgetGb(d, preset) })));
     let totalNodes = derived(() => deviceBudgets().length);
@@ -454,7 +457,7 @@ function HardwarePoolSimulator($$renderer, $$props) {
     }));
     let fittingModels = derived(() => rankedModels().filter((item) => item.fit.fitsCluster));
     let topMatch = derived(() => fittingModels()[0] ?? rankedModels()[0]);
-    let launchCommand = derived(() => topMatch() ? `ai-swarm --hf-model ${topMatch().model.repoId} --layers auto --wire-dtype f16 serve` : "ai-swarm scan --workload all-rounder --preset balanced");
+    let launchCommand = derived(() => topMatch() ? `${execBin} --hf-model ${topMatch().model.repoId} --layers auto --wire-dtype f16 serve` : `${execBin} scan --workload all-rounder --preset balanced`);
     const workloadOptions = [
       { id: "all-rounder", label: "All-Rounder" },
       { id: "coding", label: "Coding" },
@@ -468,7 +471,7 @@ function HardwarePoolSimulator($$renderer, $$props) {
       let device = each_array[$$index];
       const checked = selectedIds.includes(device.id);
       const budget = computeNodeBudgetGb(device, preset);
-      $$renderer2.push(`<label${attr_class("device-row svelte-1ic5la0", void 0, { "selected": checked })}><input type="checkbox"${attr("checked", checked, true)}/> <span class="device-info svelte-1ic5la0"><span class="device-name svelte-1ic5la0">${escape_html(device.name)}</span> <span class="device-meta svelte-1ic5la0">${escape_html(device.gpuLabel)} · ${escape_html(device.totalRamGb)} GB RAM</span></span> <span class="device-budget mono tabular svelte-1ic5la0">+${escape_html(budget.toFixed(1))} GB</span></label>`);
+      $$renderer2.push(`<label${attr_class("device-row svelte-1ic5la0", void 0, { "selected": checked })}><input type="checkbox"${attr("checked", checked, true)} class="svelte-1ic5la0"/> <span class="device-info svelte-1ic5la0"><span class="device-name svelte-1ic5la0">${escape_html(device.name)}</span> <span class="device-meta svelte-1ic5la0">${escape_html(device.gpuLabel)} · ${escape_html(device.totalRamGb)} GB RAM</span></span> <span class="device-budget mono tabular svelte-1ic5la0">+${escape_html(budget.toFixed(1))} GB</span></label>`);
     }
     $$renderer2.push(`<!--]--></div></div> <div class="control-block"><h3 class="control-title svelte-1ic5la0">2. Donation preset</h3> <div class="segmented-bar svelte-1ic5la0" role="group" aria-label="Resource preset"><!--[-->`);
     const each_array_1 = ensure_array_like(Object.values(RESOURCE_PRESETS));
@@ -493,7 +496,7 @@ function HardwarePoolSimulator($$renderer, $$props) {
         $$renderer2.push(`<div${attr_class("model-row svelte-1ic5la0", void 0, {
           "unfit": !item.fit.fitsCluster,
           "top-pick": idx === 0 && item.fit.fitsCluster
-        })}><div class="model-main"><div class="model-title-line svelte-1ic5la0"><strong>${escape_html(item.model.displayName)}</strong> `);
+        })}><div class="model-main svelte-1ic5la0"><div class="model-title-line svelte-1ic5la0"><strong>${escape_html(item.model.displayName)}</strong> `);
         if (item.tierTag) {
           $$renderer2.push(`<!--[0--><span${attr_class("tier-tag mono svelte-1ic5la0", void 0, {
             "flagship": item.tierTag.kind === "flagship",
@@ -509,7 +512,7 @@ function HardwarePoolSimulator($$renderer, $$props) {
       }
       $$renderer2.push(`<!--]--></div>`);
     }
-    $$renderer2.push(`<!--]--></div> <div class="launch-wrap">`);
+    $$renderer2.push(`<!--]--></div> <div class="launch-wrap svelte-1ic5la0"><div class="launch-os-row svelte-1ic5la0"><span class="mono launch-os-label svelte-1ic5la0">Executable path</span> <div class="exec-switch mono svelte-1ic5la0" role="group" aria-label="Simulator executable path"><button type="button"${attr_class("exec-opt svelte-1ic5la0", void 0, { "active": execBin === "./ai-swarm" })}>./ai-swarm</button> <button type="button"${attr_class("exec-opt svelte-1ic5la0", void 0, { "active": execBin === ".\\ai-swarm.exe" })}>.\\ai-swarm.exe</button></div></div> `);
     CodeCopyBlock($$renderer2, {
       label: topMatch()?.fit.fitsCluster ? `Gateway launch command for ${topMatch().model.displayName}` : "Scan your local machine first",
       code: launchCommand(),
@@ -527,7 +530,7 @@ function EcosystemLinks($$renderer) {
     let item = each_array[$$index];
     $$renderer.push(`<div class="ledger-row svelte-1w56yb3"><div class="ledger-identity svelte-1w56yb3"><h3 class="svelte-1w56yb3">${escape_html(item.name)}</h3> <span class="mono pkg-slug svelte-1w56yb3">${escape_html(item.packageOrHandle)}</span></div> <p class="ledger-summary svelte-1w56yb3">${escape_html(item.summary)}</p> <div class="ledger-actions svelte-1w56yb3">`);
     if (item.command) {
-      $$renderer.push(`<!--[0--><div class="cmd-pill svelte-1w56yb3"><code class="mono">${escape_html(item.command)}</code> <button type="button" class="mini-copy mono svelte-1w56yb3"${attr("aria-label", `Copy ${stringify(item.name)} command`)}>${escape_html(copiedId === item.id ? "Copied" : "Copy")}</button></div>`);
+      $$renderer.push(`<!--[0--><div class="cmd-pill svelte-1w56yb3"><code class="mono svelte-1w56yb3">${escape_html(item.command)}</code> <button type="button" class="mini-copy mono svelte-1w56yb3"${attr("aria-label", `Copy ${stringify(item.name)} command`)}>${escape_html(copiedId === item.id ? "Copied" : "Copy")}</button></div>`);
     } else {
       $$renderer.push("<!--[-1-->");
     }
@@ -576,7 +579,7 @@ function EditionsCompare($$renderer, $$props) {
       }
     ];
     $$renderer2.push(`<section id="editions" class="section-block svelte-1heo91a" aria-labelledby="editions-heading"><div class="container"><div class="section-header-row svelte-1heo91a"><div class="section-header svelte-1heo91a"><h2 id="editions-heading" class="svelte-1heo91a">Open Source Self-Hosted vs. Commercial Pro</h2> <p class="section-lead svelte-1heo91a">Permissive Apache-2.0 client SDKs and MCP integrations with zero copyleft friction,
-					paired with AGPL-3.0 core nodes and optional commercial licensing.</p></div> <div class="header-cta"><a${attr("href", `mailto:${stringify(SITE_CONFIG.licensingEmail)}`)} class="btn-primary">Contact Enterprise Licensing</a></div></div> <div class="spec-table-wrap svelte-1heo91a"><table class="editions-table svelte-1heo91a"><thead class="svelte-1heo91a"><tr><th scope="col" class="svelte-1heo91a">Capability</th><th scope="col" class="svelte-1heo91a">Open Source (Self-Hosted)</th><th scope="col" class="svelte-1heo91a">Commercial / Enterprise</th></tr></thead><tbody class="svelte-1heo91a"><!--[-->`);
+					paired with AGPL-3.0 core nodes and optional commercial licensing.</p></div> <div class="header-cta"><a${attr("href", `mailto:${stringify(SITE_CONFIG.licensingEmail)}`)} class="btn-primary">Contact Enterprise Licensing</a></div></div> <div class="spec-table-wrap svelte-1heo91a"><table class="editions-table svelte-1heo91a"><thead class="svelte-1heo91a"><tr class="svelte-1heo91a"><th scope="col" class="svelte-1heo91a">Capability</th><th scope="col" class="svelte-1heo91a">Open Source (Self-Hosted)</th><th scope="col" class="svelte-1heo91a">Commercial / Enterprise</th></tr></thead><tbody class="svelte-1heo91a"><!--[-->`);
     const each_array = ensure_array_like(rows);
     for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
       let row = each_array[$$index];

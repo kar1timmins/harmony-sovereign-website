@@ -40,6 +40,8 @@
 
 <style>
 	.code-box {
+		min-width: 0;
+		max-width: 100%;
 		border: 1px solid var(--hairline);
 		background-color: var(--bg-surface);
 	}
@@ -49,7 +51,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 12px;
-		padding: 8px 12px;
+		padding: 6px 12px;
 		border-bottom: 1px solid var(--hairline);
 		background-color: var(--bg-well);
 	}
@@ -58,16 +60,20 @@
 		font-size: 0.75rem;
 		font-weight: 500;
 		color: var(--ink-muted);
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 
 	.copy-btn {
-		padding: 3px 10px;
+		min-height: 36px;
+		padding: 5px 12px;
 		font-size: 0.75rem;
 		font-weight: 500;
 		color: var(--ink-primary);
 		background-color: var(--bg-surface);
 		border: 1px solid var(--hairline-strong);
 		cursor: pointer;
+		flex-shrink: 0;
 		transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
 	}
 
@@ -79,12 +85,20 @@
 
 	.code-pre {
 		margin: 0;
+		max-width: 100%;
 		padding: 14px 16px;
 		overflow-x: auto;
 		font-size: 0.84rem;
 		line-height: 1.5;
 		color: var(--ink-primary);
 		white-space: pre;
+	}
+
+	@media (max-width: 768px) {
+		.copy-btn {
+			min-height: 44px;
+			padding: 8px 14px;
+		}
 	}
 
 	.compact .code-pre {

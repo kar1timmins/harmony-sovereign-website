@@ -133,17 +133,23 @@
 	}
 
 	.nav-cta {
+		min-height: 40px;
 		padding: 8px 14px;
 		font-size: 0.875rem;
 	}
 
 	.menu-toggle {
 		display: none;
-		padding: 7px 12px;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		min-height: 44px;
+		min-width: 44px;
+		padding: 8px 14px;
 		background: var(--bg-surface);
 		border: 1px solid var(--hairline-strong);
 		font-size: 0.875rem;
-		font-weight: 500;
+		font-weight: 600;
 		color: var(--ink-primary);
 		cursor: pointer;
 	}
@@ -157,24 +163,26 @@
 	.mobile-nav-list {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
+		gap: 6px;
 	}
 
 	.mobile-link {
 		display: flex;
+		align-items: center;
 		justify-content: space-between;
-		padding: 8px 0;
+		min-height: 44px;
+		padding: 10px 0;
 		border-bottom: 1px solid var(--hairline);
 		font-weight: 500;
 		color: var(--ink-primary);
 	}
 
 	.mobile-cta {
-		margin-top: 6px;
+		margin-top: 10px;
 		width: 100%;
 	}
 
-	@media (max-width: 960px) {
+	@media (max-width: 900px) {
 		.desktop-nav {
 			display: none;
 		}
@@ -184,7 +192,7 @@
 		}
 	}
 
-	@media (max-width: 480px) {
+	@media (max-width: 520px) {
 		.nav-cta {
 			display: none;
 		}

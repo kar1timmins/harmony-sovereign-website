@@ -31,6 +31,8 @@
 
 <style>
 	.spec-wrap {
+		min-width: 0;
+		max-width: 100%;
 		overflow-x: auto;
 		border: 1px solid var(--hairline-strong);
 		background-color: var(--bg-surface);

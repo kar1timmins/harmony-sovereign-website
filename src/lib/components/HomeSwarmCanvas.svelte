@@ -205,6 +205,8 @@
 
 <style>
 	.schematic-card {
+		min-width: 0;
+		max-width: 100%;
 		border: 1px solid var(--hairline-strong);
 		background-color: var(--bg-surface);
 	}
@@ -227,10 +229,11 @@
 	}
 
 	.mode-btn {
-		padding: 6px 12px;
+		min-height: 44px;
+		padding: 8px 14px;
 		border: 0;
 		background: transparent;
-		font-size: 0.82rem;
+		font-size: 0.84rem;
 		font-weight: 600;
 		color: var(--ink-muted);
 		cursor: pointer;
@@ -281,40 +284,40 @@
 
 	.svg-zone-title {
 		font-family: var(--font-display);
-		font-size: 10.5px;
+		font-size: 11px;
 		font-weight: 700;
-		letter-spacing: 0.06em;
+		letter-spacing: 0.05em;
 		fill: #111315;
 	}
 
 	.svg-node-title {
 		font-family: var(--font-display);
-		font-size: 12px;
+		font-size: 12.5px;
 		font-weight: 600;
 		fill: #111315;
 	}
 
 	.svg-node-sub {
 		font-family: var(--font-sans);
-		font-size: 10.5px;
+		font-size: 11px;
 		fill: #4a4f55;
 	}
 
 	.svg-mono-sub {
 		font-family: var(--font-mono);
-		font-size: 9.5px;
+		font-size: 10px;
 		fill: #4a4f55;
 	}
 
 	.svg-layer-tag {
 		font-family: var(--font-mono);
-		font-size: 10px;
+		font-size: 10.5px;
 		font-weight: 600;
 	}
 
 	.svg-gate-label {
 		font-family: var(--font-mono);
-		font-size: 8.5px;
+		font-size: 9px;
 		font-weight: 700;
 	}
 
@@ -335,5 +338,27 @@
 		background-color: var(--bg-well);
 		font-size: 0.76rem;
 		color: var(--ink-muted);
+		overflow-wrap: anywhere;
+	}
+
+	@media (max-width: 640px) {
+		.mode-switch {
+			display: flex;
+			width: 100%;
+		}
+
+		.mode-btn {
+			flex: 1 1 50%;
+		}
+
+		.telemetry-strip {
+			width: 100%;
+			flex-wrap: wrap;
+			font-size: 0.75rem;
+		}
+
+		.svg-frame {
+			padding: 8px;
+		}
 	}
 </style>

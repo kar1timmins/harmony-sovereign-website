@@ -20,6 +20,7 @@
 	);
 	let preset = $state<ResourcePreset>('balanced');
 	let workload = $state<WorkloadKind>('all-rounder');
+	let execBin = $state<'./ai-swarm' | '.\\ai-swarm.exe'>('./ai-swarm');
 
 	function toggleDevice(id: string) {
 		if (selectedIds.includes(id)) {
@@ -85,8 +86,8 @@
 
 	let launchCommand = $derived(
 		topMatch
-			? `ai-swarm --hf-model ${topMatch.model.repoId} --layers auto --wire-dtype f16 serve`
-			: 'ai-swarm scan --workload all-rounder --preset balanced'
+			? `${execBin} --hf-model ${topMatch.model.repoId} --layers auto --wire-dtype f16 serve`
+			: `${execBin} scan --workload all-rounder --preset balanced`
 	);
 
 	const workloadOptions: { id: WorkloadKind; label: string }[] = [
@@ -227,6 +228,27 @@
 				</div>
 
 				<div class="launch-wrap">
+					<div class="launch-os-row">
+						<span class="mono launch-os-label">Executable path</span>
+						<div class="exec-switch mono" role="group" aria-label="Simulator executable path">
+							<button
+								type="button"
+								class="exec-opt"
+								class:active={execBin === './ai-swarm'}
+								onclick={() => (execBin = './ai-swarm')}
+							>
+								./ai-swarm
+							</button>
+							<button
+								type="button"
+								class="exec-opt"
+								class:active={execBin === '.\\ai-swarm.exe'}
+								onclick={() => (execBin = '.\\ai-swarm.exe')}
+							>
+								.\ai-swarm.exe
+							</button>
+						</div>
+					</div>
 					<CodeCopyBlock
 						label={topMatch?.fit.fitsCluster
 							? `Gateway launch command for ${topMatch.model.displayName}`
@@ -246,30 +268,32 @@
 	.section-header h2 { font-size: clamp(1.6rem, 2.7vw, 2.2rem); margin-bottom: 10px; }
 	.section-lead { color: var(--ink-muted); font-size: 1.02rem; }
 	.sim-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr); gap: 28px; align-items: start; }
-	.sim-controls { display: flex; flex-direction: column; gap: 22px; padding: 20px; border: 1px solid var(--hairline-strong); background-color: var(--bg-surface); }
+	.sim-controls { min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 22px; padding: 20px; border: 1px solid var(--hairline-strong); background-color: var(--bg-surface); }
 	.control-title { font-size: 0.94rem; margin-bottom: 10px; }
 	.device-list { display: flex; flex-direction: column; gap: 8px; }
-	.device-row { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--hairline); background-color: var(--bg-paper); cursor: pointer; transition: border-color 120ms ease, background-color 120ms ease; }
+	.device-row { min-height: 52px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--hairline); background-color: var(--bg-paper); cursor: pointer; transition: border-color 120ms ease, background-color 120ms ease; }
+	.device-row input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--accent-mesh); }
 	.device-row.selected { border-color: var(--accent-mesh); background-color: var(--accent-mesh-soft); }
-	.device-info { display: flex; flex-direction: column; gap: 2px; }
+	.device-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 	.device-name { font-weight: 600; font-size: 0.93rem; }
 	.device-meta { font-size: 0.8rem; color: var(--ink-muted); }
-	.device-budget { font-size: 0.84rem; font-weight: 600; color: var(--accent-mesh); }
+	.device-budget { font-size: 0.84rem; font-weight: 600; color: var(--accent-mesh); white-space: nowrap; }
 	.segmented-bar { display: flex; flex-wrap: wrap; border: 1px solid var(--hairline-strong); background-color: var(--bg-well); }
-	.seg-btn { flex: 1 1 auto; padding: 8px 10px; border: 0; border-right: 1px solid var(--hairline); background: transparent; font-size: 0.84rem; font-weight: 600; color: var(--ink-muted); cursor: pointer; }
+	.seg-btn { min-height: 44px; flex: 1 1 auto; padding: 8px 10px; border: 0; border-right: 1px solid var(--hairline); background: transparent; font-size: 0.84rem; font-weight: 600; color: var(--ink-muted); cursor: pointer; }
 	.seg-btn:last-child { border-right: 0; }
 	.seg-btn.active { background-color: var(--ink-primary); color: var(--bg-paper); }
 	.preset-hint { margin-top: 8px; font-size: 0.82rem; color: var(--ink-subtle); }
-	.sim-output { display: flex; flex-direction: column; gap: 16px; }
+	.sim-output { min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 16px; }
 	.metrics-bar { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--hairline-strong); background-color: var(--bg-surface); }
-	.metric-cell { padding: 14px 16px; border-right: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 4px; }
+	.metric-cell { padding: 14px 16px; border-right: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 	.metric-cell:last-child { border-right: 0; }
 	.metric-label { font-size: 0.78rem; color: var(--ink-muted); }
 	.metric-value { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; }
 	.accent-safe { color: var(--accent-mesh); }
-	.catalog-results { border: 1px solid var(--hairline-strong); background-color: var(--bg-surface); }
-	.results-heading { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--hairline); background-color: var(--bg-well); font-size: 0.84rem; font-weight: 600; }
+	.catalog-results { min-width: 0; max-width: 100%; border: 1px solid var(--hairline-strong); background-color: var(--bg-surface); }
+	.results-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid var(--hairline); background-color: var(--bg-well); font-size: 0.84rem; font-weight: 600; }
 	.model-row { display: flex; justify-content: space-between; gap: 16px; padding: 13px 16px; border-bottom: 1px solid var(--hairline); align-items: center; }
+	.model-main { min-width: 0; }
 	.model-row:last-child { border-bottom: 0; }
 	.model-row.top-pick { background-color: #f2f8f7; }
 	.model-row.unfit { opacity: 0.58; }
@@ -283,12 +307,20 @@
 	.fit-ok { color: var(--accent-mesh); font-weight: 600; }
 	.fit-no { color: var(--accent-signal); }
 	.empty-state { padding: 24px; color: var(--ink-muted); font-size: 0.95rem; }
+	.launch-wrap { display: flex; flex-direction: column; gap: 8px; }
+	.launch-os-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+	.launch-os-label { font-size: 0.76rem; color: var(--ink-muted); }
+	.exec-switch { display: inline-flex; border: 1px solid var(--hairline-strong); background-color: var(--bg-well); }
+	.exec-opt { min-height: 36px; padding: 6px 11px; border: 0; background: transparent; font-size: 0.76rem; font-weight: 600; color: var(--ink-muted); cursor: pointer; }
+	.exec-opt.active { background-color: var(--ink-primary); color: var(--bg-paper); }
 	@media (max-width: 980px) { .sim-grid { grid-template-columns: 1fr; } }
-	@media (max-width: 640px) {
+	@media (max-width: 768px) {
+		.exec-opt { min-height: 44px; }
+		.section-block { padding-block: 48px; }
 		.metrics-bar { grid-template-columns: 1fr 1fr; }
 		.metric-cell:nth-child(2) { border-right: 0; }
 		.metric-cell:nth-child(1), .metric-cell:nth-child(2) { border-bottom: 1px solid var(--hairline); }
-		.model-row { flex-direction: column; align-items: flex-start; }
+		.model-row { flex-direction: column; align-items: flex-start; gap: 10px; }
 		.model-stats { align-items: flex-start; text-align: left; }
 	}
 </style>

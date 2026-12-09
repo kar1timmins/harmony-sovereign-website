@@ -85,4 +85,12 @@
 		color: var(--accent-mesh);
 		white-space: nowrap;
 	}
+	@media (max-width: 600px) {
+		.guide-row {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 10px;
+			padding: 16px;
+		}
+	}
 </style>

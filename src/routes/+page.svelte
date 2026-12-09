@@ -54,6 +54,9 @@
 	}
 
 	.rail-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 		font-size: 0.85rem;
 		font-weight: 600;
 		color: var(--ink-muted);

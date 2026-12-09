@@ -51,7 +51,7 @@ function _page($$renderer, $$props) {
         $$renderer4.push(`<title>${escape_html(data.doc.title)} — AI Swarm Docs</title>`);
       });
     });
-    $$renderer2.push(`<article class="doc-article"><header class="doc-header svelte-11o795e"><h1 class="svelte-11o795e">${escape_html(data.doc.title)}</h1> <p class="doc-summary svelte-11o795e">${escape_html(data.doc.summary)}</p></header> `);
+    $$renderer2.push(`<article class="doc-article svelte-11o795e"><header class="doc-header svelte-11o795e"><h1 class="svelte-11o795e">${escape_html(data.doc.title)}</h1> <p class="doc-summary svelte-11o795e">${escape_html(data.doc.summary)}</p></header> `);
     if (data.doc.slug === "quickstart") {
       $$renderer2.push(`<!--[0--><div class="wizard-embed-wrap svelte-11o795e">`);
       InteractiveCliWizard($$renderer2, { embedded: true });

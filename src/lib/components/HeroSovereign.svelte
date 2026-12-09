@@ -3,28 +3,28 @@
 	import HomeSwarmCanvas from './HomeSwarmCanvas.svelte';
 
 	type QuickstartTab = 'scan' | 'serve' | 'contribute';
+	type BinaryExec = './ai-swarm' | '.\\ai-swarm.exe' | '.\\target\\release\\ai-swarm.exe';
 
 	let activeTab = $state<QuickstartTab>('scan');
+	let execBin = $state<BinaryExec>('./ai-swarm');
 
-	const snippets: Record<QuickstartTab, { label: string; code: string; note: string }> = {
+	let snippets = $derived<Record<QuickstartTab, { label: string; code: string; note: string }>>({
 		scan: {
 			label: '1. Inspect local RAM, VRAM & LAN peers',
-			code: 'ai-swarm scan --workload coding --preset balanced',
+			code: `${execBin} scan --workload coding --preset balanced`,
 			note: 'Profiles usable memory (reserving 2 GB OS RAM and 350 MB display VRAM) and ranks models.'
 		},
 		serve: {
 			label: '2. Start gateway + host auto-sized layers',
-			code:
-				'ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve',
+			code: `${execBin} --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve`,
 			note: 'Exposes OpenAI-compatible HTTP on 127.0.0.1:8787 and encrypted QUIC mesh on UDP :7777.'
 		},
 		contribute: {
 			label: '3. Join a second machine on your LAN',
-			code:
-				'ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --bootstrap-peers 192.168.1.10:7777 contribute',
+			code: `${execBin} --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --bootstrap-peers 192.168.1.10:7777 contribute`,
 			note: 'Auto-discovers uncovered layers, downloads only its slice, and joins over mutual TLS 1.3.'
 		}
-	};
+	});
 
 	let currentSnippet = $derived(snippets[activeTab]);
 </script>
@@ -47,41 +47,65 @@
 			</div>
 
 			<div class="quickstart-box">
-				<div class="tab-bar" role="tablist" aria-label="Quickstart CLI steps">
-					<button
-						type="button"
-						role="tab"
-						aria-selected={activeTab === 'scan'}
-						class="tab-btn"
-						class:active={activeTab === 'scan'}
-						onclick={() => (activeTab = 'scan')}
-					>
-						Scan
-					</button>
-					<button
-						type="button"
-						role="tab"
-						aria-selected={activeTab === 'serve'}
-						class="tab-btn"
-						class:active={activeTab === 'serve'}
-						onclick={() => (activeTab = 'serve')}
-					>
-						Serve Gateway
-					</button>
-					<button
-						type="button"
-						role="tab"
-						aria-selected={activeTab === 'contribute'}
-						class="tab-btn"
-						class:active={activeTab === 'contribute'}
-						onclick={() => (activeTab = 'contribute')}
-					>
-						Add Peer
-					</button>
+				<div class="quickstart-controls">
+					<div class="tab-bar" role="tablist" aria-label="Quickstart CLI steps">
+						<button
+							type="button"
+							role="tab"
+							aria-selected={activeTab === 'scan'}
+							class="tab-btn"
+							class:active={activeTab === 'scan'}
+							onclick={() => (activeTab = 'scan')}
+						>
+							Scan
+						</button>
+						<button
+							type="button"
+							role="tab"
+							aria-selected={activeTab === 'serve'}
+							class="tab-btn"
+							class:active={activeTab === 'serve'}
+							onclick={() => (activeTab = 'serve')}
+						>
+							Serve Gateway
+						</button>
+						<button
+							type="button"
+							role="tab"
+							aria-selected={activeTab === 'contribute'}
+							class="tab-btn"
+							class:active={activeTab === 'contribute'}
+							onclick={() => (activeTab = 'contribute')}
+						>
+							Add Peer
+						</button>
+					</div>
+
+					<div class="exec-bar mono" role="group" aria-label="Executable path">
+						<button
+							type="button"
+							class="exec-btn"
+							class:active={execBin === './ai-swarm'}
+							onclick={() => (execBin = './ai-swarm')}
+						>
+							./ai-swarm
+						</button>
+						<button
+							type="button"
+							class="exec-btn"
+							class:active={execBin === '.\\ai-swarm.exe'}
+							onclick={() => (execBin = '.\\ai-swarm.exe')}
+						>
+							.\ai-swarm.exe
+						</button>
+					</div>
 				</div>
 
 				<CodeCopyBlock label={currentSnippet.label} code={currentSnippet.code} compact={true} />
-				<p class="snippet-note">{currentSnippet.note}</p>
+				<p class="snippet-note">
+					{currentSnippet.note} On macOS/Linux run <code class="mono">chmod +x ai-swarm</code> once;
+					from Windows source builds use <code class="mono">.\target\release\ai-swarm.exe</code>.
+				</p>
 			</div>
 		</div>
 
@@ -104,8 +128,15 @@
 		align-items: start;
 	}
 
+	.hero-copy,
+	.hero-visual,
+	.quickstart-box {
+		min-width: 0;
+		max-width: 100%;
+	}
+
 	.hero-title {
-		font-size: clamp(2.15rem, 3.8vw, 3.2rem);
+		font-size: clamp(2rem, 3.8vw, 3.2rem);
 		line-height: 1.07;
 		letter-spacing: -0.03em;
 		margin-bottom: 18px;
@@ -131,15 +162,28 @@
 		gap: 10px;
 	}
 
-	.tab-bar {
+	.quickstart-controls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+	}
+
+	.tab-bar,
+	.exec-bar {
 		display: inline-flex;
+		flex-wrap: wrap;
 		align-self: flex-start;
+		max-width: 100%;
 		border: 1px solid var(--hairline-strong);
 		background-color: var(--bg-well);
 	}
 
-	.tab-btn {
-		padding: 6px 13px;
+	.tab-btn,
+	.exec-btn {
+		min-height: 44px;
+		padding: 8px 14px;
 		border: 0;
 		background: transparent;
 		font-size: 0.84rem;
@@ -149,9 +193,19 @@
 		transition: background-color 120ms ease, color 120ms ease;
 	}
 
+	.exec-btn {
+		font-size: 0.78rem;
+		padding: 8px 11px;
+	}
+
 	.tab-btn.active {
 		background-color: var(--ink-primary);
 		color: var(--bg-paper);
+	}
+
+	.exec-btn.active {
+		background-color: var(--accent-mesh);
+		color: #ffffff;
 	}
 
 	.snippet-note {
@@ -159,16 +213,34 @@
 		color: var(--ink-subtle);
 	}
 
-	@media (max-width: 1020px) {
+	@media (max-width: 900px) {
 		.hero-grid {
 			grid-template-columns: 1fr;
 			gap: 32px;
 		}
 	}
 
-	@media (max-width: 600px) {
+	@media (max-width: 540px) {
 		.hero-section {
-			padding-block: 36px 44px;
+			padding-block: 32px 42px;
+		}
+
+		.hero-actions .btn-primary,
+		.hero-actions .btn-secondary {
+			flex: 1 1 160px;
+		}
+
+		.tab-bar,
+		.exec-bar {
+			display: flex;
+			width: 100%;
+		}
+
+		.tab-btn,
+		.exec-btn {
+			flex: 1 1 auto;
+			padding: 8px 10px;
+			font-size: 0.8rem;
 		}
 	}
 </style>

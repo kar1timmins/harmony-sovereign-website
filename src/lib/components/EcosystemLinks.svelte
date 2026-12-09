@@ -101,10 +101,17 @@
 		align-items: center;
 		padding: 18px 20px;
 		border-bottom: 1px solid var(--hairline);
+		min-width: 0;
 	}
 
 	.ledger-row:last-child {
 		border-bottom: 0;
+	}
+
+	.ledger-identity,
+	.ledger-summary,
+	.ledger-actions {
+		min-width: 0;
 	}
 
 	.ledger-identity h3 {
@@ -128,24 +135,35 @@
 		gap: 10px;
 		flex-wrap: wrap;
 		justify-content: flex-end;
+		max-width: 100%;
 	}
 
 	.cmd-pill {
 		display: inline-flex;
 		align-items: center;
 		gap: 8px;
+		max-width: 100%;
+		min-width: 0;
 		padding: 5px 8px 5px 11px;
 		background-color: var(--bg-well);
 		border: 1px solid var(--hairline);
 		font-size: 0.78rem;
 	}
 
+	.cmd-pill code {
+		overflow-x: auto;
+		white-space: nowrap;
+		min-width: 0;
+	}
+
 	.mini-copy {
-		padding: 2px 8px;
+		min-height: 32px;
+		padding: 4px 10px;
 		font-size: 0.72rem;
 		background-color: var(--bg-surface);
 		border: 1px solid var(--hairline-strong);
 		cursor: pointer;
+		flex-shrink: 0;
 	}
 
 	.mini-copy:hover {
@@ -155,7 +173,8 @@
 	}
 
 	.row-link {
-		padding: 7px 13px;
+		min-height: 44px;
+		padding: 8px 14px;
 		font-size: 0.86rem;
 		white-space: nowrap;
 	}
@@ -164,10 +183,30 @@
 		.ledger-row {
 			grid-template-columns: 1fr;
 			gap: 12px;
+			padding: 16px;
 		}
 
 		.ledger-actions {
 			justify-content: flex-start;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.section-block {
+			padding-block: 48px;
+		}
+
+		.cmd-pill {
+			width: 100%;
+			justify-content: space-between;
+		}
+
+		.mini-copy {
+			min-height: 40px;
+		}
+
+		.row-link {
+			width: 100%;
 		}
 	}
 </style>

@@ -3,52 +3,71 @@ const DOC_PAGES = [
     slug: "quickstart",
     title: "Quickstart: Interactive CLI Wizard & Binary Setup",
     shortTitle: "Quickstart",
-    summary: "Run ai-swarm with zero flags to scan hardware, save ~/.ai-swarm/config.toml, pair a second machine via swarm://, or launch explicit CLI subcommands.",
+    summary: "Launch the binary with zero flags (./ai-swarm or .\\ai-swarm.exe) to scan hardware, save ~/.ai-swarm/config.toml, pair a second machine via swarm://, or run explicit subcommands.",
     sections: [
       {
-        heading: "1. Zero-flag binary walkthrough & saved config reload",
+        heading: "1. Running the binary (Windows PowerShell, macOS & Linux)",
         paragraphs: [
-          "Download ai-swarm (macOS/Linux) or ai-swarm.exe (Windows) and run it with zero flags. The guided wizard scans your CPU, RAM, and discrete GPUs, creates ~/.ai-swarm/identity.key and cluster.secret, and saves your choices to ~/.ai-swarm/config.toml.",
-          "On subsequent launches, press [Enter] to reload ~/.ai-swarm/config.toml immediately, press [r] to reconfigure, or run ai-swarm setup to re-open the wizard."
-        ]
-      },
-      {
-        heading: "2. Pairing extra machines & testing two terminals locally",
-        paragraphs: [
-          "The host prints a copyable pairing URI: swarm://<PEER_ID>@<HOST>:<PORT>?token=<HEX_SECRET>. Run ai-swarm on a second laptop, select [2] Join an existing swarm (Worker only), and paste that link.",
-          "If UDP :7777 is already bound (such as running two terminals on the same machine), ai-swarm automatically steps to 7778+ and isolates keys per port in ~/.ai-swarm/identity-<PORT>.key."
+          "PowerShell and Unix shells do not execute binaries in the current directory unless prefixed with .\\ (Windows) or ./ (macOS/Linux). Use the exact path for your setup below to avoid CommandNotFoundException."
         ],
+        table: {
+          columns: ["Environment", "Exact Command"],
+          rows: [
+            ["Windows (PowerShell — downloaded release)", ".\\ai-swarm.exe"],
+            ["Windows (PowerShell — built from source)", ".\\target\\release\\ai-swarm.exe"],
+            ["macOS / Linux (after chmod +x ai-swarm)", "./ai-swarm"],
+            ["Global PATH install (optional, any directory)", "cargo install --path crates/node-daemon"]
+          ]
+        },
         code: {
-          label: "Explicit Local Multi-Node Split (0-14 & 14-28)",
-          snippet: "# Terminal 1: Gateway + first 14 layers (--open launches browser dashboard)\nai-swarm --candle-model ./models/qwen_2_5_7b --tokenizer-path ./models/qwen_2_5_7b/tokenizer.json \\\n  --layers 0-14 serve --http-listen-addr 127.0.0.1:8787 --open\n\n# Terminal 2: Worker on port 7778 hosting layers 14-28\nai-swarm --listen-addr 127.0.0.1:7778 --candle-model ./models/qwen_2_5_7b \\\n  --tokenizer-path ./models/qwen_2_5_7b/tokenizer.json --layers 14-28 \\\n  --bootstrap-peers 127.0.0.1:7777 contribute"
+          label: "First Launch by OS",
+          snippet: "# Windows PowerShell (downloaded release)\n.\\ai-swarm.exe\n\n# Windows PowerShell (source build)\n.\\target\\release\\ai-swarm.exe\n\n# macOS / Linux\nchmod +x ai-swarm && ./ai-swarm"
         }
       },
       {
-        heading: "3. CLI subcommands & flag ordering rule",
+        heading: "2. Zero-flag wizard & saved config reload",
+        paragraphs: [
+          "Running ./ai-swarm or .\\ai-swarm.exe with zero flags opens the 3-step guided setup: [Step 1/3] Swarm Role, [Step 2/3] Model Weights & Layer Slice, and [Step 3/3] Resource Allocation. It writes ~/.ai-swarm/identity.key, cluster.secret, and ~/.ai-swarm/config.toml.",
+          "On subsequent launches, press [Enter] to reload ~/.ai-swarm/config.toml immediately, press [r] to reconfigure, or run ./ai-swarm setup (or .\\ai-swarm.exe setup)."
+        ]
+      },
+      {
+        heading: "3. Pairing extra machines & testing two terminals locally",
+        paragraphs: [
+          "The host prints === AI Swarm Ready === with a copyable Join URI: swarm://<PEER_ID>@<HOST>:<PORT>?token=<HEX_SECRET>. Run the binary on a second laptop, choose [2] Join an existing Swarm (Worker only), and paste that URI.",
+          "If UDP :7777 is already bound (such as running two terminals on one machine), ai-swarm automatically steps to 7778+ and isolates keys per port in ~/.ai-swarm/identity-<PORT>.key."
+        ],
+        code: {
+          label: "Explicit Local Multi-Node Split (0-14 & 14-28)",
+          snippet: "# Terminal 1 (macOS/Linux): Gateway + layers 0-14 (--open launches dashboard)\n./ai-swarm --candle-model ./models/qwen_2_5_7b --tokenizer-path ./models/qwen_2_5_7b/tokenizer.json \\\n  --layers 0-14 serve --http-listen-addr 127.0.0.1:8787 --open\n\n# Terminal 2 (macOS/Linux): Worker on port 7778 hosting layers 14-28\n./ai-swarm --listen-addr 127.0.0.1:7778 --candle-model ./models/qwen_2_5_7b \\\n  --tokenizer-path ./models/qwen_2_5_7b/tokenizer.json --layers 14-28 \\\n  --bootstrap-peers 127.0.0.1:7777 contribute"
+        }
+      },
+      {
+        heading: "4. CLI subcommands & flag ordering rule",
         paragraphs: [
           "Shared flags such as --hf-model, --candle-model, --tokenizer-path, --listen-addr, --bootstrap-peers, --contribute-ram-gb, --contribute-vram-gb, and --knowledge-dir must precede the subcommand (serve or contribute). Global flags (--layers, --wire-dtype, --kv-quant, --open) work before or after."
         ],
         table: {
           columns: ["Subcommand", "Purpose"],
           rows: [
-            ["ai-swarm", "Zero-flag interactive wizard (or [Enter] reload from ~/.ai-swarm/config.toml)"],
-            ["ai-swarm serve --open", "Start OpenAI-compatible gateway (:8787) and open /dashboard"],
-            ["ai-swarm contribute", "Join an existing swarm and host an assigned or auto-sized layer slice"],
-            ["ai-swarm scan", "Probe local RAM/VRAM/GPUs and rank models for your cluster"],
-            ["ai-swarm setup", "Re-run the guided configuration wizard"],
-            ['ai-swarm chat "text"', "Ask one question directly from the terminal"],
-            ["ai-swarm bench", "Measure throughput, TTFT, and wire bandwidth savings"]
+            ["./ai-swarm (or .\\ai-swarm.exe)", "Zero-flag interactive wizard (or [Enter] reload from ~/.ai-swarm/config.toml)"],
+            ["./ai-swarm serve --open", "Start OpenAI-compatible gateway (:8787) and open /dashboard"],
+            ["./ai-swarm contribute", "Join an existing swarm and host an assigned or auto-sized layer slice"],
+            ["./ai-swarm scan", "Probe local RAM/VRAM/GPUs and rank models for your cluster"],
+            ["./ai-swarm setup", "Re-run the 3-step guided configuration wizard"],
+            ['./ai-swarm chat "text"', "Ask one question directly from the terminal"],
+            ["./ai-swarm bench", "Measure throughput, TTFT, and wire bandwidth savings"]
           ]
         }
       },
       {
-        heading: "4. Pure-Rust builds & optional GPU kernels",
+        heading: "5. Pure-Rust builds & optional GPU kernels",
         paragraphs: [
-          "The default pure-Rust CandleSliceBackend requires no C++, cmake, or libclang. Optional Cargo features enable Apple Metal or NVIDIA CUDA kernels."
+          "The default pure-Rust CandleSliceBackend requires no C++, cmake, or libclang. Optional Cargo features enable Apple Metal or NVIDIA CUDA kernels, and cargo install --path crates/node-daemon installs ai-swarm globally on your PATH."
         ],
         code: {
-          label: "Cargo Feature Builds",
-          snippet: "cargo build --release                                  # Pure-Rust CPU + QUIC + RAG\ncargo build --release --features node-daemon/metal      # Apple Silicon GPU\ncargo build --release --features node-daemon/cuda       # NVIDIA CUDA kernels"
+          label: "Cargo Feature Builds & Optional PATH Install",
+          snippet: "cargo build --release                                  # Pure-Rust CPU + QUIC + RAG\ncargo build --release --features node-daemon/metal      # Apple Silicon GPU\ncargo build --release --features node-daemon/cuda       # NVIDIA CUDA kernels\ncargo install --path crates/node-daemon                # Optional global `ai-swarm` on PATH"
         }
       }
     ]
@@ -189,7 +208,7 @@ const DOC_PAGES = [
         ],
         code: {
           label: "Pinned Cluster Admission",
-          snippet: 'ai-swarm \\\n  --cluster-secret "$AI_SWARM_CLUSTER_SECRET" \\\n  --allowed-peers-file ./allowed-peers.txt \\\n  --api-key "$AI_SWARM_API_KEY" \\\n  --rate-limit-rpm 120 \\\n  serve'
+          snippet: './ai-swarm \\\n  --cluster-secret "$AI_SWARM_CLUSTER_SECRET" \\\n  --allowed-peers-file ./allowed-peers.txt \\\n  --api-key "$AI_SWARM_API_KEY" \\\n  --rate-limit-rpm 120 \\\n  serve'
         }
       },
       {

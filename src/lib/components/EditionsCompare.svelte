@@ -154,4 +154,51 @@
 	.editions-table tbody tr:last-child td {
 		border-bottom: 0;
 	}
+
+	@media (max-width: 680px) {
+		.section-block {
+			padding-block: 48px;
+		}
+
+		.editions-table thead {
+			display: none;
+		}
+
+		.editions-table,
+		.editions-table tbody,
+		.editions-table tr,
+		.editions-table th,
+		.editions-table td {
+			display: block;
+			width: 100%;
+		}
+
+		.editions-table tr {
+			border-bottom: 1px solid var(--hairline-strong);
+			padding: 12px 14px;
+		}
+
+		.editions-table tr:last-child {
+			border-bottom: 0;
+		}
+
+		.editions-table tbody th,
+		.editions-table tbody td {
+			width: 100%;
+			padding: 6px 0;
+			border-bottom: 0;
+		}
+
+		.editions-table tbody td:first-of-type::before {
+			content: 'Open Source: ';
+			font-weight: 600;
+			color: var(--ink-primary);
+		}
+
+		.editions-table tbody td:last-of-type::before {
+			content: 'Commercial / Enterprise: ';
+			font-weight: 600;
+			color: var(--accent-mesh);
+		}
+	}
 </style>

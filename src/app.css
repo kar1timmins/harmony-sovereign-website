@@ -36,6 +36,7 @@ html {
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
 	scroll-behavior: smooth;
+	overflow-x: clip;
 }
 
 body {
@@ -43,6 +44,7 @@ body {
 	min-height: 100vh;
 	background-color: var(--bg-paper);
 	color: var(--ink-primary);
+	overflow-x: clip;
 }
 
 h1,
@@ -89,6 +91,12 @@ pre,
 	padding-inline: 24px;
 }
 
+@media (max-width: 540px) {
+	.container {
+		padding-inline: 16px;
+	}
+}
+
 .sr-only {
 	position: absolute;
 	width: 1px;
@@ -111,6 +119,7 @@ pre,
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
+	min-height: 44px;
 	padding: 10px 18px;
 	background-color: var(--ink-primary);
 	color: var(--bg-paper);
@@ -132,6 +141,7 @@ pre,
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
+	min-height: 44px;
 	padding: 10px 18px;
 	background-color: transparent;
 	color: var(--ink-primary);

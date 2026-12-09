@@ -7,52 +7,80 @@
 	import { SITE_CONFIG } from '$lib/data/siteConfig';
 
 	let { children }: { children: Snippet } = $props();
+	let docsMenuOpen = $state(false);
+
+	function closeDocsMenu() {
+		docsMenuOpen = false;
+	}
 </script>
 
 <Navbar />
 
 <div class="container docs-shell">
 	<aside class="docs-sidebar" aria-label="Documentation Navigation">
-		<div class="sidebar-group">
-			<a href="/docs" class="sidebar-title" class:active={page.url.pathname === '/docs'}>
-				Developer Docs
-			</a>
-			<ul class="sidebar-list">
-				{#each DOC_PAGES as doc}
-					{@const href = `/docs/${doc.slug}`}
+		<button
+			type="button"
+			class="docs-accordion-toggle"
+			aria-expanded={docsMenuOpen}
+			aria-controls="docs-nav-body"
+			onclick={() => (docsMenuOpen = !docsMenuOpen)}
+		>
+			<span>Documentation Menu</span>
+			<span class="mono">{docsMenuOpen ? 'Hide −' : 'Browse +'}</span>
+		</button>
+
+		<div id="docs-nav-body" class="docs-nav-body" class:open={docsMenuOpen}>
+			<div class="sidebar-group">
+				<a
+					href="/docs"
+					class="sidebar-title"
+					class:active={page.url.pathname === '/docs'}
+					onclick={closeDocsMenu}
+				>
+					Developer Docs
+				</a>
+				<ul class="sidebar-list">
+					{#each DOC_PAGES as doc}
+						{@const href = `/docs/${doc.slug}`}
+						<li>
+							<a
+								{href}
+								class="sidebar-link"
+								class:active={page.url.pathname === href}
+								onclick={closeDocsMenu}
+							>
+								{doc.shortTitle}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</div>
+
+			<div class="sidebar-group external-group">
+				<span class="sidebar-subtitle">Ecosystem</span>
+				<ul class="sidebar-list">
 					<li>
-						<a {href} class="sidebar-link" class:active={page.url.pathname === href}>
-							{doc.shortTitle}
+						<a href={SITE_CONFIG.npmOrgUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
+							npm: @ai-swarm/cli ↗
 						</a>
 					</li>
-				{/each}
-			</ul>
-		</div>
-
-		<div class="sidebar-group external-group">
-			<span class="sidebar-subtitle">Ecosystem</span>
-			<ul class="sidebar-list">
-				<li>
-					<a href={SITE_CONFIG.npmOrgUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
-						npm: @ai-swarm/cli ↗
-					</a>
-				</li>
-				<li>
-					<a href={SITE_CONFIG.npmMcpUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
-						MCP Server ↗
-					</a>
-				</li>
-				<li>
-					<a href={SITE_CONFIG.repoUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
-						GitHub ↗
-					</a>
-				</li>
-				<li>
-					<a href={SITE_CONFIG.discordUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
-						Discord ↗
-					</a>
-				</li>
-			</ul>
+					<li>
+						<a href={SITE_CONFIG.npmMcpUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
+							MCP Server ↗
+						</a>
+					</li>
+					<li>
+						<a href={SITE_CONFIG.repoUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
+							GitHub ↗
+						</a>
+					</li>
+					<li>
+						<a href={SITE_CONFIG.discordUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
+							Discord ↗
+						</a>
+					</li>
+				</ul>
+			</div>
 		</div>
 	</aside>
 
@@ -78,6 +106,27 @@
 		border: 1px solid var(--hairline-strong);
 		background-color: var(--bg-surface);
 		padding: 16px;
+		min-width: 0;
+	}
+
+	.docs-accordion-toggle {
+		display: none;
+		width: 100%;
+		min-height: 44px;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 10px 14px;
+		border: 0;
+		background-color: var(--bg-well);
+		font-family: var(--font-display);
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: var(--ink-primary);
+		cursor: pointer;
+	}
+
+	.docs-nav-body {
 		display: flex;
 		flex-direction: column;
 		gap: 20px;
@@ -112,7 +161,9 @@
 	}
 
 	.sidebar-link {
-		display: block;
+		display: flex;
+		align-items: center;
+		min-height: 40px;
 		padding: 6px 10px;
 		font-size: 0.9rem;
 		color: var(--ink-muted);
@@ -139,17 +190,37 @@
 
 	.docs-main {
 		min-width: 0;
+		max-width: 100%;
 	}
 
-	@media (max-width: 860px) {
+	@media (max-width: 900px) {
 		.docs-shell {
 			grid-template-columns: 1fr;
-			gap: 28px;
-			padding-block: 28px 56px;
+			gap: 24px;
+			padding-block: 24px 56px;
 		}
 
 		.docs-sidebar {
 			position: static;
+			padding: 0;
+		}
+
+		.docs-accordion-toggle {
+			display: flex;
+		}
+
+		.docs-nav-body {
+			display: none;
+			padding: 14px 16px 16px;
+			border-top: 1px solid var(--hairline);
+		}
+
+		.docs-nav-body.open {
+			display: flex;
+		}
+
+		.sidebar-link {
+			min-height: 44px;
 		}
 	}
 </style>
