@@ -26,7 +26,7 @@ export const SITE_CONFIG = {
 	licenseAgplUrl: 'https://github.com/ai-swarm-sovereign/ai-swarm/blob/main/LICENSE-AGPL',
 	commercialUrl: 'https://github.com/ai-swarm-sovereign/ai-swarm/blob/main/COMMERCIAL.md',
 	claUrl: 'https://github.com/ai-swarm-sovereign/ai-swarm/blob/main/CLA.md',
-	discordUrl: 'https://discord.gg/ai-swarm',
+	discordUrl: 'https://discord.gg/kB9Jh6M6u',
 	npmSdkPackage: '@ai-swarm/sdk',
 	npmMcpPackage: '@ai-swarm/mcp-server',
 	npmMcpUrl: 'https://www.npmjs.com/package/@ai-swarm/mcp-server',
