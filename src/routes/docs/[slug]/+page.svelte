@@ -8,7 +8,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.doc.title} — AI Swarm Docs</title>
+	<title>{data.doc.title} — Harmony Docs</title>
 	<meta name="description" content={data.doc.summary} />
 </svelte:head>
 

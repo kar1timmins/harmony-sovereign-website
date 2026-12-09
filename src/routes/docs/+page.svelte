@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>Developer Docs — AI Swarm</title>
+	<title>Developer Docs — Harmony</title>
 </svelte:head>
 
 <article class="docs-index">
@@ -11,7 +11,7 @@
 		<h1>Developer Documentation</h1>
 		<p class="docs-lead">
 			Ground-truth CLI reference, hardware sizing math, mutual-TLS QUIC security, MCP server
-			configuration, and HTTP endpoints for AI Swarm.
+			configuration, and HTTP endpoints for Harmony.
 		</p>
 	</header>
 

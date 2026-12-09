@@ -17,7 +17,7 @@ export interface EcosystemItem {
 }
 
 export const SITE_CONFIG = {
-	name: 'AI Swarm',
+	name: 'Harmony',
 	tagline: 'Pool the hardware you already own. Keep every token on your network.',
 	description:
 		'Turn everyday laptops, mini-PCs, Macs, and desktop GPUs into a private, encrypted AI cluster on your home or office network—zero cloud data egress and $0/mo API spend.',

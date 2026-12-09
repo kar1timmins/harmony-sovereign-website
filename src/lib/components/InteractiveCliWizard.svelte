@@ -117,12 +117,12 @@
 		},
 		{
 			id: 4,
-			label: '4. AI Swarm Ready',
+			label: '4. Harmony Ready',
 			hostTitle: 'Dashboard opens & Join URI is ready for Machine 2',
 			hostExplain:
-				'Once /healthz is ready, AI Swarm opens http://127.0.0.1:8787/dashboard (--open) and prints the Join URI. Future runs press [Enter] to reload config.toml.',
+				'Once /healthz is ready, Harmony opens http://127.0.0.1:8787/dashboard (--open) and prints the Join URI. Future runs press [Enter] to reload config.toml.',
 			hostTerminal: [
-				'=== AI Swarm Ready ===',
+				'=== Harmony Ready ===',
 				'Dashboard: http://127.0.0.1:8787/dashboard',
 				'QUIC Mesh: 0.0.0.0:7777',
 				'Join URI:  swarm://7f9a4c...81e2@192.168.1.42:7777?token=9b4e10a7c3f8',
@@ -132,7 +132,7 @@
 			joinExplain:
 				'Machine 2 connects over QUIC mTLS, hosts its assigned slice, and pools memory with Machine 1 at $0/mo cloud spend.',
 			joinTerminal: [
-				'=== AI Swarm Ready ===',
+				'=== Harmony Ready ===',
 				'Dashboard: http://127.0.0.1:8787/dashboard',
 				'QUIC Mesh: 0.0.0.0:7778',
 				'  ✓ Connected to Gateway 192.168.1.42:7777 (RTT 0.8ms)',

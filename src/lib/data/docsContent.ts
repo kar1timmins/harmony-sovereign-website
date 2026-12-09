@@ -58,7 +58,7 @@ export const DOC_PAGES: DocPage[] = [
 			{
 				heading: '3. Pairing extra machines & testing two terminals locally',
 				paragraphs: [
-					'The host prints === AI Swarm Ready === with a copyable Join URI: swarm://<PEER_ID>@<HOST>:<PORT>?token=<HEX_SECRET>. Run the binary on a second laptop, choose [2] Join an existing Swarm (Worker only), and paste that URI.',
+					'The host prints === Harmony Ready === with a copyable Join URI: swarm://<PEER_ID>@<HOST>:<PORT>?token=<HEX_SECRET>. Run the binary on a second laptop, choose [2] Join an existing Swarm (Worker only), and paste that URI.',
 					'If UDP :7777 is already bound (such as running two terminals on one machine), harmony automatically steps to 7778+ and isolates keys per port in ~/.harmony/identity-<PORT>.key.'
 				],
 				code: {
@@ -146,7 +146,7 @@ export const DOC_PAGES: DocPage[] = [
 		title: 'Kubernetes Cluster Deployment',
 		shortTitle: 'Kubernetes',
 		summary:
-			'Deploy an AI Swarm Gateway Deployment, StatefulSet Workers, headless DNS seed service, cluster secrets, and local WSL2 hostPath mounts.',
+			'Deploy an Harmony Gateway Deployment, StatefulSet Workers, headless DNS seed service, cluster secrets, and local WSL2 hostPath mounts.',
 		sections: [
 			{
 				heading: '1. Core manifests & DNS service discovery',
@@ -269,7 +269,7 @@ export const DOC_PAGES: DocPage[] = [
 		title: 'MCP v2 Server & Editor Integration',
 		shortTitle: 'MCP Integration',
 		summary:
-			'Connect Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot to your local AI Swarm gateway via @harmony/mcp-server.',
+			'Connect Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot to your local Harmony gateway via @harmony/mcp-server.',
 		sections: [
 			{
 				heading: '1. Exposed MCP tools (AGPL-3.0-only / COMMERCIAL.md)',
