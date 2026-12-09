@@ -60,8 +60,8 @@
 				<span class="sidebar-subtitle">Ecosystem</span>
 				<ul class="sidebar-list">
 					<li>
-						<a href={SITE_CONFIG.npmOrgUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
-							npm: @ai-swarm/cli ↗
+						<a href={SITE_CONFIG.pythonUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
+							PyPI: @ai-swarm/cli ↗
 						</a>
 					</li>
 					<li>
