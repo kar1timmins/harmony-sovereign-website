@@ -42,8 +42,8 @@
 			<h3 class="footer-heading">Packages &amp; Community</h3>
 			<ul>
 				<li>
-					<a href={SITE_CONFIG.npmOrgUrl} target="_blank" rel="noopener noreferrer">
-						npm: @ai-swarm/cli ↗
+					<a href={SITE_CONFIG.pythonUrl} target="_blank" rel="noopener noreferrer">
+						PyPI: ai-swarm-sovereign ↗
 					</a>
 				</li>
 				<li>

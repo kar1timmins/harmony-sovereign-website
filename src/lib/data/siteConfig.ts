@@ -22,17 +22,16 @@ export const SITE_CONFIG = {
 	description:
 		'Turn everyday laptops, mini-PCs, Macs, and desktop GPUs into a private, encrypted AI cluster on your home or office network—zero cloud data egress and $0/mo API spend.',
 	url: 'https://ai-swarm.dev',
-	repoUrl: 'https://github.com/ai-swarm/ai-swarm',
-	licenseAgplUrl: 'https://github.com/ai-swarm/ai-swarm/blob/main/LICENSE-AGPL',
-	commercialUrl: 'https://github.com/ai-swarm/ai-swarm/blob/main/COMMERCIAL.md',
-	claUrl: 'https://github.com/ai-swarm/ai-swarm/blob/main/CLA.md',
+	repoUrl: 'https://github.com/ai-swarm-sovereign/ai-swarm',
+	licenseAgplUrl: 'https://github.com/ai-swarm-sovereign/ai-swarm/blob/main/LICENSE-AGPL',
+	commercialUrl: 'https://github.com/ai-swarm-sovereign/ai-swarm/blob/main/COMMERCIAL.md',
+	claUrl: 'https://github.com/ai-swarm-sovereign/ai-swarm/blob/main/CLA.md',
 	discordUrl: 'https://discord.gg/ai-swarm',
-	npmOrgUrl: 'https://www.npmjs.com/package/@ai-swarm/cli',
-	npmCliPackage: '@ai-swarm/cli',
 	npmSdkPackage: '@ai-swarm/sdk',
 	npmMcpPackage: '@ai-swarm/mcp-server',
 	npmMcpUrl: 'https://www.npmjs.com/package/@ai-swarm/mcp-server',
 	npmSdkUrl: 'https://www.npmjs.com/package/@ai-swarm/sdk',
+	pythonUrl: 'https://pypi.org/project/ai-swarm-sovereign/',
 	pythonPackage: 'ai-swarm',
 	rustCrate: 'ai-swarm-node',
 	licensingEmail: 'licensing@ai-swarm.dev',
@@ -41,7 +40,8 @@ export const SITE_CONFIG = {
 
 export const NAV_LINKS: NavLink[] = [
 	{ label: 'Developer Docs', href: '/docs/quickstart', kind: 'internal' },
-	{ label: 'npm Registry', href: SITE_CONFIG.npmOrgUrl, external: true, kind: 'external' },
+	{ label: 'npm Registry', href: SITE_CONFIG.npmSdkUrl, external: true, kind: 'external' },
+	{ label: 'PyPI', href: SITE_CONFIG.pythonUrl, external: true, kind: 'external' },
 	{ label: 'MCP Server', href: '/docs/mcp-integration', kind: 'internal' },
 	{ label: 'GitHub', href: SITE_CONFIG.repoUrl, external: true, kind: 'external' },
 	{ label: 'Discord', href: SITE_CONFIG.discordUrl, external: true, kind: 'external' },
@@ -49,16 +49,6 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
-	{
-		id: 'cli-npm',
-		name: 'CLI & Node Launcher',
-		packageOrHandle: '@ai-swarm/cli',
-		summary: 'Scan local hardware, size model layers, and join or start a LAN swarm from any terminal.',
-		command: 'npx @ai-swarm/cli scan',
-		href: SITE_CONFIG.npmOrgUrl,
-		external: true,
-		ctaLabel: 'npm Registry'
-	},
 	{
 		id: 'mcp-server',
 		name: 'MCP v2 Server',
