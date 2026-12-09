@@ -1,0 +1,370 @@
+type EndpointItem = {
+	method: 'GET' | 'POST' | 'DELETE';
+	path: string;
+	summary: string;
+};
+
+export interface DocSection {
+	heading: string;
+	paragraphs: string[];
+	code?: { label: string; snippet: string };
+	table?: { columns: string[]; rows: string[][]; monoFirstCol?: boolean };
+	endpoints?: EndpointItem[];
+}
+
+export interface DocPage {
+	slug: string;
+	title: string;
+	shortTitle: string;
+	summary: string;
+	sections: DocSection[];
+}
+
+export const DOC_PAGES: DocPage[] = [
+	{
+		slug: 'quickstart',
+		title: 'Quickstart: Interactive CLI Wizard & Binary Setup',
+		shortTitle: 'Quickstart',
+		summary:
+			'Run ai-swarm with zero flags to scan hardware, save ~/.ai-swarm/config.toml, pair a second machine via swarm://, or launch explicit CLI subcommands.',
+		sections: [
+			{
+				heading: '1. Zero-flag binary walkthrough & saved config reload',
+				paragraphs: [
+					'Download ai-swarm (macOS/Linux) or ai-swarm.exe (Windows) and run it with zero flags. The guided wizard scans your CPU, RAM, and discrete GPUs, creates ~/.ai-swarm/identity.key and cluster.secret, and saves your choices to ~/.ai-swarm/config.toml.',
+					'On subsequent launches, press [Enter] to reload ~/.ai-swarm/config.toml immediately, press [r] to reconfigure, or run ai-swarm setup to re-open the wizard.'
+				]
+			},
+			{
+				heading: '2. Pairing extra machines & testing two terminals locally',
+				paragraphs: [
+					'The host prints a copyable pairing URI: swarm://<PEER_ID>@<HOST>:<PORT>?token=<HEX_SECRET>. Run ai-swarm on a second laptop, select [2] Join an existing swarm (Worker only), and paste that link.',
+					'If UDP :7777 is already bound (such as running two terminals on the same machine), ai-swarm automatically steps to 7778+ and isolates keys per port in ~/.ai-swarm/identity-<PORT>.key.'
+				],
+				code: {
+					label: 'Explicit Local Multi-Node Split (0-14 & 14-28)',
+					snippet:
+						'# Terminal 1: Gateway + first 14 layers (--open launches browser dashboard)\nai-swarm --candle-model ./models/qwen_2_5_7b --tokenizer-path ./models/qwen_2_5_7b/tokenizer.json \\\n  --layers 0-14 serve --http-listen-addr 127.0.0.1:8787 --open\n\n# Terminal 2: Worker on port 7778 hosting layers 14-28\nai-swarm --listen-addr 127.0.0.1:7778 --candle-model ./models/qwen_2_5_7b \\\n  --tokenizer-path ./models/qwen_2_5_7b/tokenizer.json --layers 14-28 \\\n  --bootstrap-peers 127.0.0.1:7777 contribute'
+				}
+			},
+			{
+				heading: '3. CLI subcommands & flag ordering rule',
+				paragraphs: [
+					'Shared flags such as --hf-model, --candle-model, --tokenizer-path, --listen-addr, --bootstrap-peers, --contribute-ram-gb, --contribute-vram-gb, and --knowledge-dir must precede the subcommand (serve or contribute). Global flags (--layers, --wire-dtype, --kv-quant, --open) work before or after.'
+				],
+				table: {
+					columns: ['Subcommand', 'Purpose'],
+					rows: [
+						['ai-swarm', 'Zero-flag interactive wizard (or [Enter] reload from ~/.ai-swarm/config.toml)'],
+						['ai-swarm serve --open', 'Start OpenAI-compatible gateway (:8787) and open /dashboard'],
+						['ai-swarm contribute', 'Join an existing swarm and host an assigned or auto-sized layer slice'],
+						['ai-swarm scan', 'Probe local RAM/VRAM/GPUs and rank models for your cluster'],
+						['ai-swarm setup', 'Re-run the guided configuration wizard'],
+						['ai-swarm chat "text"', 'Ask one question directly from the terminal'],
+						['ai-swarm bench', 'Measure throughput, TTFT, and wire bandwidth savings']
+					]
+				}
+			},
+			{
+				heading: '4. Pure-Rust builds & optional GPU kernels',
+				paragraphs: [
+					'The default pure-Rust CandleSliceBackend requires no C++, cmake, or libclang. Optional Cargo features enable Apple Metal or NVIDIA CUDA kernels.'
+				],
+				code: {
+					label: 'Cargo Feature Builds',
+					snippet:
+						'cargo build --release                                  # Pure-Rust CPU + QUIC + RAG\ncargo build --release --features node-daemon/metal      # Apple Silicon GPU\ncargo build --release --features node-daemon/cuda       # NVIDIA CUDA kernels'
+				}
+			}
+		]
+	},
+	{
+		slug: 'docker',
+		title: 'Docker & Docker Compose Deployment',
+		shortTitle: 'Docker & Compose',
+		summary:
+			'Run a multi-container local swarm simulation or deploy individual gateway and GPU worker containers with mounted model weights and RAG volumes.',
+		sections: [
+			{
+				heading: '1. Multi-container local simulation (docker-compose.sim.yml)',
+				paragraphs: [
+					'The repository ships docker-compose.sim.yml to spin up two isolated layer-sliced workers (worker-1 holding 0-14, worker-2 holding 14-28) plus an HTTP gateway on port 8000 over a dedicated bridge network.',
+					'Configure MODEL_DIR and AI_SWARM_CLUSTER_SECRET in .env before launching.'
+				],
+				code: {
+					label: '.env + Compose Simulation',
+					snippet:
+						'cp .env.example .env\n# Set MODEL_DIR=./models/qwen_2_5_1_5 (or leave ./models empty for MockBackend)\n\ndocker compose -f docker-compose.sim.yml up -d --build\ncurl http://127.0.0.1:8000/v1/models'
+				}
+			},
+			{
+				heading: '2. Single-container Gateway & Worker commands',
+				paragraphs: [
+					'Expose TCP 8787 (HTTP API & dashboard) and UDP 7777 (QUIC mesh) when running standalone containers. Mount local weights read-only at /models and persist Tantivy RAG indexes plus identity keys in /var/lib/ai-swarm.'
+				],
+				code: {
+					label: 'Standalone Gateway & GPU Worker',
+					snippet:
+						'# Gateway container (CPU)\ndocker run --rm -p 8787:8787 -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v ai-swarm-data:/var/lib/ai-swarm \\\n  -e AI_SWARM_CLUSTER_SECRET="change-me" \\\n  ghcr.io/example/ai-swarm:latest \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --tokenizer-path /models/tokenizer.json \\\n  --layers auto --data-dir /var/lib/ai-swarm serve --http-listen-addr 0.0.0.0:8787\n\n# GPU Worker container (--gpus all)\ndocker run --rm --gpus all -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v ai-swarm-hf:/var/lib/aiswarm/.cache/huggingface \\\n  -e AI_SWARM_CLUSTER_SECRET="change-me" \\\n  ghcr.io/example/ai-swarm:cuda \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --layers auto \\\n  --bootstrap-peers 192.168.1.10:7777 contribute'
+				}
+			},
+			{
+				heading: '3. Production GPU Compose override',
+				paragraphs: [
+					'For multi-GPU Docker hosts, layer deploy/compose/docker-compose.gpu.yml on top of docker-compose.yml to pass NVIDIA devices and CUDA image tags cleanly.'
+				],
+				code: {
+					label: 'GPU Compose Stack',
+					snippet:
+						'docker compose -f docker-compose.yml -f deploy/compose/docker-compose.gpu.yml up -d'
+				}
+			}
+		]
+	},
+	{
+		slug: 'kubernetes',
+		title: 'Kubernetes Cluster Deployment',
+		shortTitle: 'Kubernetes',
+		summary:
+			'Deploy an AI Swarm Gateway Deployment, StatefulSet Workers, headless DNS seed service, cluster secrets, and local WSL2 hostPath mounts.',
+		sections: [
+			{
+				heading: '1. Core manifests & DNS service discovery',
+				paragraphs: [
+					'The deploy/k8s/ directory provides a Gateway Deployment (deploy/k8s/gateway-deployment.yaml), a Worker StatefulSet (deploy/k8s/worker-statefulset.yaml) using --layers auto (or deterministic hostname slicing 0-14 / 14-28), and a headless UDP service for --dns-seed ai-swarm-headless.default.svc.cluster.local:7777.',
+					'Store the shared admission secret in a Kubernetes Secret (ai-swarm-cluster with key cluster-secret) mounted at /var/run/secrets/ai-swarm/cluster-secret.'
+				],
+				code: {
+					label: 'Create Secret & Apply Kustomize',
+					snippet:
+						'kubectl create secret generic ai-swarm-cluster \\\n  --from-literal=cluster-secret="$(openssl rand -hex 32)"\n\nkubectl apply -k deploy/k8s/'
+				}
+			},
+			{
+				heading: '2. Local Docker Desktop WSL2 hostPath & port-forwarding',
+				paragraphs: [
+					'When testing on Docker Desktop Kubernetes under Windows/WSL2, deploy/k8s-local/apply.ps1 maps MODEL_DIR to /run/desktop/mnt/host/<drive>/... so pods mount your host weights without copying multi-gigabyte files.',
+					'Forward the Gateway service to access the OpenAI API and dashboard locally on port 8000.'
+				],
+				code: {
+					label: 'Local K8s Apply & Port-Forward',
+					snippet:
+						'# Render & apply WSL2 hostPath manifests from .env\n./deploy/k8s-local/apply.ps1 -Action apply\n\n# Forward Gateway HTTP service to localhost:8000\nkubectl port-forward svc/ai-swarm-gateway 8000:80'
+				}
+			},
+			{
+				heading: '3. Optional Linux sysctl UDP buffer tuning DaemonSet',
+				paragraphs: [
+					'QUIC transport requests 16 MiB UDP socket buffers. On Linux clusters with strict kernel defaults, apply deploy/k8s-local/host-network-sysctl-daemonset.example.yaml to raise net.core.rmem_max and wmem_max across worker nodes.'
+				],
+				code: {
+					label: 'Apply Optional UDP Sysctl DaemonSet',
+					snippet:
+						'kubectl apply -f deploy/k8s-local/host-network-sysctl-daemonset.example.yaml'
+				}
+			}
+		]
+	},
+	{
+		slug: 'hardware-sizing',
+		title: 'Hardware Sizing & Memory Math',
+		shortTitle: 'Hardware Sizing',
+		summary:
+			'How ai-swarm scan reserves OS and display memory, calculates Light/Balanced/Dedicated budgets, and sizes 1, 2 (HA), or 3+ pipeline replicas.',
+		sections: [
+			{
+				heading: '1. OS & primary GPU display reserves',
+				paragraphs: [
+					'The scanner keeps 2048 MB of system RAM untouched across all presets so background daemons and desktop apps remain responsive. On the primary discrete GPU, 350 MB of VRAM is reserved for display compositing.'
+				],
+				table: {
+					columns: ['Preset', 'RAM Share', 'Usable VRAM Share', 'Intended Use'],
+					rows: [
+						['light', '25% free RAM', '50% usable VRAM', 'Background-safe during active desktop work'],
+						['balanced', '50% free RAM', '80% usable VRAM', 'Default CLI setting (after 350 MB display reserve)'],
+						['maximum', '75% free RAM', '90% usable VRAM', 'Dedicated nodes, mini-PCs, and homelab towers']
+					]
+				}
+			},
+			{
+				heading: '2. Pipeline memory & replica tiers',
+				paragraphs: [
+					'Each model blueprint requires pipeline_mem_gb = weight_gb * 1.20 across the cluster to cover weights, activation buffers, and KV overhead. With --kv-quant auto (the default), CPU workers apply TurboQuant (~5× KV compression) while GPU stages keep attention in FP16.',
+					'Wire activations default to --wire-dtype f16 (50% wire bandwidth saved vs FP32). Over slower WAN links, pass --wire-dtype int8 to cut activation payloads by ~75%.'
+				],
+				table: {
+					columns: ['Model', 'Working Footprint', 'Layers', 'Min per Node'],
+					rows: [
+						['Qwen/Qwen2.5-Coder-1.5B-Instruct', '1.1 GB', '28L', '1.5 GB'],
+						['Qwen/Qwen2.5-7B-Instruct', '5.2 GB', '28L', '3.0 GB'],
+						['fdtn-ai/Foundation-Sec-8B-Instruct', '5.5 GB', '32L', '3.5 GB'],
+						['Qwen/Qwen2.5-14B-Instruct', '9.0 GB', '48L', '4.0 GB'],
+						['mistralai/Devstral-Small-2505', '14.5 GB', '40L', '6.0 GB'],
+						['Qwen/Qwen2.5-32B-Instruct', '19.5 GB', '64L', '6.0 GB'],
+						['Qwen/Qwen2.5-Coder-32B-Instruct', '19.5 GB', '64L', '6.0 GB'],
+						['meta-llama/Llama-3.3-70B-Instruct', '41.0 GB', '80L', '8.0 GB'],
+						['Qwen/Qwen2.5-72B-Instruct', '43.0 GB', '80L', '8.0 GB']
+					]
+				}
+			}
+		]
+	},
+	{
+		slug: 'quic-security',
+		title: 'QUIC Transport, mTLS Identity & RAG Privacy',
+		shortTitle: 'QUIC & Security',
+		summary:
+			'CA-less mutual TLS 1.3 authentication, cluster admission controls, DNS/LAN discovery, and private federated document routing.',
+		sections: [
+			{
+				heading: '1. CA-less mutual TLS 1.3 (PeerId = SHA-256 of DER)',
+				paragraphs: [
+					'Each node generates a self-signed TLS 1.3 certificate and derives its PeerId as the 64-character lowercase SHA-256 hex digest of its leaf DER certificate. No central certificate authority is required.',
+					'When dialing --bootstrap-peers <peer-id>@<host:port>, the transport pins the remote certificate digest and aborts immediately if an unexpected identity answers.'
+				],
+				code: {
+					label: 'Pinned Cluster Admission',
+					snippet:
+						'ai-swarm \\\n  --cluster-secret "$AI_SWARM_CLUSTER_SECRET" \\\n  --allowed-peers-file ./allowed-peers.txt \\\n  --api-key "$AI_SWARM_API_KEY" \\\n  --rate-limit-rpm 120 \\\n  serve'
+				}
+			},
+			{
+				heading: '2. Discovery & Federated RAG Silo Privacy',
+				paragraphs: [
+					'On private or loopback listen addresses, nodes emit UDP LAN discovery beacons by default (--lan-discovery; disable with --no-lan-discovery). For multi-subnet or Kubernetes deployments, pass repeatable --dns-seed <HOST[:PORT]> flags.',
+					'Documents indexed via --knowledge-dir stay on the host that owns them. Peers advertise compact RAGRoute summaries (64-bit LSH centroids and 2048-bit lexical Bloom filters) so only relevant nodes are queried, combining Tantivy BM25 and TurboQuant 3.5-bit vectors.'
+				]
+			}
+		]
+	},
+	{
+		slug: 'mcp-integration',
+		title: 'MCP v2 Server & Editor Integration',
+		shortTitle: 'MCP Integration',
+		summary:
+			'Connect Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot to your local AI Swarm gateway via @ai-swarm/mcp-server.',
+		sections: [
+			{
+				heading: '1. Exposed MCP tools (Apache-2.0)',
+				paragraphs: [
+					'The official @ai-swarm/mcp-server package bridges your AI coding assistant to your private federated RAG corpus and recursive Starlark deep-research engine over stdio or Streamable HTTP (/mcp).'
+				],
+				table: {
+					columns: ['MCP Tool', 'Parameters', 'Behavior'],
+					rows: [
+						['swarm_search_knowledge', 'query, top_k (1..32), document_ids?', 'LSH-routed federated BM25 + vector search with peer attributions'],
+						['swarm_deep_research', 'question, max_iterations (1..5), document_ids?', 'Distributed Starlark recursive sub-query decomposition'],
+						['rag_ingest_document', 'filename, content | content_base64, tags?', 'Upload and BLAKE3-deduplicate a document into the mesh'],
+						['rag_list_documents', 'limit?, offset?', 'List ingested documents and chunk counts'],
+						['rag_delete_document', 'document_id', 'Delete a document from the RAG corpus']
+					]
+				}
+			},
+			{
+				heading: '2. Claude Desktop / Cursor / VS Code configuration',
+				paragraphs: [
+					'Point AI_SWARM_GATEWAY_URL at your running node (http://127.0.0.1:8787 for bare-metal serve, or http://127.0.0.1:8000 for Docker Compose).'
+				],
+				code: {
+					label: 'mcpServers JSON',
+					snippet:
+						'{\n  "mcpServers": {\n    "ai-swarm": {\n      "command": "npx",\n      "args": ["-y", "@ai-swarm/mcp-server"],\n      "env": {\n        "AI_SWARM_GATEWAY_URL": "http://127.0.0.1:8787"\n      }\n    }\n  }\n}'
+				}
+			}
+		]
+	},
+	{
+		slug: 'api-reference',
+		title: 'OpenAI-Compatible & Swarm HTTP API',
+		shortTitle: 'API Reference',
+		summary:
+			'Drop-in OpenAI endpoints alongside federated RAG ingestion, Starlark deep research, A2A task endpoints, and Prometheus metrics.',
+		sections: [
+			{
+				heading: '1. Inference & OpenAI compatibility',
+				paragraphs: [
+					'The gateway listens on 127.0.0.1:8787 by default (or :8000 in Docker Compose). Pass --api-key or AI_SWARM_API_KEY to enforce Bearer authentication.'
+				],
+				endpoints: [
+					{
+						method: 'GET',
+						path: '/v1/models',
+						summary: 'List active loaded model and hot-swappable LoRA / DoRA adapters.'
+					},
+					{
+						method: 'POST',
+						path: '/v1/chat/completions',
+						summary: 'OpenAI chat completions with SSE streaming, tool calling, response_format grammar masking, and <base-model>:<adapter> LoRA routing.'
+					},
+					{
+						method: 'POST',
+						path: '/v1/research/deep',
+						summary: 'Starlark recursive sub-query planner over federated RAG (supports JSON and SSE streaming).'
+					}
+				]
+			},
+			{
+				heading: '2. Document management, cluster health & A2A',
+				paragraphs: [
+					'Upload Markdown, text, source code, PDF, image, or audio payloads with automatic BLAKE3 deduplication and zstd compression.'
+				],
+				endpoints: [
+					{
+						method: 'POST',
+						path: '/v1/rag/documents',
+						summary: 'Ingest multipart or JSON (content / content_base64) documents into the local mesh.'
+					},
+					{
+						method: 'GET',
+						path: '/v1/rag/documents',
+						summary: 'List indexed documents across the knowledge store.'
+					},
+					{
+						method: 'DELETE',
+						path: '/v1/rag/documents/{id}',
+						summary: 'Remove an indexed document by ID.'
+					},
+					{
+						method: 'POST',
+						path: '/v1/rag/query',
+						summary: 'Execute Hybrid BM25 + TurboQuant federated retrieval (optional document_ids filter).'
+					},
+					{
+						method: 'GET',
+						path: '/v1/swarm/status',
+						summary: 'Inspect connected peers, assigned layer spans, and pipeline coverage.'
+					},
+					{
+						method: 'GET',
+						path: '/v1/swarm/recommend',
+						summary: 'Return ranked SetupRecommendation blueprints for the live cluster.'
+					},
+					{
+						method: 'POST',
+						path: '/v1/swarm/profile',
+						summary: 'Persist updated node-profile.json workload or donation preset settings.'
+					},
+					{
+						method: 'GET',
+						path: '/.well-known/agent.json',
+						summary: 'Agent2Agent (A2A) capability card.'
+					},
+					{
+						method: 'POST',
+						path: '/v1/a2a/tasks',
+						summary: 'Submit an asynchronous Agent2Agent task; inspect via GET /v1/a2a/tasks/{id}.'
+					},
+					{
+						method: 'GET',
+						path: '/metrics',
+						summary: 'Prometheus exposition endpoint (alongside GET /healthz readiness check).'
+					}
+				]
+			}
+		]
+	}
+];
+
+export function getDocPage(slug: string): DocPage | undefined {
+	return DOC_PAGES.find((p) => p.slug === slug);
+}

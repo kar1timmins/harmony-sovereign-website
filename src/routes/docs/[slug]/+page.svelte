@@ -1,0 +1,96 @@
+<script lang="ts">
+	import CodeCopyBlock from '$lib/components/CodeCopyBlock.svelte';
+	import SpecTable from '$lib/components/SpecTable.svelte';
+	import EndpointSpec from '$lib/components/EndpointSpec.svelte';
+	import InteractiveCliWizard from '$lib/components/InteractiveCliWizard.svelte';
+
+	let { data } = $props();
+</script>
+
+<svelte:head>
+	<title>{data.doc.title} — AI Swarm Docs</title>
+	<meta name="description" content={data.doc.summary} />
+</svelte:head>
+
+<article class="doc-article">
+	<header class="doc-header">
+		<h1>{data.doc.title}</h1>
+		<p class="doc-summary">{data.doc.summary}</p>
+	</header>
+
+	{#if data.doc.slug === 'quickstart'}
+		<div class="wizard-embed-wrap">
+			<InteractiveCliWizard embedded={true} />
+		</div>
+	{/if}
+
+	<div class="doc-sections">
+		{#each data.doc.sections as sec}
+			<section class="doc-section">
+				<h2>{sec.heading}</h2>
+
+				{#each sec.paragraphs as p}
+					<p class="doc-p">{p}</p>
+				{/each}
+
+				{#if sec.code}
+					<div class="doc-block">
+						<CodeCopyBlock label={sec.code.label} code={sec.code.snippet} />
+					</div>
+				{/if}
+
+				{#if sec.table}
+					<div class="doc-block">
+						<SpecTable
+							columns={sec.table.columns}
+							rows={sec.table.rows}
+							monoFirstCol={sec.table.monoFirstCol ?? true}
+						/>
+					</div>
+				{/if}
+
+				{#if sec.endpoints}
+					<div class="doc-block">
+						<EndpointSpec endpoints={sec.endpoints} />
+					</div>
+				{/if}
+			</section>
+		{/each}
+	</div>
+
+	<nav class="doc-pager" aria-label="Documentation pagination">
+		<div>
+			{#if data.prev}
+				<a href="/docs/{data.prev.slug}" class="pager-link">
+					<span class="pager-dir mono">← Previous</span>
+					<span class="pager-title">{data.prev.shortTitle}</span>
+				</a>
+			{/if}
+		</div>
+		<div class="pager-right">
+			{#if data.next}
+				<a href="/docs/{data.next.slug}" class="pager-link">
+					<span class="pager-dir mono">Next →</span>
+					<span class="pager-title">{data.next.shortTitle}</span>
+				</a>
+			{/if}
+		</div>
+	</nav>
+</article>
+
+<style>
+	.doc-header { padding-bottom: 22px; border-bottom: 1px solid var(--hairline); margin-bottom: 28px; }
+	.wizard-embed-wrap { margin-bottom: 30px; }
+	.doc-header h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); margin-bottom: 10px; }
+	.doc-summary { font-size: 1.04rem; color: var(--ink-muted); max-width: 64ch; }
+	.doc-sections { display: flex; flex-direction: column; gap: 34px; }
+	.doc-section h2 { font-size: 1.28rem; margin-bottom: 12px; }
+	.doc-p { color: var(--ink-muted); max-width: 72ch; margin-bottom: 12px; }
+	.doc-block { margin-top: 14px; }
+	.doc-pager { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; gap: 16px; }
+	.pager-right { text-align: right; }
+	.pager-link { display: inline-flex; flex-direction: column; gap: 3px; padding: 10px 14px; border: 1px solid var(--hairline-strong); background-color: var(--bg-surface); transition: border-color 120ms ease, background-color 120ms ease; }
+	.pager-link:hover { border-color: var(--ink-primary); background-color: var(--bg-well); }
+	.pager-dir { font-size: 0.76rem; color: var(--ink-subtle); }
+	.pager-title { font-family: var(--font-display); font-weight: 600; font-size: 0.96rem; }
+</style>
