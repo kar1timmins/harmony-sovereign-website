@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
 	tagline: 'Pool the hardware you already own. Keep every token on your network.',
 	description:
 		'Turn everyday laptops, mini-PCs, Macs, and desktop GPUs into a private, encrypted AI cluster on your home or office network—zero cloud data egress and $0/mo API spend.',
-	url: 'https://harmony.dev',
+	url: 'https://harmonysovereign.com/',
 	repoUrl: 'https://github.com/harmony-sovereign/harmony',
 	licenseAgplUrl: 'https://github.com/harmony-sovereign/harmony/blob/main/LICENSE-AGPL',
 	commercialUrl: 'https://github.com/harmony-sovereign/harmony/blob/main/COMMERCIAL.md',
@@ -29,13 +29,13 @@ export const SITE_CONFIG = {
 	discordUrl: 'https://discord.gg/kB9Jh6M6u',
 	npmSdkPackage: '@harmony/sdk',
 	npmMcpPackage: '@harmony/mcp-server',
-	npmMcpUrl: 'https://www.npmjs.com/package/@harmony/mcp-server',
-	npmSdkUrl: 'https://www.npmjs.com/package/@harmony/sdk',
+	npmMcpUrl: 'https://www.npmjs.com/package/@harmony-sovereign/mcp-server',
+	npmSdkUrl: 'https://www.npmjs.com/package/@harmony-sovereign/sdk',
 	pythonUrl: 'https://pypi.org/project/harmony-sovereign/',
 	pythonPackage: 'harmony',
 	rustCrate: 'harmony-node',
-	licensingEmail: 'licensing@harmony.dev',
-	securityEmail: 'security@harmony.dev'
+	licensingEmail: 'kot123@mailfence.com',
+	securityEmail: 'kot123@mailfence.com'
 } as const;
 
 export const NAV_LINKS: NavLink[] = [
