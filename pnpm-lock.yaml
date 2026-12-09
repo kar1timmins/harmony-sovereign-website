@@ -9,7 +9,7 @@ importers:
   .:
     devDependencies:
       '@sveltejs/adapter-static':
-        specifier: ^3.0.8
+        specifier: ^3.0.11
         version: 3.0.11(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@5.1.1(svelte@5.60.2)(vite@6.4.6))(svelte@5.60.2)(typescript@5.9.3)(vite@6.4.6))
       '@sveltejs/kit':
         specifier: ^2.16.0
