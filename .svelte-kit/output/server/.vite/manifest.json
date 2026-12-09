@@ -10,9 +10,9 @@
       "_internal.js"
     ]
   },
-  "_Footer.BRDC-_kY.css": {
-    "file": "_app/immutable/assets/Footer.BRDC-_kY.css",
-    "src": "_Footer.BRDC-_kY.css"
+  "_Footer.BIn9jpe0.css": {
+    "file": "_app/immutable/assets/Footer.BIn9jpe0.css",
+    "src": "_Footer.BIn9jpe0.css"
   },
   "_Footer.js": {
     "file": "chunks/Footer.js",
@@ -21,7 +21,7 @@
       "_index.js"
     ],
     "css": [
-      "_app/immutable/assets/Footer.BRDC-_kY.css"
+      "_app/immutable/assets/Footer.BIn9jpe0.css"
     ]
   },
   "_InteractiveCliWizard.MhAXnRru.css": {
@@ -151,7 +151,7 @@
       "_InteractiveCliWizard.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.BuAeDhEc.css"
+      "_app/immutable/assets/_page.DttqQ1jE.css"
     ]
   },
   "src/routes/docs/+layout.svelte": {

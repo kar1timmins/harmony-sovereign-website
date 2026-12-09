@@ -79,6 +79,21 @@
 							Discord ↗
 						</a>
 					</li>
+					<li>
+						<a href={SITE_CONFIG.licenseAgplUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
+							LICENSE-AGPL ↗
+						</a>
+					</li>
+					<li>
+						<a href={SITE_CONFIG.commercialUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
+							COMMERCIAL.md ↗
+						</a>
+					</li>
+					<li>
+						<a href={SITE_CONFIG.claUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
+							CLA.md ↗
+						</a>
+					</li>
 				</ul>
 			</div>
 		</div>

@@ -9,14 +9,18 @@
 
 	const rows: EditionRow[] = [
 		{
-			capability: 'Core inference & federated RAG engine',
-			openSource: 'AGPL-3.0 (free for internal home, lab & company clusters)',
-			enterprise: 'Commercial AGPL-3.0 exemption for hosted SaaS & OEM appliances'
+			capability: 'License & scope',
+			openSource:
+				'AGPL-3.0-only — free forever for personal home labs, individual developers, research, and open-source projects',
+			enterprise:
+				'Commercial License (COMMERCIAL.md) — required for commercial, office, or corporate production deployments without AGPL-3.0 network-copyleft obligations'
 		},
 		{
-			capability: 'SDKs, MCP server & wire protocol',
-			openSource: 'Apache-2.0 (@ai-swarm/sdk, ai-swarm, @ai-swarm/mcp-server, protocol)',
-			enterprise: 'Apache-2.0 + Corporate CLA countersignature & legal indemnification'
+			capability: 'Runtime, SDKs, MCP & wire protocol',
+			openSource:
+				'Full ai-swarm runtime, wire protocol, TypeScript/Python SDKs & MCP server under GNU AGPLv3 (LICENSE-AGPL)',
+			enterprise:
+				'Commercial exemption across ai-swarm runtime, SDKs & MCP server plus Corporate CLA (CLA.md) & legal indemnification'
 		},
 		{
 			capability: 'Identity & access control',
@@ -24,9 +28,9 @@
 			enterprise: 'SSO / OIDC / SAML (Entra ID, Okta), tenant RBAC & knowledge ACLs'
 		},
 		{
-			capability: 'Hardware security & compliance',
+			capability: 'Hardware security & governance',
 			openSource: 'Self-signed Ed25519/TLS leaf certs per node',
-			enterprise: 'PKCS#11 / HSM identity keys, auto rotation & FIPS-aligned crypto builds'
+			enterprise: 'PKCS#11 / HSM identity keys, automated cert rotation & FIPS-aligned crypto builds'
 		},
 		{
 			capability: 'Accounting & cluster federation',
@@ -36,7 +40,7 @@
 		{
 			capability: 'Delivery & support SLAs',
 			openSource: 'GitHub source, Cargo/Docker builds & Discord community',
-			enterprise: 'Signed air-gapped CycloneDX SBOM bundles · Business (8×5) & P1 < 1h 24×7'
+			enterprise: 'Signed air-gapped CycloneDX SBOM bundles · Business (8×5) & P1 < 1h 24×7 SLAs'
 		}
 	];
 </script>
@@ -45,16 +49,20 @@
 	<div class="container">
 		<div class="section-header-row">
 			<div class="section-header">
-				<h2 id="editions-heading">Open Source Self-Hosted vs. Commercial Pro</h2>
+				<h2 id="editions-heading">Home &amp; Open Source (AGPL-3.0) vs. Office &amp; Enterprise</h2>
 				<p class="section-lead">
-					Permissive Apache-2.0 client SDKs and MCP integrations with zero copyleft friction,
-					paired with AGPL-3.0 core nodes and optional commercial licensing.
+					Free forever at home under <a href={SITE_CONFIG.licenseAgplUrl} target="_blank" rel="noopener noreferrer" class="inline-link mono">AGPL-3.0-only</a>,
+					or licensed under <a href={SITE_CONFIG.commercialUrl} target="_blank" rel="noopener noreferrer" class="inline-link mono">COMMERCIAL.md</a>
+					for office, corporate, and proprietary production use without network-copyleft source disclosure.
 				</p>
 			</div>
 
 			<div class="header-cta">
+				<a href={SITE_CONFIG.commercialUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+					Read COMMERCIAL.md ↗
+				</a>
 				<a href="mailto:{SITE_CONFIG.licensingEmail}" class="btn-primary">
-					Contact Enterprise Licensing
+					Contact Commercial Licensing
 				</a>
 			</div>
 		</div>
@@ -64,8 +72,8 @@
 				<thead>
 					<tr>
 						<th scope="col">Capability</th>
-						<th scope="col">Open Source (Self-Hosted)</th>
-						<th scope="col">Commercial / Enterprise</th>
+						<th scope="col">Home &amp; Open Source (AGPL-3.0 — Free)</th>
+						<th scope="col">Office &amp; Enterprise (COMMERCIAL.md)</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -79,6 +87,18 @@
 				</tbody>
 			</table>
 		</div>
+
+		<p class="licensing-footnote">
+			<strong>Note on model weights &amp; contributors:</strong> Open-weight models loaded by users
+			(such as <span class="mono">Qwen 2.5</span> or <span class="mono">Llama 3.3</span>) retain
+			their respective upstream model licenses, while the <span class="mono">ai-swarm</span> runtime
+			and SDKs are dual-licensed under
+			<a href={SITE_CONFIG.licenseAgplUrl} target="_blank" rel="noopener noreferrer" class="inline-link mono">LICENSE-AGPL</a>
+			(<span class="mono">AGPL-3.0-only</span>) and
+			<a href={SITE_CONFIG.commercialUrl} target="_blank" rel="noopener noreferrer" class="inline-link mono">COMMERCIAL.md</a>.
+			Upstream contributions are governed by
+			<a href={SITE_CONFIG.claUrl} target="_blank" rel="noopener noreferrer" class="inline-link mono">CLA.md</a>.
+		</p>
 	</div>
 </section>
 
@@ -108,6 +128,25 @@
 	.section-lead {
 		color: var(--ink-muted);
 		font-size: 1.02rem;
+	}
+
+	.header-cta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.inline-link {
+		color: var(--accent-mesh);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.licensing-footnote {
+		margin-top: 16px;
+		font-size: 0.88rem;
+		color: var(--ink-muted);
+		max-width: 78ch;
 	}
 
 	.spec-table-wrap {
@@ -190,13 +229,13 @@
 		}
 
 		.editions-table tbody td:first-of-type::before {
-			content: 'Open Source: ';
+			content: 'Home & Open Source (AGPL-3.0): ';
 			font-weight: 600;
 			color: var(--ink-primary);
 		}
 
 		.editions-table tbody td:last-of-type::before {
-			content: 'Commercial / Enterprise: ';
+			content: 'Office & Enterprise (Commercial): ';
 			font-weight: 600;
 			color: var(--accent-mesh);
 		}

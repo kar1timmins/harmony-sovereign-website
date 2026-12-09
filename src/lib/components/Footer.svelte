@@ -19,7 +19,9 @@
 				home and office hardware.
 			</p>
 			<p class="footer-legal mono">
-				Core daemon: AGPL-3.0 · Wire protocol, Rust crate, SDKs &amp; MCP: Apache-2.0
+				Runtime &amp; SDKs: <a href={SITE_CONFIG.licenseAgplUrl} target="_blank" rel="noopener noreferrer">AGPL-3.0-only</a> (Home Free) ·
+				<a href={SITE_CONFIG.commercialUrl} target="_blank" rel="noopener noreferrer">COMMERCIAL.md</a> (Office/Enterprise) ·
+				<a href={SITE_CONFIG.claUrl} target="_blank" rel="noopener noreferrer">CLA.md</a>
 			</p>
 		</div>
 
@@ -64,9 +66,24 @@
 		</div>
 
 		<div class="footer-col">
-			<h3 class="footer-heading">Commercial &amp; Security</h3>
+			<h3 class="footer-heading">Licensing &amp; Security</h3>
 			<ul>
-				<li><a href="/#editions">Open Source vs. Pro</a></li>
+				<li><a href="/#editions">Home (AGPL-3.0) vs. Pro</a></li>
+				<li>
+					<a href={SITE_CONFIG.licenseAgplUrl} target="_blank" rel="noopener noreferrer">
+						LICENSE-AGPL (AGPL-3.0-only) ↗
+					</a>
+				</li>
+				<li>
+					<a href={SITE_CONFIG.commercialUrl} target="_blank" rel="noopener noreferrer">
+						COMMERCIAL.md ↗
+					</a>
+				</li>
+				<li>
+					<a href={SITE_CONFIG.claUrl} target="_blank" rel="noopener noreferrer">
+						CLA.md ↗
+					</a>
+				</li>
 				<li>
 					<a href="mailto:{SITE_CONFIG.licensingEmail}">{SITE_CONFIG.licensingEmail}</a>
 				</li>
@@ -111,6 +128,12 @@
 	.footer-legal {
 		font-size: 0.76rem;
 		color: var(--ink-subtle);
+	}
+
+	.footer-legal a {
+		color: var(--ink-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 
 	.footer-heading {

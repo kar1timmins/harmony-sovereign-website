@@ -524,7 +524,7 @@ function HardwarePoolSimulator($$renderer, $$props) {
 function EcosystemLinks($$renderer) {
   let copiedId = null;
   $$renderer.push(`<section id="ecosystem" class="section-block svelte-1w56yb3" aria-labelledby="ecosystem-heading"><div class="container"><div class="section-header svelte-1w56yb3"><h2 id="ecosystem-heading" class="svelte-1w56yb3">Ecosystem packages, SDKs &amp; community</h2> <p class="section-lead svelte-1w56yb3">Connect existing editor agents, TypeScript or Python services, and cluster nodes with
-				Apache-2.0 client libraries and official MCP tooling.</p></div> <div class="ledger-table svelte-1w56yb3"><!--[-->`);
+				AGPL-3.0-only / COMMERCIAL.md dual-licensed client libraries and MCP tooling.</p></div> <div class="ledger-table svelte-1w56yb3"><!--[-->`);
   const each_array = ensure_array_like(ECOSYSTEM_ITEMS);
   for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
     let item = each_array[$$index];
@@ -548,14 +548,14 @@ function EditionsCompare($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {
     const rows = [
       {
-        capability: "Core inference & federated RAG engine",
-        openSource: "AGPL-3.0 (free for internal home, lab & company clusters)",
-        enterprise: "Commercial AGPL-3.0 exemption for hosted SaaS & OEM appliances"
+        capability: "License & scope",
+        openSource: "AGPL-3.0-only — free forever for personal home labs, individual developers, research, and open-source projects",
+        enterprise: "Commercial License (COMMERCIAL.md) — required for commercial, office, or corporate production deployments without AGPL-3.0 network-copyleft obligations"
       },
       {
-        capability: "SDKs, MCP server & wire protocol",
-        openSource: "Apache-2.0 (@ai-swarm/sdk, ai-swarm, @ai-swarm/mcp-server, protocol)",
-        enterprise: "Apache-2.0 + Corporate CLA countersignature & legal indemnification"
+        capability: "Runtime, SDKs, MCP & wire protocol",
+        openSource: "Full ai-swarm runtime, wire protocol, TypeScript/Python SDKs & MCP server under GNU AGPLv3 (LICENSE-AGPL)",
+        enterprise: "Commercial exemption across ai-swarm runtime, SDKs & MCP server plus Corporate CLA (CLA.md) & legal indemnification"
       },
       {
         capability: "Identity & access control",
@@ -563,9 +563,9 @@ function EditionsCompare($$renderer, $$props) {
         enterprise: "SSO / OIDC / SAML (Entra ID, Okta), tenant RBAC & knowledge ACLs"
       },
       {
-        capability: "Hardware security & compliance",
+        capability: "Hardware security & governance",
         openSource: "Self-signed Ed25519/TLS leaf certs per node",
-        enterprise: "PKCS#11 / HSM identity keys, auto rotation & FIPS-aligned crypto builds"
+        enterprise: "PKCS#11 / HSM identity keys, automated cert rotation & FIPS-aligned crypto builds"
       },
       {
         capability: "Accounting & cluster federation",
@@ -575,17 +575,21 @@ function EditionsCompare($$renderer, $$props) {
       {
         capability: "Delivery & support SLAs",
         openSource: "GitHub source, Cargo/Docker builds & Discord community",
-        enterprise: "Signed air-gapped CycloneDX SBOM bundles · Business (8×5) & P1 < 1h 24×7"
+        enterprise: "Signed air-gapped CycloneDX SBOM bundles · Business (8×5) & P1 < 1h 24×7 SLAs"
       }
     ];
-    $$renderer2.push(`<section id="editions" class="section-block svelte-1heo91a" aria-labelledby="editions-heading"><div class="container"><div class="section-header-row svelte-1heo91a"><div class="section-header svelte-1heo91a"><h2 id="editions-heading" class="svelte-1heo91a">Open Source Self-Hosted vs. Commercial Pro</h2> <p class="section-lead svelte-1heo91a">Permissive Apache-2.0 client SDKs and MCP integrations with zero copyleft friction,
-					paired with AGPL-3.0 core nodes and optional commercial licensing.</p></div> <div class="header-cta"><a${attr("href", `mailto:${stringify(SITE_CONFIG.licensingEmail)}`)} class="btn-primary">Contact Enterprise Licensing</a></div></div> <div class="spec-table-wrap svelte-1heo91a"><table class="editions-table svelte-1heo91a"><thead class="svelte-1heo91a"><tr class="svelte-1heo91a"><th scope="col" class="svelte-1heo91a">Capability</th><th scope="col" class="svelte-1heo91a">Open Source (Self-Hosted)</th><th scope="col" class="svelte-1heo91a">Commercial / Enterprise</th></tr></thead><tbody class="svelte-1heo91a"><!--[-->`);
+    $$renderer2.push(`<section id="editions" class="section-block svelte-1heo91a" aria-labelledby="editions-heading"><div class="container"><div class="section-header-row svelte-1heo91a"><div class="section-header svelte-1heo91a"><h2 id="editions-heading" class="svelte-1heo91a">Home &amp; Open Source (AGPL-3.0) vs. Office &amp; Enterprise</h2> <p class="section-lead svelte-1heo91a">Free forever at home under <a${attr("href", SITE_CONFIG.licenseAgplUrl)} target="_blank" rel="noopener noreferrer" class="inline-link mono svelte-1heo91a">AGPL-3.0-only</a>,
+					or licensed under <a${attr("href", SITE_CONFIG.commercialUrl)} target="_blank" rel="noopener noreferrer" class="inline-link mono svelte-1heo91a">COMMERCIAL.md</a> for office, corporate, and proprietary production use without network-copyleft source disclosure.</p></div> <div class="header-cta svelte-1heo91a"><a${attr("href", SITE_CONFIG.commercialUrl)} target="_blank" rel="noopener noreferrer" class="btn-secondary">Read COMMERCIAL.md ↗</a> <a${attr("href", `mailto:${stringify(SITE_CONFIG.licensingEmail)}`)} class="btn-primary">Contact Commercial Licensing</a></div></div> <div class="spec-table-wrap svelte-1heo91a"><table class="editions-table svelte-1heo91a"><thead class="svelte-1heo91a"><tr class="svelte-1heo91a"><th scope="col" class="svelte-1heo91a">Capability</th><th scope="col" class="svelte-1heo91a">Home &amp; Open Source (AGPL-3.0 — Free)</th><th scope="col" class="svelte-1heo91a">Office &amp; Enterprise (COMMERCIAL.md)</th></tr></thead><tbody class="svelte-1heo91a"><!--[-->`);
     const each_array = ensure_array_like(rows);
     for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
       let row = each_array[$$index];
       $$renderer2.push(`<tr class="svelte-1heo91a"><th scope="row" class="svelte-1heo91a">${escape_html(row.capability)}</th><td class="svelte-1heo91a">${escape_html(row.openSource)}</td><td class="svelte-1heo91a">${escape_html(row.enterprise)}</td></tr>`);
     }
-    $$renderer2.push(`<!--]--></tbody></table></div></div></section>`);
+    $$renderer2.push(`<!--]--></tbody></table></div> <p class="licensing-footnote svelte-1heo91a"><strong>Note on model weights &amp; contributors:</strong> Open-weight models loaded by users
+			(such as <span class="mono">Qwen 2.5</span> or <span class="mono">Llama 3.3</span>) retain
+			their respective upstream model licenses, while the <span class="mono">ai-swarm</span> runtime
+			and SDKs are dual-licensed under <a${attr("href", SITE_CONFIG.licenseAgplUrl)} target="_blank" rel="noopener noreferrer" class="inline-link mono svelte-1heo91a">LICENSE-AGPL</a> (<span class="mono">AGPL-3.0-only</span>) and <a${attr("href", SITE_CONFIG.commercialUrl)} target="_blank" rel="noopener noreferrer" class="inline-link mono svelte-1heo91a">COMMERCIAL.md</a>.
+			Upstream contributions are governed by <a${attr("href", SITE_CONFIG.claUrl)} target="_blank" rel="noopener noreferrer" class="inline-link mono svelte-1heo91a">CLA.md</a>.</p></div></section>`);
   });
 }
 function _page($$renderer) {

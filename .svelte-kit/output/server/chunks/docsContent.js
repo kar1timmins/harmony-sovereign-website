@@ -217,6 +217,13 @@ const DOC_PAGES = [
           "On private or loopback listen addresses, nodes emit UDP LAN discovery beacons by default (--lan-discovery; disable with --no-lan-discovery). For multi-subnet or Kubernetes deployments, pass repeatable --dns-seed <HOST[:PORT]> flags.",
           "Documents indexed via --knowledge-dir stay on the host that owns them. Peers advertise compact RAGRoute summaries (64-bit LSH centroids and 2048-bit lexical Bloom filters) so only relevant nodes are queried, combining Tantivy BM25 and TurboQuant 3.5-bit vectors."
         ]
+      },
+      {
+        heading: "3. Dual Licensing & Governance (AGPL-3.0-only + COMMERCIAL.md)",
+        paragraphs: [
+          "The ai-swarm runtime, wire protocol, TypeScript/Python SDKs, and MCP server are free for personal home labs, individual developers, research, and open-source projects under LICENSE-AGPL (AGPL-3.0-only): https://github.com/ai-swarm/ai-swarm/blob/main/LICENSE-AGPL.",
+          "Commercial, office, or corporate production deployments that do not disclose network-service source under AGPL-3.0 require a Commercial License under COMMERCIAL.md (https://github.com/ai-swarm/ai-swarm/blob/main/COMMERCIAL.md). Upstream contributions follow CLA.md (https://github.com/ai-swarm/ai-swarm/blob/main/CLA.md). Open-weight models loaded by users (e.g. Qwen 2.5, Llama 3.3) retain their own upstream licenses."
+        ]
       }
     ]
   },
@@ -227,7 +234,7 @@ const DOC_PAGES = [
     summary: "Connect Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot to your local AI Swarm gateway via @ai-swarm/mcp-server.",
     sections: [
       {
-        heading: "1. Exposed MCP tools (Apache-2.0)",
+        heading: "1. Exposed MCP tools (AGPL-3.0-only / COMMERCIAL.md)",
         paragraphs: [
           "The official @ai-swarm/mcp-server package bridges your AI coding assistant to your private federated RAG corpus and recursive Starlark deep-research engine over stdio or Streamable HTTP (/mcp)."
         ],
