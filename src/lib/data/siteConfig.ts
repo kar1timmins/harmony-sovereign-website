@@ -21,21 +21,21 @@ export const SITE_CONFIG = {
 	tagline: 'Pool the hardware you already own. Keep every token on your network.',
 	description:
 		'Turn everyday laptops, mini-PCs, Macs, and desktop GPUs into a private, encrypted AI cluster on your home or office network—zero cloud data egress and $0/mo API spend.',
-	url: 'https://ai-swarm.dev',
-	repoUrl: 'https://github.com/ai-swarm-sovereign/ai-swarm',
-	licenseAgplUrl: 'https://github.com/ai-swarm-sovereign/ai-swarm/blob/main/LICENSE-AGPL',
-	commercialUrl: 'https://github.com/ai-swarm-sovereign/ai-swarm/blob/main/COMMERCIAL.md',
-	claUrl: 'https://github.com/ai-swarm-sovereign/ai-swarm/blob/main/CLA.md',
+	url: 'https://harmony.dev',
+	repoUrl: 'https://github.com/harmony-sovereign/harmony',
+	licenseAgplUrl: 'https://github.com/harmony-sovereign/harmony/blob/main/LICENSE-AGPL',
+	commercialUrl: 'https://github.com/harmony-sovereign/harmony/blob/main/COMMERCIAL.md',
+	claUrl: 'https://github.com/harmony-sovereign/harmony/blob/main/CLA.md',
 	discordUrl: 'https://discord.gg/kB9Jh6M6u',
-	npmSdkPackage: '@ai-swarm/sdk',
-	npmMcpPackage: '@ai-swarm/mcp-server',
-	npmMcpUrl: 'https://www.npmjs.com/package/@ai-swarm/mcp-server',
-	npmSdkUrl: 'https://www.npmjs.com/package/@ai-swarm/sdk',
-	pythonUrl: 'https://pypi.org/project/ai-swarm-sovereign/',
-	pythonPackage: 'ai-swarm',
-	rustCrate: 'ai-swarm-node',
-	licensingEmail: 'licensing@ai-swarm.dev',
-	securityEmail: 'security@ai-swarm.dev'
+	npmSdkPackage: '@harmony/sdk',
+	npmMcpPackage: '@harmony/mcp-server',
+	npmMcpUrl: 'https://www.npmjs.com/package/@harmony/mcp-server',
+	npmSdkUrl: 'https://www.npmjs.com/package/@harmony/sdk',
+	pythonUrl: 'https://pypi.org/project/harmony-sovereign/',
+	pythonPackage: 'harmony',
+	rustCrate: 'harmony-node',
+	licensingEmail: 'licensing@harmony.dev',
+	securityEmail: 'security@harmony.dev'
 } as const;
 
 export const NAV_LINKS: NavLink[] = [
@@ -52,10 +52,10 @@ export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
 	{
 		id: 'mcp-server',
 		name: 'MCP v2 Server',
-		packageOrHandle: '@ai-swarm/mcp-server',
+		packageOrHandle: '@harmony/mcp-server',
 		summary:
 			'Connect Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot to federated RAG and deep research.',
-		command: 'npx -y @ai-swarm/mcp-server',
+		command: 'npx -y @harmony/mcp-server',
 		href: SITE_CONFIG.npmMcpUrl,
 		external: true,
 		ctaLabel: 'MCP Package'
@@ -63,9 +63,9 @@ export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
 	{
 		id: 'ts-python-sdk',
 		name: 'TypeScript & Python SDKs',
-		packageOrHandle: '@ai-swarm/sdk · ai-swarm',
+		packageOrHandle: '@harmony/sdk · harmony',
 		summary: 'Typed client libraries under AGPL-3.0-only for home/OSS, or COMMERCIAL.md for proprietary apps.',
-		command: 'npm install @ai-swarm/sdk',
+		command: 'npm install @harmony/sdk',
 		href: SITE_CONFIG.npmSdkUrl,
 		external: true,
 		ctaLabel: 'View SDK'
@@ -82,7 +82,7 @@ export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
 	{
 		id: 'github',
 		name: 'Source & Issues',
-		packageOrHandle: 'github.com/ai-swarm',
+		packageOrHandle: 'github.com/harmony',
 		summary: 'Pure-Rust inference engine, runtime, wire protocol, and SDKs (AGPL-3.0-only / COMMERCIAL.md).',
 		href: SITE_CONFIG.repoUrl,
 		external: true,
@@ -91,7 +91,7 @@ export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
 	{
 		id: 'discord',
 		name: 'Community Mesh',
-		packageOrHandle: 'discord.gg/ai-swarm',
+		packageOrHandle: 'discord.gg/harmony',
 		summary: 'Cluster topology clinics, hardware sizing help, and release coordination with maintainers.',
 		href: SITE_CONFIG.discordUrl,
 		external: true,

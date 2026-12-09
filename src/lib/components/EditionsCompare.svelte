@@ -18,9 +18,9 @@
 		{
 			capability: 'Runtime, SDKs, MCP & wire protocol',
 			openSource:
-				'Full ai-swarm runtime, wire protocol, TypeScript/Python SDKs & MCP server under GNU AGPLv3 (LICENSE-AGPL)',
+				'Full harmony runtime, wire protocol, TypeScript/Python SDKs & MCP server under GNU AGPLv3 (LICENSE-AGPL)',
 			enterprise:
-				'Commercial exemption across ai-swarm runtime, SDKs & MCP server plus Corporate CLA (CLA.md) & legal indemnification'
+				'Commercial exemption across harmony runtime, SDKs & MCP server plus Corporate CLA (CLA.md) & legal indemnification'
 		},
 		{
 			capability: 'Identity & access control',
@@ -91,7 +91,7 @@
 		<p class="licensing-footnote">
 			<strong>Note on model weights &amp; contributors:</strong> Open-weight models loaded by users
 			(such as <span class="mono">Qwen 2.5</span> or <span class="mono">Llama 3.3</span>) retain
-			their respective upstream model licenses, while the <span class="mono">ai-swarm</span> runtime
+			their respective upstream model licenses, while the <span class="mono">harmony</span> runtime
 			and SDKs are dual-licensed under
 			<a href={SITE_CONFIG.licenseAgplUrl} target="_blank" rel="noopener noreferrer" class="inline-link mono">LICENSE-AGPL</a>
 			(<span class="mono">AGPL-3.0-only</span>) and

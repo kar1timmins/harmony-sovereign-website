@@ -20,7 +20,7 @@
 	);
 	let preset = $state<ResourcePreset>('balanced');
 	let workload = $state<WorkloadKind>('all-rounder');
-	let execBin = $state<'./ai-swarm' | '.\\ai-swarm.exe'>('./ai-swarm');
+	let execBin = $state<'./harmony' | '.\\harmony.exe'>('./harmony');
 
 	function toggleDevice(id: string) {
 		if (selectedIds.includes(id)) {
@@ -234,18 +234,18 @@
 							<button
 								type="button"
 								class="exec-opt"
-								class:active={execBin === './ai-swarm'}
-								onclick={() => (execBin = './ai-swarm')}
+								class:active={execBin === './harmony'}
+								onclick={() => (execBin = './harmony')}
 							>
-								./ai-swarm
+								./harmony
 							</button>
 							<button
 								type="button"
 								class="exec-opt"
-								class:active={execBin === '.\\ai-swarm.exe'}
-								onclick={() => (execBin = '.\\ai-swarm.exe')}
+								class:active={execBin === '.\\harmony.exe'}
+								onclick={() => (execBin = '.\\harmony.exe')}
 							>
-								.\ai-swarm.exe
+								.\harmony.exe
 							</button>
 						</div>
 					</div>

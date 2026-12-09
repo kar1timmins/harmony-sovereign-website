@@ -3,10 +3,10 @@
 	import HomeSwarmCanvas from './HomeSwarmCanvas.svelte';
 
 	type QuickstartTab = 'scan' | 'serve' | 'contribute';
-	type BinaryExec = './ai-swarm' | '.\\ai-swarm.exe' | '.\\target\\release\\ai-swarm.exe';
+	type BinaryExec = './harmony' | '.\\harmony.exe' | '.\\target\\release\\harmony.exe';
 
 	let activeTab = $state<QuickstartTab>('scan');
-	let execBin = $state<BinaryExec>('./ai-swarm');
+	let execBin = $state<BinaryExec>('./harmony');
 
 	let snippets = $derived<Record<QuickstartTab, { label: string; code: string; note: string }>>({
 		scan: {
@@ -85,26 +85,26 @@
 						<button
 							type="button"
 							class="exec-btn"
-							class:active={execBin === './ai-swarm'}
-							onclick={() => (execBin = './ai-swarm')}
+							class:active={execBin === './harmony'}
+							onclick={() => (execBin = './harmony')}
 						>
-							./ai-swarm
+							./harmony
 						</button>
 						<button
 							type="button"
 							class="exec-btn"
-							class:active={execBin === '.\\ai-swarm.exe'}
-							onclick={() => (execBin = '.\\ai-swarm.exe')}
+							class:active={execBin === '.\\harmony.exe'}
+							onclick={() => (execBin = '.\\harmony.exe')}
 						>
-							.\ai-swarm.exe
+							.\harmony.exe
 						</button>
 					</div>
 				</div>
 
 				<CodeCopyBlock label={currentSnippet.label} code={currentSnippet.code} compact={true} />
 				<p class="snippet-note">
-					{currentSnippet.note} On macOS/Linux run <code class="mono">chmod +x ai-swarm</code> once;
-					from Windows source builds use <code class="mono">.\target\release\ai-swarm.exe</code>.
+					{currentSnippet.note} On macOS/Linux run <code class="mono">chmod +x harmony</code> once;
+					from Windows source builds use <code class="mono">.\target\release\harmony.exe</code>.
 				</p>
 			</div>
 		</div>

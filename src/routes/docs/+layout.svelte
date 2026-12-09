@@ -61,7 +61,7 @@
 				<ul class="sidebar-list">
 					<li>
 						<a href={SITE_CONFIG.pythonUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
-							PyPI: @ai-swarm/cli ↗
+							PyPI: @harmony/cli ↗
 						</a>
 					</li>
 					<li>

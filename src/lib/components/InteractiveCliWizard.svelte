@@ -7,15 +7,15 @@
 
 	type MachineView = 'host' | 'join';
 	type WizardStepId = 1 | 2 | 3 | 4;
-	type BinaryVariant = './ai-swarm' | '.\\ai-swarm.exe' | '.\\target\\release\\ai-swarm.exe';
+	type BinaryVariant = './harmony' | '.\\harmony.exe' | '.\\target\\release\\harmony.exe';
 
 	let machine = $state<MachineView>('host');
 	let step = $state<WizardStepId>(1);
-	let binaryName = $state<BinaryVariant>('./ai-swarm');
+	let binaryName = $state<BinaryVariant>('./harmony');
 	let copied = $state(false);
 	let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
-	let shellPrompt = $derived(binaryName === './ai-swarm' ? `$ ${binaryName}` : `PS> ${binaryName}`);
+	let shellPrompt = $derived(binaryName === './harmony' ? `$ ${binaryName}` : `PS> ${binaryName}`);
 
 	interface StepSpec {
 		id: WizardStepId;
@@ -34,7 +34,7 @@
 			label: '1. Launch & Hardware Scan',
 			hostTitle: 'Run the binary with zero flags to scan your machine',
 			hostExplain:
-				'Run ./ai-swarm (after chmod +x ai-swarm) on macOS/Linux, or .\\ai-swarm.exe in PowerShell. It detects CPU cores, free RAM, and GPUs while reserving 350 MB VRAM for display.',
+				'Run ./harmony (after chmod +x harmony) on macOS/Linux, or .\\harmony.exe in PowerShell. It detects CPU cores, free RAM, and GPUs while reserving 350 MB VRAM for display.',
 			hostTerminal: [
 				shellPrompt,
 				'  [NODE-0] ━━▶ [GATEWAY] ━━▶ [NODE-1]   (750ms · NO_COLOR supported)',
@@ -58,13 +58,13 @@
 			label: '2. [Step 1/3] Swarm Role',
 			hostTitle: 'Create a new Swarm (Gateway + Worker)',
 			hostExplain:
-				'Choose [1] to generate ~/.ai-swarm/identity.key and cluster.secret, bind UDP 0.0.0.0:7777 (auto-incrementing to 7778+ if busy), and act as the local gateway.',
+				'Choose [1] to generate ~/.harmony/identity.key and cluster.secret, bind UDP 0.0.0.0:7777 (auto-incrementing to 7778+ if busy), and act as the local gateway.',
 			hostTerminal: [
 				'[Step 1/3] Swarm Role',
 				'  [1] Create a new Swarm (Gateway + Worker)  [default]',
 				'  [2] Join an existing Swarm (Worker only)',
 				'Select role [1/2] (default: 1) > 1',
-				'  ✓ Generated ~/.ai-swarm/identity.key & cluster.secret'
+				'  ✓ Generated ~/.harmony/identity.key & cluster.secret'
 			],
 			joinTitle: 'Join an existing Swarm with the swarm:// URI',
 			joinExplain:
@@ -83,7 +83,7 @@
 			label: '3. [Step 2–3/3] Model & Preset',
 			hostTitle: 'Pick model weights, layer slice & resource allocation',
 			hostExplain:
-				'Point to a local model folder (auto-resolving tokenizer.json) or Hugging Face repo, choose auto layers, and select [1] Balanced (50% RAM / 80% VRAM). Saved to ~/.ai-swarm/config.toml.',
+				'Point to a local model folder (auto-resolving tokenizer.json) or Hugging Face repo, choose auto layers, and select [1] Balanced (50% RAM / 80% VRAM). Saved to ~/.harmony/config.toml.',
 			hostTerminal: [
 				'[Step 2/3] Model Weights & Layer Slice',
 				'  [1] Local model directory or file (Safetensors / GGUF)',
@@ -102,7 +102,7 @@
 			],
 			joinTitle: 'Auto-claim uncovered layers & save config.toml',
 			joinExplain:
-				'Machine 2 selects auto layers to claim the remaining slice from Machine 1, picks Balanced allocation, and saves ~/.ai-swarm/config.toml.',
+				'Machine 2 selects auto layers to claim the remaining slice from Machine 1, picks Balanced allocation, and saves ~/.harmony/config.toml.',
 			joinTerminal: [
 				'[Step 2/3] Model Weights & Layer Slice',
 				'Select model source [1/2] (default: 2) > 1',
@@ -212,24 +212,24 @@
 						<button
 							type="button"
 							class="os-btn"
-							class:active={binaryName === './ai-swarm'}
-							onclick={() => (binaryName = './ai-swarm')}
+							class:active={binaryName === './harmony'}
+							onclick={() => (binaryName = './harmony')}
 						>
 							macOS / Linux
 						</button>
 						<button
 							type="button"
 							class="os-btn"
-							class:active={binaryName === '.\\ai-swarm.exe'}
-							onclick={() => (binaryName = '.\\ai-swarm.exe')}
+							class:active={binaryName === '.\\harmony.exe'}
+							onclick={() => (binaryName = '.\\harmony.exe')}
 						>
 							Windows
 						</button>
 						<button
 							type="button"
 							class="os-btn"
-							class:active={binaryName === '.\\target\\release\\ai-swarm.exe'}
-							onclick={() => (binaryName = '.\\target\\release\\ai-swarm.exe')}
+							class:active={binaryName === '.\\target\\release\\harmony.exe'}
+							onclick={() => (binaryName = '.\\target\\release\\harmony.exe')}
 						>
 							Source Build
 						</button>

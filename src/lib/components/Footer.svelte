@@ -43,17 +43,17 @@
 			<ul>
 				<li>
 					<a href={SITE_CONFIG.pythonUrl} target="_blank" rel="noopener noreferrer">
-						PyPI: ai-swarm-sovereign ↗
+						PyPI: harmony-sovereign ↗
 					</a>
 				</li>
 				<li>
 					<a href={SITE_CONFIG.npmMcpUrl} target="_blank" rel="noopener noreferrer">
-						MCP: @ai-swarm/mcp-server ↗
+						MCP: @harmony/mcp-server ↗
 					</a>
 				</li>
 				<li>
 					<a href={SITE_CONFIG.npmSdkUrl} target="_blank" rel="noopener noreferrer">
-						SDK: @ai-swarm/sdk ↗
+						SDK: @harmony/sdk ↗
 					</a>
 				</li>
 				<li>

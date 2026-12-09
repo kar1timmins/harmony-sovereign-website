@@ -22,7 +22,7 @@
 				'Pin explicit identities with --bootstrap-peers <peer-id>@<host:port>',
 				'Gate cluster admission with --cluster-secret or --allowed-peers-file'
 			],
-			command: './ai-swarm scan --workload all-rounder --preset balanced'
+			command: './harmony scan --workload all-rounder --preset balanced'
 		},
 		{
 			id: 2,
@@ -36,7 +36,7 @@
 				'--wire-dtype f16 cuts wire traffic by 50%; int8 saves ~75%',
 				'Live --rebalance-on-join splits contiguous slices when new peers arrive'
 			],
-			command: './ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto contribute'
+			command: './harmony --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto contribute'
 		},
 		{
 			id: 3,
@@ -51,7 +51,7 @@
 				'Expose swarm_search_knowledge & swarm_deep_research over MCP v2'
 			],
 			command:
-				'./ai-swarm --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve'
+				'./harmony --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve'
 		}
 	];
 

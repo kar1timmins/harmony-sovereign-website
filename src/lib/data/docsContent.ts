@@ -26,7 +26,7 @@ export const DOC_PAGES: DocPage[] = [
 		title: 'Quickstart: Interactive CLI Wizard & Binary Setup',
 		shortTitle: 'Quickstart',
 		summary:
-			'Launch the binary with zero flags (./ai-swarm or .\\ai-swarm.exe) to scan hardware, save ~/.ai-swarm/config.toml, pair a second machine via swarm://, or run explicit subcommands.',
+			'Launch the binary with zero flags (./harmony or .\\harmony.exe) to scan hardware, save ~/.harmony/config.toml, pair a second machine via swarm://, or run explicit subcommands.',
 		sections: [
 			{
 				heading: '1. Running the binary (Windows PowerShell, macOS & Linux)',
@@ -36,35 +36,35 @@ export const DOC_PAGES: DocPage[] = [
 				table: {
 					columns: ['Environment', 'Exact Command'],
 					rows: [
-						['Windows (PowerShell — downloaded release)', '.\\ai-swarm.exe'],
-						['Windows (PowerShell — built from source)', '.\\target\\release\\ai-swarm.exe'],
-						['macOS / Linux (after chmod +x ai-swarm)', './ai-swarm'],
+						['Windows (PowerShell — downloaded release)', '.\\harmony.exe'],
+						['Windows (PowerShell — built from source)', '.\\target\\release\\harmony.exe'],
+						['macOS / Linux (after chmod +x harmony)', './harmony'],
 						['Global PATH install (optional, any directory)', 'cargo install --path crates/node-daemon']
 					]
 				},
 				code: {
 					label: 'First Launch by OS',
 					snippet:
-						'# Windows PowerShell (downloaded release)\n.\\ai-swarm.exe\n\n# Windows PowerShell (source build)\n.\\target\\release\\ai-swarm.exe\n\n# macOS / Linux\nchmod +x ai-swarm && ./ai-swarm'
+						'# Windows PowerShell (downloaded release)\n.\\harmony.exe\n\n# Windows PowerShell (source build)\n.\\target\\release\\harmony.exe\n\n# macOS / Linux\nchmod +x harmony && ./harmony'
 				}
 			},
 			{
 				heading: '2. Zero-flag wizard & saved config reload',
 				paragraphs: [
-					'Running ./ai-swarm or .\\ai-swarm.exe with zero flags opens the 3-step guided setup: [Step 1/3] Swarm Role, [Step 2/3] Model Weights & Layer Slice, and [Step 3/3] Resource Allocation. It writes ~/.ai-swarm/identity.key, cluster.secret, and ~/.ai-swarm/config.toml.',
-					'On subsequent launches, press [Enter] to reload ~/.ai-swarm/config.toml immediately, press [r] to reconfigure, or run ./ai-swarm setup (or .\\ai-swarm.exe setup).'
+					'Running ./harmony or .\\harmony.exe with zero flags opens the 3-step guided setup: [Step 1/3] Swarm Role, [Step 2/3] Model Weights & Layer Slice, and [Step 3/3] Resource Allocation. It writes ~/.harmony/identity.key, cluster.secret, and ~/.harmony/config.toml.',
+					'On subsequent launches, press [Enter] to reload ~/.harmony/config.toml immediately, press [r] to reconfigure, or run ./harmony setup (or .\\harmony.exe setup).'
 				]
 			},
 			{
 				heading: '3. Pairing extra machines & testing two terminals locally',
 				paragraphs: [
 					'The host prints === AI Swarm Ready === with a copyable Join URI: swarm://<PEER_ID>@<HOST>:<PORT>?token=<HEX_SECRET>. Run the binary on a second laptop, choose [2] Join an existing Swarm (Worker only), and paste that URI.',
-					'If UDP :7777 is already bound (such as running two terminals on one machine), ai-swarm automatically steps to 7778+ and isolates keys per port in ~/.ai-swarm/identity-<PORT>.key.'
+					'If UDP :7777 is already bound (such as running two terminals on one machine), harmony automatically steps to 7778+ and isolates keys per port in ~/.harmony/identity-<PORT>.key.'
 				],
 				code: {
 					label: 'Explicit Local Multi-Node Split (0-14 & 14-28)',
 					snippet:
-						'# Terminal 1 (macOS/Linux): Gateway + layers 0-14 (--open launches dashboard)\n./ai-swarm --candle-model ./models/qwen_2_5_7b --tokenizer-path ./models/qwen_2_5_7b/tokenizer.json \\\n  --layers 0-14 serve --http-listen-addr 127.0.0.1:8787 --open\n\n# Terminal 2 (macOS/Linux): Worker on port 7778 hosting layers 14-28\n./ai-swarm --listen-addr 127.0.0.1:7778 --candle-model ./models/qwen_2_5_7b \\\n  --tokenizer-path ./models/qwen_2_5_7b/tokenizer.json --layers 14-28 \\\n  --bootstrap-peers 127.0.0.1:7777 contribute'
+						'# Terminal 1 (macOS/Linux): Gateway + layers 0-14 (--open launches dashboard)\n./harmony --candle-model ./models/qwen_2_5_7b --tokenizer-path ./models/qwen_2_5_7b/tokenizer.json \\\n  --layers 0-14 serve --http-listen-addr 127.0.0.1:8787 --open\n\n# Terminal 2 (macOS/Linux): Worker on port 7778 hosting layers 14-28\n./harmony --listen-addr 127.0.0.1:7778 --candle-model ./models/qwen_2_5_7b \\\n  --tokenizer-path ./models/qwen_2_5_7b/tokenizer.json --layers 14-28 \\\n  --bootstrap-peers 127.0.0.1:7777 contribute'
 				}
 			},
 			{
@@ -75,25 +75,25 @@ export const DOC_PAGES: DocPage[] = [
 				table: {
 					columns: ['Subcommand', 'Purpose'],
 					rows: [
-						['./ai-swarm (or .\\ai-swarm.exe)', 'Zero-flag interactive wizard (or [Enter] reload from ~/.ai-swarm/config.toml)'],
-						['./ai-swarm serve --open', 'Start OpenAI-compatible gateway (:8787) and open /dashboard'],
-						['./ai-swarm contribute', 'Join an existing swarm and host an assigned or auto-sized layer slice'],
-						['./ai-swarm scan', 'Probe local RAM/VRAM/GPUs and rank models for your cluster'],
-						['./ai-swarm setup', 'Re-run the 3-step guided configuration wizard'],
-						['./ai-swarm chat "text"', 'Ask one question directly from the terminal'],
-						['./ai-swarm bench', 'Measure throughput, TTFT, and wire bandwidth savings']
+						['./harmony (or .\\harmony.exe)', 'Zero-flag interactive wizard (or [Enter] reload from ~/.harmony/config.toml)'],
+						['./harmony serve --open', 'Start OpenAI-compatible gateway (:8787) and open /dashboard'],
+						['./harmony contribute', 'Join an existing swarm and host an assigned or auto-sized layer slice'],
+						['./harmony scan', 'Probe local RAM/VRAM/GPUs and rank models for your cluster'],
+						['./harmony setup', 'Re-run the 3-step guided configuration wizard'],
+						['./harmony chat "text"', 'Ask one question directly from the terminal'],
+						['./harmony bench', 'Measure throughput, TTFT, and wire bandwidth savings']
 					]
 				}
 			},
 			{
 				heading: '5. Pure-Rust builds & optional GPU kernels',
 				paragraphs: [
-					'The default pure-Rust CandleSliceBackend requires no C++, cmake, or libclang. Optional Cargo features enable Apple Metal or NVIDIA CUDA kernels, and cargo install --path crates/node-daemon installs ai-swarm globally on your PATH.'
+					'The default pure-Rust CandleSliceBackend requires no C++, cmake, or libclang. Optional Cargo features enable Apple Metal or NVIDIA CUDA kernels, and cargo install --path crates/node-daemon installs harmony globally on your PATH.'
 				],
 				code: {
 					label: 'Cargo Feature Builds & Optional PATH Install',
 					snippet:
-						'cargo build --release                                  # Pure-Rust CPU + QUIC + RAG\ncargo build --release --features node-daemon/metal      # Apple Silicon GPU\ncargo build --release --features node-daemon/cuda       # NVIDIA CUDA kernels\ncargo install --path crates/node-daemon                # Optional global `ai-swarm` on PATH'
+						'cargo build --release                                  # Pure-Rust CPU + QUIC + RAG\ncargo build --release --features node-daemon/metal      # Apple Silicon GPU\ncargo build --release --features node-daemon/cuda       # NVIDIA CUDA kernels\ncargo install --path crates/node-daemon                # Optional global `harmony` on PATH'
 				}
 			}
 		]
@@ -120,12 +120,12 @@ export const DOC_PAGES: DocPage[] = [
 			{
 				heading: '2. Single-container Gateway & Worker commands',
 				paragraphs: [
-					'Expose TCP 8787 (HTTP API & dashboard) and UDP 7777 (QUIC mesh) when running standalone containers. Mount local weights read-only at /models and persist Tantivy RAG indexes plus identity keys in /var/lib/ai-swarm.'
+					'Expose TCP 8787 (HTTP API & dashboard) and UDP 7777 (QUIC mesh) when running standalone containers. Mount local weights read-only at /models and persist Tantivy RAG indexes plus identity keys in /var/lib/harmony.'
 				],
 				code: {
 					label: 'Standalone Gateway & GPU Worker',
 					snippet:
-						'# Gateway container (CPU)\ndocker run --rm -p 8787:8787 -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v ai-swarm-data:/var/lib/ai-swarm \\\n  -e AI_SWARM_CLUSTER_SECRET="change-me" \\\n  ghcr.io/example/ai-swarm:latest \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --tokenizer-path /models/tokenizer.json \\\n  --layers auto --data-dir /var/lib/ai-swarm serve --http-listen-addr 0.0.0.0:8787\n\n# GPU Worker container (--gpus all)\ndocker run --rm --gpus all -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v ai-swarm-hf:/var/lib/aiswarm/.cache/huggingface \\\n  -e AI_SWARM_CLUSTER_SECRET="change-me" \\\n  ghcr.io/example/ai-swarm:cuda \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --layers auto \\\n  --bootstrap-peers 192.168.1.10:7777 contribute'
+						'# Gateway container (CPU)\ndocker run --rm -p 8787:8787 -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v harmony-data:/var/lib/harmony \\\n  -e AI_SWARM_CLUSTER_SECRET="change-me" \\\n  ghcr.io/example/harmony:latest \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --tokenizer-path /models/tokenizer.json \\\n  --layers auto --data-dir /var/lib/harmony serve --http-listen-addr 0.0.0.0:8787\n\n# GPU Worker container (--gpus all)\ndocker run --rm --gpus all -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v harmony-hf:/var/lib/aiswarm/.cache/huggingface \\\n  -e AI_SWARM_CLUSTER_SECRET="change-me" \\\n  ghcr.io/example/harmony:cuda \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --layers auto \\\n  --bootstrap-peers 192.168.1.10:7777 contribute'
 				}
 			},
 			{
@@ -151,13 +151,13 @@ export const DOC_PAGES: DocPage[] = [
 			{
 				heading: '1. Core manifests & DNS service discovery',
 				paragraphs: [
-					'The deploy/k8s/ directory provides a Gateway Deployment (deploy/k8s/gateway-deployment.yaml), a Worker StatefulSet (deploy/k8s/worker-statefulset.yaml) using --layers auto (or deterministic hostname slicing 0-14 / 14-28), and a headless UDP service for --dns-seed ai-swarm-headless.default.svc.cluster.local:7777.',
-					'Store the shared admission secret in a Kubernetes Secret (ai-swarm-cluster with key cluster-secret) mounted at /var/run/secrets/ai-swarm/cluster-secret.'
+					'The deploy/k8s/ directory provides a Gateway Deployment (deploy/k8s/gateway-deployment.yaml), a Worker StatefulSet (deploy/k8s/worker-statefulset.yaml) using --layers auto (or deterministic hostname slicing 0-14 / 14-28), and a headless UDP service for --dns-seed harmony-headless.default.svc.cluster.local:7777.',
+					'Store the shared admission secret in a Kubernetes Secret (harmony-cluster with key cluster-secret) mounted at /var/run/secrets/harmony/cluster-secret.'
 				],
 				code: {
 					label: 'Create Secret & Apply Kustomize',
 					snippet:
-						'kubectl create secret generic ai-swarm-cluster \\\n  --from-literal=cluster-secret="$(openssl rand -hex 32)"\n\nkubectl apply -k deploy/k8s/'
+						'kubectl create secret generic harmony-cluster \\\n  --from-literal=cluster-secret="$(openssl rand -hex 32)"\n\nkubectl apply -k deploy/k8s/'
 				}
 			},
 			{
@@ -169,7 +169,7 @@ export const DOC_PAGES: DocPage[] = [
 				code: {
 					label: 'Local K8s Apply & Port-Forward',
 					snippet:
-						'# Render & apply WSL2 hostPath manifests from .env\n./deploy/k8s-local/apply.ps1 -Action apply\n\n# Forward Gateway HTTP service to localhost:8000\nkubectl port-forward svc/ai-swarm-gateway 8000:80'
+						'# Render & apply WSL2 hostPath manifests from .env\n./deploy/k8s-local/apply.ps1 -Action apply\n\n# Forward Gateway HTTP service to localhost:8000\nkubectl port-forward svc/harmony-gateway 8000:80'
 				}
 			},
 			{
@@ -190,7 +190,7 @@ export const DOC_PAGES: DocPage[] = [
 		title: 'Hardware Sizing & Memory Math',
 		shortTitle: 'Hardware Sizing',
 		summary:
-			'How ai-swarm scan reserves OS and display memory, calculates Light/Balanced/Dedicated budgets, and sizes 1, 2 (HA), or 3+ pipeline replicas.',
+			'How harmony scan reserves OS and display memory, calculates Light/Balanced/Dedicated budgets, and sizes 1, 2 (HA), or 3+ pipeline replicas.',
 		sections: [
 			{
 				heading: '1. OS & primary GPU display reserves',
@@ -245,7 +245,7 @@ export const DOC_PAGES: DocPage[] = [
 				code: {
 					label: 'Pinned Cluster Admission',
 					snippet:
-						'./ai-swarm \\\n  --cluster-secret "$AI_SWARM_CLUSTER_SECRET" \\\n  --allowed-peers-file ./allowed-peers.txt \\\n  --api-key "$AI_SWARM_API_KEY" \\\n  --rate-limit-rpm 120 \\\n  serve'
+						'./harmony \\\n  --cluster-secret "$AI_SWARM_CLUSTER_SECRET" \\\n  --allowed-peers-file ./allowed-peers.txt \\\n  --api-key "$AI_SWARM_API_KEY" \\\n  --rate-limit-rpm 120 \\\n  serve'
 				}
 			},
 			{
@@ -258,8 +258,8 @@ export const DOC_PAGES: DocPage[] = [
 			{
 				heading: '3. Dual Licensing & Governance (AGPL-3.0-only + COMMERCIAL.md)',
 				paragraphs: [
-					'The ai-swarm runtime, wire protocol, TypeScript/Python SDKs, and MCP server are free for personal home labs, individual developers, research, and open-source projects under LICENSE-AGPL (AGPL-3.0-only): https://github.com/ai-swarm/ai-swarm/blob/main/LICENSE-AGPL.',
-					'Commercial, office, or corporate production deployments that do not disclose network-service source under AGPL-3.0 require a Commercial License under COMMERCIAL.md (https://github.com/ai-swarm/ai-swarm/blob/main/COMMERCIAL.md). Upstream contributions follow CLA.md (https://github.com/ai-swarm/ai-swarm/blob/main/CLA.md). Open-weight models loaded by users (e.g. Qwen 2.5, Llama 3.3) retain their own upstream licenses.'
+					'The harmony runtime, wire protocol, TypeScript/Python SDKs, and MCP server are free for personal home labs, individual developers, research, and open-source projects under LICENSE-AGPL (AGPL-3.0-only): https://github.com/harmony/harmony/blob/main/LICENSE-AGPL.',
+					'Commercial, office, or corporate production deployments that do not disclose network-service source under AGPL-3.0 require a Commercial License under COMMERCIAL.md (https://github.com/harmony/harmony/blob/main/COMMERCIAL.md). Upstream contributions follow CLA.md (https://github.com/harmony/harmony/blob/main/CLA.md). Open-weight models loaded by users (e.g. Qwen 2.5, Llama 3.3) retain their own upstream licenses.'
 				]
 			}
 		]
@@ -269,12 +269,12 @@ export const DOC_PAGES: DocPage[] = [
 		title: 'MCP v2 Server & Editor Integration',
 		shortTitle: 'MCP Integration',
 		summary:
-			'Connect Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot to your local AI Swarm gateway via @ai-swarm/mcp-server.',
+			'Connect Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot to your local AI Swarm gateway via @harmony/mcp-server.',
 		sections: [
 			{
 				heading: '1. Exposed MCP tools (AGPL-3.0-only / COMMERCIAL.md)',
 				paragraphs: [
-					'The official @ai-swarm/mcp-server package bridges your AI coding assistant to your private federated RAG corpus and recursive Starlark deep-research engine over stdio or Streamable HTTP (/mcp).'
+					'The official @harmony/mcp-server package bridges your AI coding assistant to your private federated RAG corpus and recursive Starlark deep-research engine over stdio or Streamable HTTP (/mcp).'
 				],
 				table: {
 					columns: ['MCP Tool', 'Parameters', 'Behavior'],
@@ -295,7 +295,7 @@ export const DOC_PAGES: DocPage[] = [
 				code: {
 					label: 'mcpServers JSON',
 					snippet:
-						'{\n  "mcpServers": {\n    "ai-swarm": {\n      "command": "npx",\n      "args": ["-y", "@ai-swarm/mcp-server"],\n      "env": {\n        "AI_SWARM_GATEWAY_URL": "http://127.0.0.1:8787"\n      }\n    }\n  }\n}'
+						'{\n  "mcpServers": {\n    "harmony": {\n      "command": "npx",\n      "args": ["-y", "@harmony/mcp-server"],\n      "env": {\n        "AI_SWARM_GATEWAY_URL": "http://127.0.0.1:8787"\n      }\n    }\n  }\n}'
 				}
 			}
 		]
