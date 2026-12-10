@@ -10,32 +10,123 @@
       "_internal.js"
     ]
   },
-  "_Footer.BIn9jpe0.css": {
-    "file": "_app/immutable/assets/Footer.BIn9jpe0.css",
-    "src": "_Footer.BIn9jpe0.css"
+  "_CodeCopyBlock.CbyzFRfN.css": {
+    "file": "_app/immutable/assets/CodeCopyBlock.CbyzFRfN.css",
+    "src": "_CodeCopyBlock.CbyzFRfN.css"
+  },
+  "_CodeCopyBlock.js": {
+    "file": "chunks/CodeCopyBlock.js",
+    "name": "CodeCopyBlock",
+    "imports": [
+      "_root.js"
+    ],
+    "css": [
+      "_app/immutable/assets/CodeCopyBlock.CbyzFRfN.css"
+    ]
+  },
+  "_EcosystemLinks.BOP89JT8.css": {
+    "file": "_app/immutable/assets/EcosystemLinks.BOP89JT8.css",
+    "src": "_EcosystemLinks.BOP89JT8.css"
+  },
+  "_EcosystemLinks.js": {
+    "file": "chunks/EcosystemLinks.js",
+    "name": "EcosystemLinks",
+    "imports": [
+      "_root.js",
+      "_siteConfig.js"
+    ],
+    "css": [
+      "_app/immutable/assets/EcosystemLinks.BOP89JT8.css"
+    ]
+  },
+  "_EndpointSpec.C-c3IA7J.css": {
+    "file": "_app/immutable/assets/EndpointSpec.C-c3IA7J.css",
+    "src": "_EndpointSpec.C-c3IA7J.css"
+  },
+  "_EndpointSpec.js": {
+    "file": "chunks/EndpointSpec.js",
+    "name": "EndpointSpec",
+    "imports": [
+      "_root.js"
+    ],
+    "css": [
+      "_app/immutable/assets/EndpointSpec.C-c3IA7J.css"
+    ]
+  },
+  "_Footer.DnxD7xIL.css": {
+    "file": "_app/immutable/assets/Footer.DnxD7xIL.css",
+    "src": "_Footer.DnxD7xIL.css"
   },
   "_Footer.js": {
     "file": "chunks/Footer.js",
     "name": "Footer",
     "imports": [
-      "_index.js"
+      "_root.js",
+      "_index.js",
+      "_siteConfig.js",
+      "_exports.js",
+      "_utils2.js"
     ],
     "css": [
-      "_app/immutable/assets/Footer.BIn9jpe0.css"
+      "_app/immutable/assets/Footer.DnxD7xIL.css"
     ]
   },
-  "_InteractiveCliWizard.MhAXnRru.css": {
-    "file": "_app/immutable/assets/InteractiveCliWizard.MhAXnRru.css",
-    "src": "_InteractiveCliWizard.MhAXnRru.css"
+  "_HardwarePoolSimulator.CnrBF5Ra.css": {
+    "file": "_app/immutable/assets/HardwarePoolSimulator.CnrBF5Ra.css",
+    "src": "_HardwarePoolSimulator.CnrBF5Ra.css"
+  },
+  "_HardwarePoolSimulator.js": {
+    "file": "chunks/HardwarePoolSimulator.js",
+    "name": "HardwarePoolSimulator",
+    "imports": [
+      "_root.js",
+      "_CodeCopyBlock.js",
+      "_modelCatalog.js"
+    ],
+    "css": [
+      "_app/immutable/assets/HardwarePoolSimulator.CnrBF5Ra.css"
+    ]
+  },
+  "_HowItWorksTransition.fJem3OEX.css": {
+    "file": "_app/immutable/assets/HowItWorksTransition.fJem3OEX.css",
+    "src": "_HowItWorksTransition.fJem3OEX.css"
+  },
+  "_HowItWorksTransition.js": {
+    "file": "chunks/HowItWorksTransition.js",
+    "name": "HowItWorksTransition",
+    "imports": [
+      "_root.js"
+    ],
+    "css": [
+      "_app/immutable/assets/HowItWorksTransition.fJem3OEX.css"
+    ]
+  },
+  "_InteractiveCliWizard.Cz-I0Jza.css": {
+    "file": "_app/immutable/assets/InteractiveCliWizard.Cz-I0Jza.css",
+    "src": "_InteractiveCliWizard.Cz-I0Jza.css"
   },
   "_InteractiveCliWizard.js": {
     "file": "chunks/InteractiveCliWizard.js",
     "name": "InteractiveCliWizard",
     "imports": [
-      "_index.js"
+      "_root.js"
     ],
     "css": [
-      "_app/immutable/assets/InteractiveCliWizard.MhAXnRru.css"
+      "_app/immutable/assets/InteractiveCliWizard.Cz-I0Jza.css"
+    ]
+  },
+  "_SpecTable.KAFUnIsG.css": {
+    "file": "_app/immutable/assets/SpecTable.KAFUnIsG.css",
+    "src": "_SpecTable.KAFUnIsG.css"
+  },
+  "_SpecTable.js": {
+    "file": "chunks/SpecTable.js",
+    "name": "SpecTable",
+    "imports": [
+      "_root.js"
+    ],
+    "css": [
+      "_app/immutable/assets/SpecTable.KAFUnIsG.css"
     ]
   },
   "_docsContent.js": {
@@ -48,15 +139,10 @@
   },
   "_index.js": {
     "file": "chunks/index.js",
-    "name": "index"
-  },
-  "_index2.js": {
-    "file": "chunks/index2.js",
     "name": "index",
     "imports": [
-      "_index.js",
-      "_exports.js",
       "_root.js",
+      "_exports.js",
       "_utils2.js"
     ]
   },
@@ -68,16 +154,41 @@
       "_server.js"
     ]
   },
+  "_modelCatalog.js": {
+    "file": "chunks/modelCatalog.js",
+    "name": "modelCatalog"
+  },
   "_root.js": {
     "file": "chunks/root.js",
-    "name": "root",
+    "name": "root"
+  },
+  "_schema.C52i2wTz.css": {
+    "file": "_app/immutable/assets/schema.C52i2wTz.css",
+    "src": "_schema.C52i2wTz.css"
+  },
+  "_schema.js": {
+    "file": "chunks/schema.js",
+    "name": "schema",
     "imports": [
-      "_index.js"
+      "_root.js",
+      "_index.js",
+      "_siteConfig.js"
+    ],
+    "css": [
+      "_app/immutable/assets/schema.C52i2wTz.css"
     ]
+  },
+  "_search.js": {
+    "file": "chunks/search.js",
+    "name": "search"
   },
   "_server.js": {
     "file": "chunks/server.js",
     "name": "server"
+  },
+  "_siteConfig.js": {
+    "file": "chunks/siteConfig.js",
+    "name": "siteConfig"
   },
   "_utils.js": {
     "file": "chunks/utils.js",
@@ -106,8 +217,8 @@
     "src": "node_modules/.pnpm/@sveltejs+kit@2.70.4_@sveltejs+vite-plugin-svelte@5.1.1_svelte@5.60.2_vite@6.4.6__svelte@5.60_fvakyc6h6r6c3ivmun6yqrw3ke/node_modules/@sveltejs/kit/src/runtime/components/svelte-5/error.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
-      "_index2.js"
+      "_root.js",
+      "_index.js"
     ]
   },
   "node_modules/.pnpm/@sveltejs+kit@2.70.4_@sveltejs+vite-plugin-svelte@5.1.1_svelte@5.60.2_vite@6.4.6__svelte@5.60_fvakyc6h6r6c3ivmun6yqrw3ke/node_modules/@sveltejs/kit/src/runtime/server/index.js": {
@@ -121,7 +232,6 @@
       "_server.js",
       "_exports.js",
       "_utils2.js",
-      "_index.js",
       "_internal.js"
     ]
   },
@@ -130,6 +240,9 @@
     "name": "entries/pages/_layout.svelte",
     "src": "src/routes/+layout.svelte",
     "isEntry": true,
+    "imports": [
+      "_siteConfig.js"
+    ],
     "css": [
       "_app/immutable/assets/_layout.CHRRVdJk.css"
     ]
@@ -146,12 +259,51 @@
     "src": "src/routes/+page.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
+      "_root.js",
       "_Footer.js",
-      "_InteractiveCliWizard.js"
+      "_CodeCopyBlock.js",
+      "_siteConfig.js",
+      "_schema.js",
+      "_HowItWorksTransition.js",
+      "_InteractiveCliWizard.js",
+      "_HardwarePoolSimulator.js",
+      "_EcosystemLinks.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.DttqQ1jE.css"
+      "_app/immutable/assets/_page.Bd7boZPJ.css"
+    ]
+  },
+  "src/routes/architecture/+page.svelte": {
+    "file": "entries/pages/architecture/_page.svelte.js",
+    "name": "entries/pages/architecture/_page.svelte",
+    "src": "src/routes/architecture/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_Footer.js",
+      "_schema.js",
+      "_HowItWorksTransition.js",
+      "_SpecTable.js",
+      "_siteConfig.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.CSyzDQCE.css"
+    ]
+  },
+  "src/routes/configuration/+page.svelte": {
+    "file": "entries/pages/configuration/_page.svelte.js",
+    "name": "entries/pages/configuration/_page.svelte",
+    "src": "src/routes/configuration/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_Footer.js",
+      "_schema.js",
+      "_HardwarePoolSimulator.js",
+      "_SpecTable.js",
+      "_CodeCopyBlock.js",
+      "_siteConfig.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.coJUk3BV.css"
     ]
   },
   "src/routes/docs/+layout.svelte": {
@@ -160,10 +312,11 @@
     "src": "src/routes/docs/+layout.svelte",
     "isEntry": true,
     "imports": [
+      "_root.js",
       "_index.js",
-      "_index2.js",
       "_Footer.js",
-      "_docsContent.js"
+      "_docsContent.js",
+      "_siteConfig.js"
     ],
     "css": [
       "_app/immutable/assets/_layout.ig3LYy_4.css"
@@ -175,11 +328,13 @@
     "src": "src/routes/docs/+page.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
-      "_docsContent.js"
+      "_root.js",
+      "_schema.js",
+      "_docsContent.js",
+      "_siteConfig.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.DQ_UnQtG.css"
+      "_app/immutable/assets/_page.C_W-Mz6D.css"
     ]
   },
   "src/routes/docs/+page.ts": {
@@ -194,11 +349,17 @@
     "src": "src/routes/docs/[slug]/+page.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
-      "_InteractiveCliWizard.js"
+      "_root.js",
+      "_CodeCopyBlock.js",
+      "_SpecTable.js",
+      "_EndpointSpec.js",
+      "_InteractiveCliWizard.js",
+      "_schema.js",
+      "_search.js",
+      "_siteConfig.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.CNTG83EL.css"
+      "_app/immutable/assets/_page.aG0GwR-A.css"
     ]
   },
   "src/routes/docs/[slug]/+page.ts": {
@@ -208,6 +369,62 @@
     "isEntry": true,
     "imports": [
       "_docsContent.js"
+    ]
+  },
+  "src/routes/quickstart/+page.svelte": {
+    "file": "entries/pages/quickstart/_page.svelte.js",
+    "name": "entries/pages/quickstart/_page.svelte",
+    "src": "src/routes/quickstart/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_Footer.js",
+      "_schema.js",
+      "_InteractiveCliWizard.js",
+      "_CodeCopyBlock.js",
+      "_SpecTable.js",
+      "_siteConfig.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.CsCd2dVI.css"
+    ]
+  },
+  "src/routes/sdks/+page.svelte": {
+    "file": "entries/pages/sdks/_page.svelte.js",
+    "name": "entries/pages/sdks/_page.svelte",
+    "src": "src/routes/sdks/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_Footer.js",
+      "_schema.js",
+      "_EcosystemLinks.js",
+      "_CodeCopyBlock.js",
+      "_EndpointSpec.js",
+      "_siteConfig.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.s4qR62Sg.css"
+    ]
+  },
+  "src/routes/search-index.json/+server.ts": {
+    "file": "entries/endpoints/search-index.json/_server.ts.js",
+    "name": "entries/endpoints/search-index.json/_server.ts",
+    "src": "src/routes/search-index.json/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_docsContent.js",
+      "_modelCatalog.js",
+      "_siteConfig.js",
+      "_search.js"
+    ]
+  },
+  "src/routes/sitemap.xml/+server.ts": {
+    "file": "entries/endpoints/sitemap.xml/_server.ts.js",
+    "name": "entries/endpoints/sitemap.xml/_server.ts",
+    "src": "src/routes/sitemap.xml/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_docsContent.js",
+      "_siteConfig.js"
     ]
   },
   "virtual:__sveltekit/env": {

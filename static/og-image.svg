@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F7F6F2" />
+  <rect x="36" y="36" width="1128" height="558" fill="#FBFAF7" stroke="#B9B3A8" stroke-width="2" />
+  <rect x="84" y="84" width="64" height="64" rx="8" fill="#111315" />
+  <rect x="94" y="94" width="18" height="18" rx="3" stroke="#0F766E" stroke-width="4" />
+  <rect x="120" y="94" width="18" height="18" rx="3" stroke="#F7F6F2" stroke-width="4" />
+  <rect x="107" y="120" width="18" height="18" rx="3" stroke="#D94E1F" stroke-width="4" />
+  <path d="M112 103H120M103 112V120L107 124M129 112V120L125 124" stroke="#D8D4CC" stroke-width="3" />
+  <text x="172" y="128" fill="#111315" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="36" font-weight="700" letter-spacing="-0.02em">Harmony Sovereign</text>
+  <text x="84" y="242" fill="#111315" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="700" letter-spacing="-0.03em">Decentralized LLM Inference &amp;</text>
+  <text x="84" y="310" fill="#111315" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="700" letter-spacing="-0.03em">Federated Local RAG</text>
+  <text x="84" y="382" fill="#4A4F55" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28">Pool laptops, mini-PCs, Macs, and GPUs over encrypted QUIC mTLS.</text>
+  <text x="84" y="424" fill="#4A4F55" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28">Zero cloud data egress. $0/mo API spend.</text>
+  <rect x="84" y="486" width="356" height="54" fill="#E0F0EE" stroke="#0F766E" stroke-width="2" />
+  <text x="262" y="513" text-anchor="middle" dominant-baseline="central" fill="#0F766E" font-family="Consolas, 'IBM Plex Mono', ui-monospace, monospace" font-size="18" font-weight="600">QUIC mTLS &#183; Layer Slicing</text>
+  <rect x="460" y="486" width="356" height="54" fill="#EFECE6" stroke="#111315" stroke-width="2" />
+  <text x="638" y="513" text-anchor="middle" dominant-baseline="central" fill="#111315" font-family="Consolas, 'IBM Plex Mono', ui-monospace, monospace" font-size="18" font-weight="600">OpenAI API &#183; MCP v2 &#183; A2A</text>
+  <rect x="836" y="486" width="280" height="54" fill="#F6E4DD" stroke="#D94E1F" stroke-width="2" />
+  <text x="976" y="513" text-anchor="middle" dominant-baseline="central" fill="#B93F16" font-family="Consolas, 'IBM Plex Mono', ui-monospace, monospace" font-size="18" font-weight="600">harmonysovereign.com</text>
+</svg>
+

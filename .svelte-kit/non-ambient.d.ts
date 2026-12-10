@@ -29,17 +29,23 @@ declare module "$app/types" {
 	type MatcherParam<M> = M extends (param : string) => param is (infer U extends string) ? U : string;
 
 	export interface AppTypes {
-		RouteId(): "/" | "/docs" | "/docs/[slug]";
+		RouteId(): "/" | "/architecture" | "/configuration" | "/docs" | "/docs/[slug]" | "/quickstart" | "/sdks" | "/search-index.json" | "/sitemap.xml";
 		RouteParams(): {
 			"/docs/[slug]": { slug: string }
 		};
 		LayoutParams(): {
 			"/": { slug?: string | undefined };
+			"/architecture": Record<string, never>;
+			"/configuration": Record<string, never>;
 			"/docs": { slug?: string | undefined };
-			"/docs/[slug]": { slug: string }
+			"/docs/[slug]": { slug: string };
+			"/quickstart": Record<string, never>;
+			"/sdks": Record<string, never>;
+			"/search-index.json": Record<string, never>;
+			"/sitemap.xml": Record<string, never>
 		};
-		Pathname(): "/" | "/docs" | `/docs/${string}` & {} | `/docs/${string}/` & {};
+		Pathname(): "/" | "/architecture" | "/configuration" | "/docs" | `/docs/${string}` & {} | `/docs/${string}/` & {} | "/quickstart" | "/sdks" | "/search-index.json" | "/sitemap.xml";
 		ResolvedPathname(): `${"" | `/${string}`}${ReturnType<AppTypes['Pathname']>}`;
-		Asset(): "/favicon.svg" | string & {};
+		Asset(): "/apple-touch-icon.png" | "/CNAME" | "/favicon.ico" | "/favicon.svg" | "/icon-512.png" | "/llms-full.txt" | "/llms.txt" | "/og-image.png" | "/og-image.svg" | "/robots.txt" | "/site.webmanifest" | string & {};
 	}
 }

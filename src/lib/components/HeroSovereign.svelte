@@ -33,12 +33,12 @@
 	<div class="container hero-grid">
 		<div class="hero-copy">
 			<h1 class="hero-title">
-				Pool the hardware you already own. Keep every token on your network.
+				Harmony Sovereign: Decentralized LLM Inference &amp; Federated RAG
 			</h1>
 			<p class="hero-lead">
-				Link work laptops, mini-PCs, Apple Silicon Macs, and desktop GPUs over encrypted QUIC to
-				shard open-weight models and search private local documents—with zero cloud data leakage
-				and $0/mo API bills.
+				Pool the hardware you already own—laptops, mini-PCs, Apple Silicon Macs, and desktop
+				GPUs—over encrypted QUIC to shard open-weight models and search private local documents
+				with zero cloud leakage and $0/mo API bills.
 			</p>
 
 			<div class="hero-actions">

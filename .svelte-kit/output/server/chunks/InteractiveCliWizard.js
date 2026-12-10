@@ -1,20 +1,16 @@
-import { b as attr_class, e as escape_html, a as attr, s as stringify, c as ensure_array_like, d as derived } from "./index.js";
-function CodeCopyBlock($$renderer, $$props) {
-  let { code, label = "Command", compact = false } = $$props;
-  $$renderer.push(`<div${attr_class("code-box svelte-1ezzek1", void 0, { "compact": compact })}><div class="code-header svelte-1ezzek1"><span class="code-label mono svelte-1ezzek1">${escape_html(label)}</span> <button type="button" class="copy-btn mono svelte-1ezzek1"${attr("aria-label", `Copy ${stringify(label)} to clipboard`)}>${escape_html("Copy")}</button></div> <pre class="code-pre svelte-1ezzek1"><code>${escape_html(code)}</code></pre></div>`);
-}
+import { a as attr, b as attr_class, e as escape_html, c as ensure_array_like, d as derived, f as stringify } from "./root.js";
 function InteractiveCliWizard($$renderer, $$props) {
   let { embedded = false } = $$props;
   let machine = "host";
   let step = 1;
-  let binaryName = "./ai-swarm";
+  let binaryName = "./harmony";
   let shellPrompt = derived(() => `$ ${binaryName}`);
   let steps = derived(() => [
     {
       id: 1,
       label: "1. Launch & Hardware Scan",
       hostTitle: "Run the binary with zero flags to scan your machine",
-      hostExplain: "Run ./ai-swarm (after chmod +x ai-swarm) on macOS/Linux, or .\\ai-swarm.exe in PowerShell. It detects CPU cores, free RAM, and GPUs while reserving 350 MB VRAM for display.",
+      hostExplain: "Run ./harmony (after chmod +x harmony) on macOS/Linux, or .\\harmony.exe in PowerShell. It detects CPU cores, free RAM, and GPUs while reserving 350 MB VRAM for display.",
       hostTerminal: [
         shellPrompt(),
         "  [NODE-0] ━━▶ [GATEWAY] ━━▶ [NODE-1]   (750ms · NO_COLOR supported)",
@@ -36,13 +32,13 @@ function InteractiveCliWizard($$renderer, $$props) {
       id: 2,
       label: "2. [Step 1/3] Swarm Role",
       hostTitle: "Create a new Swarm (Gateway + Worker)",
-      hostExplain: "Choose [1] to generate ~/.ai-swarm/identity.key and cluster.secret, bind UDP 0.0.0.0:7777 (auto-incrementing to 7778+ if busy), and act as the local gateway.",
+      hostExplain: "Choose [1] to generate ~/.harmony/identity.key and cluster.secret, bind UDP 0.0.0.0:7777 (auto-incrementing to 7778+ if busy), and act as the local gateway.",
       hostTerminal: [
         "[Step 1/3] Swarm Role",
         "  [1] Create a new Swarm (Gateway + Worker)  [default]",
         "  [2] Join an existing Swarm (Worker only)",
         "Select role [1/2] (default: 1) > 1",
-        "  ✓ Generated ~/.ai-swarm/identity.key & cluster.secret"
+        "  ✓ Generated ~/.harmony/identity.key & cluster.secret"
       ],
       joinTitle: "Join an existing Swarm with the swarm:// URI",
       joinExplain: "Choose [2] Worker only and paste the swarm:// URI printed by Machine 1. Machine 2 pins the host certificate hash automatically.",
@@ -59,7 +55,7 @@ function InteractiveCliWizard($$renderer, $$props) {
       id: 3,
       label: "3. [Step 2–3/3] Model & Preset",
       hostTitle: "Pick model weights, layer slice & resource allocation",
-      hostExplain: "Point to a local model folder (auto-resolving tokenizer.json) or Hugging Face repo, choose auto layers, and select [1] Balanced (50% RAM / 80% VRAM). Saved to ~/.ai-swarm/config.toml.",
+      hostExplain: "Point to a local model folder (auto-resolving tokenizer.json) or Hugging Face repo, choose auto layers, and select [1] Balanced (50% RAM / 80% VRAM). Saved to ~/.harmony/config.toml.",
       hostTerminal: [
         "[Step 2/3] Model Weights & Layer Slice",
         "  [1] Local model directory or file (Safetensors / GGUF)",
@@ -77,7 +73,7 @@ function InteractiveCliWizard($$renderer, $$props) {
         "Select allocation [1-3] (default: 1) > 1"
       ],
       joinTitle: "Auto-claim uncovered layers & save config.toml",
-      joinExplain: "Machine 2 selects auto layers to claim the remaining slice from Machine 1, picks Balanced allocation, and saves ~/.ai-swarm/config.toml.",
+      joinExplain: "Machine 2 selects auto layers to claim the remaining slice from Machine 1, picks Balanced allocation, and saves ~/.harmony/config.toml.",
       joinTerminal: [
         "[Step 2/3] Model Weights & Layer Slice",
         "Select model source [1/2] (default: 2) > 1",
@@ -92,11 +88,11 @@ function InteractiveCliWizard($$renderer, $$props) {
     },
     {
       id: 4,
-      label: "4. AI Swarm Ready",
+      label: "4. Harmony Ready",
       hostTitle: "Dashboard opens & Join URI is ready for Machine 2",
-      hostExplain: "Once /healthz is ready, AI Swarm opens http://127.0.0.1:8787/dashboard (--open) and prints the Join URI. Future runs press [Enter] to reload config.toml.",
+      hostExplain: "Once /healthz is ready, Harmony opens http://127.0.0.1:8787/dashboard (--open) and prints the Join URI. Future runs press [Enter] to reload config.toml.",
       hostTerminal: [
-        "=== AI Swarm Ready ===",
+        "=== Harmony Ready ===",
         "Dashboard: http://127.0.0.1:8787/dashboard",
         "QUIC Mesh: 0.0.0.0:7777",
         "Join URI:  swarm://7f9a4c...81e2@192.168.1.42:7777?token=9b4e10a7c3f8",
@@ -105,7 +101,7 @@ function InteractiveCliWizard($$renderer, $$props) {
       joinTitle: "Both machines pooled—full pipeline live on LAN",
       joinExplain: "Machine 2 connects over QUIC mTLS, hosts its assigned slice, and pools memory with Machine 1 at $0/mo cloud spend.",
       joinTerminal: [
-        "=== AI Swarm Ready ===",
+        "=== Harmony Ready ===",
         "Dashboard: http://127.0.0.1:8787/dashboard",
         "QUIC Mesh: 0.0.0.0:7778",
         "  ✓ Connected to Gateway 192.168.1.42:7777 (RTT 0.8ms)",
@@ -121,7 +117,7 @@ function InteractiveCliWizard($$renderer, $$props) {
   } else {
     $$renderer.push("<!--[-1-->");
   }
-  $$renderer.push(`<!--]--> <div class="wizard-shell svelte-1x9zwm7"><div class="wizard-topbar svelte-1x9zwm7"><div class="machine-switch svelte-1x9zwm7" role="tablist" aria-label="Wizard machine view"><button type="button" role="tab"${attr("aria-selected", machine === "host")}${attr_class("machine-btn svelte-1x9zwm7", void 0, { "active": machine === "host" })}>Machine 1 (Host)</button> <button type="button" role="tab"${attr("aria-selected", machine === "join")}${attr_class("machine-btn svelte-1x9zwm7", void 0, { "active": machine === "join" })}>Machine 2 (Join)</button></div> <div class="launch-copy-group svelte-1x9zwm7"><div class="os-toggle mono svelte-1x9zwm7" role="group" aria-label="Executable path"><button type="button"${attr_class("os-btn svelte-1x9zwm7", void 0, { "active": binaryName === "./ai-swarm" })}>macOS / Linux</button> <button type="button"${attr_class("os-btn svelte-1x9zwm7", void 0, { "active": binaryName === ".\\ai-swarm.exe" })}>Windows</button> <button type="button"${attr_class("os-btn svelte-1x9zwm7", void 0, { "active": binaryName === ".\\target\\release\\ai-swarm.exe" })}>Source Build</button></div> <button type="button" class="copy-cmd-btn mono svelte-1x9zwm7"${attr("aria-label", `Copy ${stringify(binaryName)} launch command`)}><span>${escape_html(shellPrompt())}</span> <span class="copy-pill svelte-1x9zwm7">${escape_html("Copy Command")}</span></button></div></div> <div class="step-tabs svelte-1x9zwm7" role="tablist" aria-label="CLI wizard stages"><!--[-->`);
+  $$renderer.push(`<!--]--> <div class="wizard-shell svelte-1x9zwm7"><div class="wizard-topbar svelte-1x9zwm7"><div class="machine-switch svelte-1x9zwm7" role="tablist" aria-label="Wizard machine view"><button type="button" role="tab"${attr("aria-selected", machine === "host")}${attr_class("machine-btn svelte-1x9zwm7", void 0, { "active": machine === "host" })}>Machine 1 (Host)</button> <button type="button" role="tab"${attr("aria-selected", machine === "join")}${attr_class("machine-btn svelte-1x9zwm7", void 0, { "active": machine === "join" })}>Machine 2 (Join)</button></div> <div class="launch-copy-group svelte-1x9zwm7"><div class="os-toggle mono svelte-1x9zwm7" role="group" aria-label="Executable path"><button type="button"${attr_class("os-btn svelte-1x9zwm7", void 0, { "active": binaryName === "./harmony" })}>macOS / Linux</button> <button type="button"${attr_class("os-btn svelte-1x9zwm7", void 0, { "active": binaryName === ".\\harmony.exe" })}>Windows</button> <button type="button"${attr_class("os-btn svelte-1x9zwm7", void 0, { "active": binaryName === ".\\target\\release\\harmony.exe" })}>Source Build</button></div> <button type="button" class="copy-cmd-btn mono svelte-1x9zwm7"${attr("aria-label", `Copy ${stringify(binaryName)} launch command`)}><span>${escape_html(shellPrompt())}</span> <span class="copy-pill svelte-1x9zwm7">${escape_html("Copy Command")}</span></button></div></div> <div class="step-tabs svelte-1x9zwm7" role="tablist" aria-label="CLI wizard stages"><!--[-->`);
   const each_array = ensure_array_like(steps());
   for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
     let item = each_array[$$index];
@@ -147,6 +143,5 @@ function InteractiveCliWizard($$renderer, $$props) {
   $$renderer.push(`<!--]--></pre></div></div></div></div></section>`);
 }
 export {
-  CodeCopyBlock as C,
   InteractiveCliWizard as I
 };

@@ -16,11 +16,21 @@ export interface EcosystemItem {
 	ctaLabel: string;
 }
 
+export interface TopLevelRoute {
+	label: string;
+	href: string;
+	title: string;
+	summary: string;
+	anchorText: string;
+}
+
 export const SITE_CONFIG = {
 	name: 'Harmony',
+	siteName: 'Harmony Sovereign',
 	tagline: 'Pool the hardware you already own. Keep every token on your network.',
 	description:
 		'Turn everyday laptops, mini-PCs, Macs, and desktop GPUs into a private, encrypted AI cluster on your home or office network—zero cloud data egress and $0/mo API spend.',
+	origin: 'https://harmonysovereign.com',
 	url: 'https://harmonysovereign.com/',
 	repoUrl: 'https://github.com/harmony-sovereign/harmony',
 	licenseAgplUrl: 'https://github.com/harmony-sovereign/harmony/blob/main/LICENSE-AGPL',
@@ -38,15 +48,54 @@ export const SITE_CONFIG = {
 	securityEmail: 'kot123@mailfence.com'
 } as const;
 
-export const NAV_LINKS: NavLink[] = [
-	{ label: 'Developer Docs', href: '/docs/quickstart', kind: 'internal' },
-	{ label: 'npm Registry', href: SITE_CONFIG.npmSdkUrl, external: true, kind: 'external' },
-	{ label: 'PyPI', href: SITE_CONFIG.pythonUrl, external: true, kind: 'external' },
-	{ label: 'MCP Server', href: '/docs/mcp-integration', kind: 'internal' },
-	{ label: 'GitHub', href: SITE_CONFIG.repoUrl, external: true, kind: 'external' },
-	{ label: 'Discord', href: SITE_CONFIG.discordUrl, external: true, kind: 'external' },
-	{ label: 'Open Source / Pro', href: '/#editions', kind: 'anchor' }
+export const TOP_LEVEL_ROUTES: TopLevelRoute[] = [
+	{
+		label: 'Quickstart',
+		href: '/quickstart',
+		title: 'Zero-Flag CLI Wizard & Binary Quickstart',
+		summary:
+			'Run ./harmony or .\\harmony.exe to scan local RAM/VRAM, pair a second LAN machine via swarm://, or compile with Metal and CUDA.',
+		anchorText: 'Open the Harmony Quickstart & CLI Wizard guide'
+	},
+	{
+		label: 'Architecture',
+		href: '/architecture',
+		title: 'P2P QUIC Layer Slicing & Federated RAG',
+		summary:
+			'Zero-CA mutual TLS 1.3 transport over UDP :7777, 40-byte ASWT activation frames, TurboQuant KV compression, and RAGRoute local silos.',
+		anchorText: 'Explore P2P QUIC & Federated RAG architecture'
+	},
+	{
+		label: 'Documentation',
+		href: '/docs',
+		title: 'Complete Developer Documentation Hub',
+		summary:
+			'Ground-truth guides for CLI flags, Docker Compose, Kubernetes StatefulSets, memory sizing math, mTLS identity, MCP v2, and HTTP APIs.',
+		anchorText: 'Browse all Harmony Developer Documentation guides'
+	},
+	{
+		label: 'SDKs & MCP',
+		href: '/sdks',
+		title: 'TypeScript, Python SDKs & MCP v2 Server',
+		summary:
+			'Connect @harmony-sovereign/sdk, harmony-sovereign (PyPI), @harmony-sovereign/mcp-server, and OpenAI-compatible HTTP endpoints on :8787.',
+		anchorText: 'Integrate Harmony SDKs, MCP v2 & OpenAI HTTP APIs'
+	},
+	{
+		label: 'Configuration',
+		href: '/configuration',
+		title: 'Hardware Budgets, config.toml & Cluster Deploy',
+		summary:
+			'Tune Light/Balanced/Maximum memory presets, 2 GB OS RAM / 350 MB VRAM reserves, Docker Compose files, and Kubernetes manifests.',
+		anchorText: 'Configure hardware sizing, config.toml & cluster deploys'
+	}
 ];
+
+export const NAV_LINKS: NavLink[] = TOP_LEVEL_ROUTES.map((route) => ({
+	label: route.label,
+	href: route.href,
+	kind: 'internal'
+}));
 
 export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
 	{

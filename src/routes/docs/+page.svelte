@@ -1,10 +1,60 @@
 <script lang="ts">
+	import SeoHead from '$lib/components/SeoHead.svelte';
+	import PagePreviewImage from '$lib/components/PagePreviewImage.svelte';
 	import { DOC_PAGES } from '$lib/data/docsContent';
+	import { SITE_CONFIG } from '$lib/data/siteConfig';
+	import { absoluteUrl, buildPageSchemaGraph } from '$lib/seo/schema';
+
+	const pageTitle = 'Developer Documentation — Harmony Sovereign';
+	const pageDesc =
+		'Browse Harmony developer docs covering CLI quickstart, Docker, Kubernetes, hardware memory sizing, QUIC mTLS security, MCP v2, and HTTP APIs.';
+
+	const docsIndexJsonLd = buildPageSchemaGraph({
+		canonicalPath: '/docs',
+		title: pageTitle,
+		description: pageDesc,
+		webPageType: 'CollectionPage',
+		imageAlt: 'Harmony Sovereign Developer Documentation — CLI, QUIC, Sizing, MCP v2, and APIs',
+		breadcrumbs: [
+			{ name: 'Harmony Sovereign', path: '/' },
+			{ name: 'Documentation', path: '/docs' }
+		],
+		extraNodes: [
+			{
+				'@type': 'TechArticle',
+				'@id': `${absoluteUrl('/docs')}#article`,
+				headline: 'Developer Documentation',
+				description: pageDesc,
+				url: absoluteUrl('/docs'),
+				mainEntityOfPage: { '@id': `${absoluteUrl('/docs')}#webpage` },
+				author: { '@id': `${SITE_CONFIG.origin}/#organization` },
+				publisher: { '@id': `${SITE_CONFIG.origin}/#organization` },
+				about: [
+					'Decentralized LLM inference',
+					'P2P QUIC layer-sliced parallelism',
+					'Federated RAG',
+					'Model Context Protocol'
+				]
+			}
+		]
+	});
 </script>
 
-<svelte:head>
-	<title>Developer Docs — Harmony</title>
-</svelte:head>
+<SeoHead
+	title={pageTitle}
+	description={pageDesc}
+	canonicalPath="/docs"
+	ogType="article"
+	keywords={[
+		'Harmony developer docs',
+		'decentralized LLM inference docs',
+		'QUIC mTLS',
+		'Federated RAG API',
+		'MCP v2 server',
+		'hardware sizing'
+	]}
+	jsonLd={docsIndexJsonLd}
+/>
 
 <article class="docs-index">
 	<header class="docs-header">
@@ -14,6 +64,13 @@
 			configuration, and HTTP endpoints for Harmony.
 		</p>
 	</header>
+
+	<div class="docs-preview">
+		<PagePreviewImage
+			alt="Harmony Sovereign Developer Documentation Preview"
+			caption="Developer Reference Guides — CLI, Docker, Kubernetes, Sizing, QUIC mTLS, MCP v2 &amp; API"
+		/>
+	</div>
 
 	<div class="guide-list">
 		{#each DOC_PAGES as doc}
@@ -32,6 +89,10 @@
 	.docs-header {
 		padding-bottom: 24px;
 		border-bottom: 1px solid var(--hairline);
+		margin-bottom: 24px;
+	}
+
+	.docs-preview {
 		margin-bottom: 24px;
 	}
 

@@ -14,15 +14,23 @@ export const nodes = [
 	() => import('./nodes/2'),
 	() => import('./nodes/3'),
 	() => import('./nodes/4'),
-	() => import('./nodes/5')
+	() => import('./nodes/5'),
+	() => import('./nodes/6'),
+	() => import('./nodes/7'),
+	() => import('./nodes/8'),
+	() => import('./nodes/9')
 ];
 
 export const server_loads = [];
 
 export const dictionary = {
 		"/": [3],
-		"/docs": [4,[2]],
-		"/docs/[slug]": [5,[2]]
+		"/architecture": [4],
+		"/configuration": [5],
+		"/docs": [6,[2]],
+		"/docs/[slug]": [7,[2]],
+		"/quickstart": [8],
+		"/sdks": [9]
 	};
 
 export const hooks = {

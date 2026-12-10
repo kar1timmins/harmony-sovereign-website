@@ -1,7 +1,8 @@
-import { a as attr, e as escape_html, b as attr_class, c as ensure_array_like } from "../../../chunks/index.js";
-import { p as page } from "../../../chunks/index2.js";
-import { N as Navbar, F as Footer, S as SITE_CONFIG } from "../../../chunks/Footer.js";
+import { a as attr, e as escape_html, b as attr_class, c as ensure_array_like } from "../../../chunks/root.js";
+import { p as page } from "../../../chunks/index.js";
+import { N as Navbar, F as Footer } from "../../../chunks/Footer.js";
 import { D as DOC_PAGES } from "../../../chunks/docsContent.js";
+import { S as SITE_CONFIG } from "../../../chunks/siteConfig.js";
 function _layout($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {
     let { children } = $$props;
@@ -14,7 +15,7 @@ function _layout($$renderer, $$props) {
       const href = `/docs/${doc.slug}`;
       $$renderer2.push(`<li><a${attr("href", href)}${attr_class("sidebar-link svelte-1bpnej", void 0, { "active": page.url.pathname === href })}>${escape_html(doc.shortTitle)}</a></li>`);
     }
-    $$renderer2.push(`<!--]--></ul></div> <div class="sidebar-group external-group svelte-1bpnej"><span class="sidebar-subtitle svelte-1bpnej">Ecosystem</span> <ul class="sidebar-list svelte-1bpnej"><li><a${attr("href", SITE_CONFIG.npmOrgUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">npm: @ai-swarm/cli ↗</a></li> <li><a${attr("href", SITE_CONFIG.npmMcpUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">MCP Server ↗</a></li> <li><a${attr("href", SITE_CONFIG.repoUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">GitHub ↗</a></li> <li><a${attr("href", SITE_CONFIG.discordUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">Discord ↗</a></li> <li><a${attr("href", SITE_CONFIG.licenseAgplUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">LICENSE-AGPL ↗</a></li> <li><a${attr("href", SITE_CONFIG.commercialUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">COMMERCIAL.md ↗</a></li> <li><a${attr("href", SITE_CONFIG.claUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">CLA.md ↗</a></li></ul></div></div></aside> <main class="docs-main svelte-1bpnej">`);
+    $$renderer2.push(`<!--]--></ul></div> <div class="sidebar-group external-group svelte-1bpnej"><span class="sidebar-subtitle svelte-1bpnej">Ecosystem</span> <ul class="sidebar-list svelte-1bpnej"><li><a${attr("href", SITE_CONFIG.pythonUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">PyPI: @harmony/cli ↗</a></li> <li><a${attr("href", SITE_CONFIG.npmMcpUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">MCP Server ↗</a></li> <li><a${attr("href", SITE_CONFIG.repoUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">GitHub ↗</a></li> <li><a${attr("href", SITE_CONFIG.discordUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">Discord ↗</a></li> <li><a${attr("href", SITE_CONFIG.licenseAgplUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">LICENSE-AGPL ↗</a></li> <li><a${attr("href", SITE_CONFIG.commercialUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">COMMERCIAL.md ↗</a></li> <li><a${attr("href", SITE_CONFIG.claUrl)} target="_blank" rel="noopener noreferrer" class="sidebar-link svelte-1bpnej">CLA.md ↗</a></li></ul></div></div></aside> <main class="docs-main svelte-1bpnej">`);
     children($$renderer2);
     $$renderer2.push(`<!----></main></div> `);
     Footer($$renderer2);

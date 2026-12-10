@@ -1,0 +1,40 @@
+# Harmony
+
+> Pure-Rust peer-to-peer distributed LLM inference, encrypted QUIC mTLS pipeline and layer-sliced tensor parallelism, and privacy-preserving Federated RAG across everyday laptops, mini-PCs, Apple Silicon Macs, and desktop GPUs at $0/mo cloud spend.
+
+Harmony turns heterogeneous local machines into one OpenAI-compatible inference cluster (`127.0.0.1:8787`) over zero-CA mutual TLS 1.3 QUIC (`UDP :7777`). Nodes shard transformer layers (`--layers auto` or explicit `[start..end)` spans) using zero-copy 40-byte ASWT activation frames (`f16` or `int8`) and TurboQuant KV compression (~5x memory savings), while indexing local documents via Tantivy BM25, TurboQuant 3.5-bit vectors, and RAGRoute 64-bit LSH / 2048-bit Bloom summaries. Dual-licensed under AGPL-3.0-only (free for personal home labs, research, and OSS) and COMMERCIAL.md for office or proprietary production use.
+
+## Quick CLI Usage
+
+- Interactive 3-step wizard (zero flags): `./harmony` (macOS/Linux) or `.\harmony.exe` (Windows PowerShell)
+- Scan hardware & rank models: `./harmony scan --workload coding --preset balanced`
+- Start OpenAI gateway + worker: `./harmony --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve`
+- Join another LAN node: `./harmony --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --bootstrap-peers <HOST>:7777 contribute`
+
+## Documentation
+
+- [Quickstart & CLI Wizard](https://harmonysovereign.com/quickstart): Zero-flag `./harmony` / `.\harmony.exe` setup, `swarm://` LAN pairing, and Metal/CUDA Cargo builds.
+- [P2P QUIC & Federated RAG Architecture](https://harmonysovereign.com/architecture): Zero-CA mutual TLS 1.3 over QUIC (`UDP :7777`), `CandleSliceBackend` layer slicing, ASWT wire framing, and RAGRoute silos.
+- [Developer Docs Index](https://harmonysovereign.com/docs): Overview of CLI reference, deployment, hardware sizing, QUIC security, MCP v2, and HTTP endpoints.
+- [SDKs, MCP v2 & HTTP API](https://harmonysovereign.com/sdks): `@harmony-sovereign/sdk`, `harmony-sovereign`, `@harmony-sovereign/mcp-server`, and OpenAI-compatible gateway endpoints.
+- [Configuration, Hardware Sizing & Deploy](https://harmonysovereign.com/configuration): `~/.harmony/config.toml` presets, OS RAM / VRAM reserves, Docker Compose, and Kubernetes manifests.
+- [Quickstart: Interactive CLI Wizard & Binary Setup](https://harmonysovereign.com/docs/quickstart): Zero-flag wizard, `~/.harmony/config.toml` reload, `swarm://` pairing, subcommands, and Cargo Metal/CUDA builds.
+- [Docker & Docker Compose Deployment](https://harmonysovereign.com/docs/docker): Multi-container local simulation (`docker-compose.sim.yml`), standalone CPU/CUDA containers, and GPU Compose overrides.
+- [Kubernetes Cluster Deployment](https://harmonysovereign.com/docs/kubernetes): Gateway Deployment, Worker StatefulSet, headless DNS seed (`--dns-seed`), WSL2 hostPath setup, and UDP buffer sysctl tuning.
+- [Hardware Sizing & Memory Math](https://harmonysovereign.com/docs/hardware-sizing): 2048 MB OS RAM / 350 MB display VRAM reserves, Light/Balanced/Maximum presets, `pipeline_mem_gb = weight_gb * 1.20`, and model catalog (1.5B–72B).
+- [QUIC Transport, mTLS Identity & RAG Privacy](https://harmonysovereign.com/docs/quic-security): CA-less mutual TLS 1.3 (`PeerId = SHA-256(DER)`), `--cluster-secret`, `--allowed-peers-file`, RAGRoute silo pruning, and AGPL-3.0-only / COMMERCIAL.md licensing.
+- [MCP v2 Server & Editor Integration](https://harmonysovereign.com/docs/mcp-integration): Stdio and `/mcp` Streamable HTTP bridge for Claude Desktop, Cursor, Windsurf, Cline, and VS Code Copilot.
+- [OpenAI-Compatible & Swarm HTTP API](https://harmonysovereign.com/docs/api-reference): `/v1/chat/completions`, `/v1/models`, `/v1/research/deep`, `/v1/rag/*`, `/v1/swarm/*`, `/.well-known/agent.json`, `/v1/a2a/tasks`, and `/metrics`.
+
+## Packages & Source
+
+- [PyPI: harmony-sovereign](https://pypi.org/project/harmony-sovereign/): Python SDK (`pip install harmony-sovereign`) for Harmony gateway inference, RAG, and deep research.
+- [npm: @harmony-sovereign/sdk](https://www.npmjs.com/package/@harmony-sovereign/sdk): TypeScript/JavaScript SDK (`npm install @harmony-sovereign/sdk`) for OpenAI-compatible chat, RAG ingestion, and cluster orchestration.
+- [npm: @harmony-sovereign/mcp-server](https://www.npmjs.com/package/@harmony-sovereign/mcp-server): MCP v2 server (`npx -y @harmony-sovereign/mcp-server`) exposing `swarm_search_knowledge`, `swarm_deep_research`, and `rag_*` tools.
+- [GitHub: harmony-sovereign/harmony](https://github.com/harmony-sovereign/harmony): Pure-Rust inference engine, QUIC runtime, wire protocol, and SDK source repository.
+
+## Optional
+
+- [Full LLM Technical Reference](https://harmonysovereign.com/llms-full.txt): Expanded Markdown specification with full CLI flags, API endpoints, sizing tables, and MCP schemas.
+- [Machine-Readable Search Index](https://harmonysovereign.com/search-index.json): Structured JSON index of all Harmony documentation pages and keywords.
+- [XML Sitemap](https://harmonysovereign.com/sitemap.xml): Canonical list of all public pages on `harmonysovereign.com`.

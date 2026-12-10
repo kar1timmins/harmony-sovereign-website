@@ -1,0 +1,170 @@
+# Harmony — Complete Technical Reference for LLMs & Agents
+
+> Harmony (`https://harmonysovereign.com`) is a pure-Rust peer-to-peer distributed LLM inference engine and federated RAG runtime. It pools heterogeneous laptops, mini-PCs, Apple Silicon Macs, and desktop GPUs over encrypted QUIC mutual TLS 1.3 (`UDP :7777`) to serve open-weight models (`1.5B` to `72B`) via an OpenAI-compatible HTTP gateway (`127.0.0.1:8787`) and MCP v2 server with zero cloud data egress.
+
+---
+
+## 1. Packages, Repositories & Installation
+
+- **GitHub Repository:** https://github.com/harmony-sovereign/harmony
+- **Python SDK (PyPI):** `harmony-sovereign` — https://pypi.org/project/harmony-sovereign/
+  ```bash
+  pip install harmony-sovereign
+  ```
+- **TypeScript / JavaScript SDK (npm):** `@harmony-sovereign/sdk` — https://www.npmjs.com/package/@harmony-sovereign/sdk
+  ```bash
+  npm install @harmony-sovereign/sdk
+  ```
+- **MCP v2 Server (npm):** `@harmony-sovereign/mcp-server` — https://www.npmjs.com/package/@harmony-sovereign/mcp-server
+  ```bash
+  npx -y @harmony-sovereign/mcp-server
+  ```
+- **Rust Source Build (`crates/node-daemon`):**
+  ```bash
+  cargo build --release                                  # Pure-Rust CPU + QUIC + RAG (no C++/cmake/libclang)
+  cargo build --release --features node-daemon/metal      # Apple Silicon Metal GPU kernels
+  cargo build --release --features node-daemon/cuda       # NVIDIA CUDA GPU kernels
+  cargo install --path crates/node-daemon                # Optional global `harmony` binary on PATH
+  ```
+
+---
+
+## 2. Quickstart & Interactive CLI Wizard
+
+Running `./harmony` (macOS/Linux after `chmod +x harmony`) or `.\harmony.exe` (Windows PowerShell) with zero flags launches the 3-step guided setup:
+1. `[Step 1/3]` Swarm Role: `[1] Create a new Swarm (Gateway + Worker)` or `[2] Join an existing Swarm (Worker only)` via `swarm://<PEER_ID>@<HOST>:<PORT>?token=<HEX_SECRET>`.
+2. `[Step 2/3]` Model Weights & Layer Slice: Local Safetensors/GGUF directory or Hugging Face repo ID (`--hf-model`), plus `--layers auto` or explicit slice (`0-14`, `14-28`).
+3. `[Step 3/3]` Resource Allocation: `Light`, `Balanced`, `Maximum`, or custom GB limits saved to `~/.harmony/config.toml`.
+
+### CLI Subcommands & Flag Ordering
+Shared flags (`--hf-model`, `--candle-model`, `--tokenizer-path`, `--listen-addr`, `--bootstrap-peers`, `--contribute-ram-gb`, `--contribute-vram-gb`, `--knowledge-dir`) must precede the subcommand (`serve` or `contribute`). Global flags (`--layers`, `--wire-dtype`, `--kv-quant`, `--open`) work before or after.
+
+```bash
+# 1. Scan local hardware and rank models
+./harmony scan --workload coding --preset balanced
+
+# 2. Start OpenAI-compatible gateway + auto-sized worker + dashboard
+./harmony --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve --open
+
+# 3. Join a second machine on your LAN
+./harmony --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --bootstrap-peers 192.168.1.10:7777 contribute
+
+# 4. Explicit local 2-terminal split (macOS/Linux)
+./harmony --candle-model ./models/qwen_2_5_7b --tokenizer-path ./models/qwen_2_5_7b/tokenizer.json \
+  --layers 0-14 serve --http-listen-addr 127.0.0.1:8787 --open
+
+./harmony --listen-addr 127.0.0.1:7778 --candle-model ./models/qwen_2_5_7b \
+  --tokenizer-path ./models/qwen_2_5_7b/tokenizer.json --layers 14-28 \
+  --bootstrap-peers 127.0.0.1:7777 contribute
+
+# 5. Single-turn terminal prompt & benchmark
+./harmony chat "Explain QUIC mTLS PeerId pinning"
+./harmony bench
+```
+
+---
+
+## 3. Architecture: P2P QUIC Layer-Sliced Parallelism & Wire Protocol
+
+- **Zero-CA Mutual TLS 1.3 over QUIC (`UDP :7777`):** Every node generates an Ed25519/TLS leaf certificate (`~/.harmony/identity.key`) and derives its `PeerId` as the 64-character lowercase SHA-256 hex digest of its DER certificate.
+- **Admission & Discovery:** `--cluster-secret`, `--allowed-peers-file`, default UDP LAN discovery (`--lan-discovery`, disable with `--no-lan-discovery`), and repeatable `--dns-seed <HOST[:PORT]>` for Kubernetes or multi-subnet meshes.
+- **Layer-Sliced Pipeline Parallelism (`CandleSliceBackend`):** Each peer downloads and holds only its half-open transformer layer span `[start..end)`. Live `--rebalance-on-join` dynamically splits slices when new peers join.
+- **ASWT 40-Byte Zero-Copy Wire Framing:** Activations stream between peers with `--wire-dtype f16` (50% bandwidth savings vs FP32) or `--wire-dtype int8` (~75% bandwidth savings over WAN links).
+- **TurboQuant KV Compression:** `--kv-quant auto` (default) applies ~5x KV cache compression on CPU workers while keeping GPU stages in FP16.
+
+---
+
+## 4. Hardware Sizing & Supported Model Blueprints
+
+- **OS & Display Reserves:** `2048 MB` system RAM reserved across all presets; `350 MB` VRAM reserved on primary discrete GPU for display compositing.
+- **Presets:**
+  - `light`: 25% free RAM, 50% usable VRAM (background-safe)
+  - `balanced`: 50% free RAM, 80% usable VRAM (CLI default)
+  - `maximum`: 75% free RAM, 90% usable VRAM (dedicated nodes/homelab towers)
+- **Pipeline Memory Formula:** `pipeline_mem_gb = weight_gb * 1.20` (weights + activation buffers + KV overhead).
+
+| Model ID | Working Footprint | Layers | Min per Node |
+| --- | --- | --- | --- |
+| `Qwen/Qwen2.5-Coder-1.5B-Instruct` | 1.1 GB | 28L | 1.5 GB |
+| `Qwen/Qwen2.5-7B-Instruct` | 5.2 GB | 28L | 3.0 GB |
+| `fdtn-ai/Foundation-Sec-8B-Instruct` | 5.5 GB | 32L | 3.5 GB |
+| `Qwen/Qwen2.5-14B-Instruct` | 9.0 GB | 48L | 4.0 GB |
+| `mistralai/Devstral-Small-2505` | 14.5 GB | 40L | 6.0 GB |
+| `Qwen/Qwen2.5-32B-Instruct` | 19.5 GB | 64L | 6.0 GB |
+| `Qwen/Qwen2.5-Coder-32B-Instruct` | 19.5 GB | 64L | 6.0 GB |
+| `meta-llama/Llama-3.3-70B-Instruct` | 41.0 GB | 80L | 8.0 GB |
+| `Qwen/Qwen2.5-72B-Instruct` | 43.0 GB | 80L | 8.0 GB |
+
+---
+
+## 5. Federated Local RAG & MCP v2 Integration
+
+- **Local Silo Privacy:** Documents indexed via `--knowledge-dir` never leave their host machine. Peers advertise compact RAGRoute summaries (64-bit LSH centroids + 2048-bit lexical Bloom filters) so queries route only to peers holding relevant silos.
+- **Hybrid Retrieval:** Combines Tantivy BM25 lexical scoring with TurboQuant 3.5-bit semantic vectors and BLAKE3 deduplication + zstd compression.
+- **MCP v2 Tools (`@harmony-sovereign/mcp-server`):**
+  - `swarm_search_knowledge(query, top_k, document_ids?)`: LSH-routed federated BM25 + vector search with peer attributions.
+  - `swarm_deep_research(question, max_iterations, document_ids?)`: Distributed Starlark recursive sub-query decomposition.
+  - `rag_ingest_document(filename, content | content_base64, tags?)`: Upload and BLAKE3-deduplicate documents into the mesh.
+  - `rag_list_documents(limit?, offset?)`: List ingested documents and chunk counts.
+  - `rag_delete_document(document_id)`: Remove a document from the RAG corpus.
+
+```json
+{
+  "mcpServers": {
+    "harmony": {
+      "command": "npx",
+      "args": ["-y", "@harmony-sovereign/mcp-server"],
+      "env": {
+        "AI_SWARM_GATEWAY_URL": "http://127.0.0.1:8787"
+      }
+    }
+  }
+}
+```
+
+---
+
+## 6. Docker & Kubernetes Deployment
+
+```bash
+# Multi-container local simulation (gateway on :8000, workers 0-14 and 14-28)
+cp .env.example .env
+docker compose -f docker-compose.sim.yml up -d --build
+curl http://127.0.0.1:8000/v1/models
+
+# Kubernetes deployment
+kubectl create secret generic harmony-cluster --from-literal=cluster-secret="$(openssl rand -hex 32)"
+kubectl apply -k deploy/k8s/
+kubectl port-forward svc/harmony-gateway 8000:80
+```
+
+---
+
+## 7. OpenAI-Compatible & Swarm HTTP API (`127.0.0.1:8787`)
+
+- `GET /v1/models` — List loaded model and hot-swappable LoRA / DoRA adapters.
+- `POST /v1/chat/completions` — OpenAI chat completions (SSE streaming, tool calling, `response_format` grammar masking, `<base-model>:<adapter>` LoRA routing).
+- `POST /v1/research/deep` — Starlark recursive sub-query planner over federated RAG (JSON and SSE).
+- `POST /v1/rag/documents` — Multipart or JSON document ingestion (`content` / `content_base64`).
+- `GET /v1/rag/documents` — List indexed documents.
+- `DELETE /v1/rag/documents/{id}` — Delete indexed document.
+- `POST /v1/rag/query` — Hybrid BM25 + TurboQuant federated retrieval.
+- `GET /v1/swarm/status` — Connected peers, assigned layer spans, and pipeline coverage.
+- `GET /v1/swarm/recommend` — Ranked `SetupRecommendation` blueprints for the live cluster.
+- `POST /v1/swarm/profile` — Persist `node-profile.json` workload or donation preset settings.
+- `GET /.well-known/agent.json` — Agent2Agent (A2A) capability card.
+- `POST /v1/a2a/tasks` & `GET /v1/a2a/tasks/{id}` — Asynchronous Agent2Agent task submission and inspection.
+- `GET /metrics` & `GET /healthz` — Prometheus exposition and readiness probe.
+
+---
+
+## 8. Dual Licensing & Governance
+
+- **Home, Research & Open Source:** `AGPL-3.0-only` (`LICENSE-AGPL`) — free forever for personal home labs, individual developers, research, and AGPL-compatible open-source projects.
+- **Office & Enterprise:** `COMMERCIAL.md` — commercial exemption for corporate, office, and proprietary production deployments without network-copyleft source disclosure, plus SSO/OIDC/SAML, PKCS#11/HSM keys, FinOps export, and SLAs.
+- **Documentation & Discovery Links:**
+  - Website: https://harmonysovereign.com/
+  - Docs: https://harmonysovereign.com/docs
+  - Sitemap: https://harmonysovereign.com/sitemap.xml
+  - Search Index: https://harmonysovereign.com/search-index.json
+

@@ -3,20 +3,127 @@
 	import SpecTable from '$lib/components/SpecTable.svelte';
 	import EndpointSpec from '$lib/components/EndpointSpec.svelte';
 	import InteractiveCliWizard from '$lib/components/InteractiveCliWizard.svelte';
+	import PagePreviewImage from '$lib/components/PagePreviewImage.svelte';
+	import SeoHead from '$lib/components/SeoHead.svelte';
+	import { slugifyHeading } from '$lib/agentic/search';
+	import { SITE_CONFIG } from '$lib/data/siteConfig';
+	import { absoluteUrl, buildPageSchemaGraph } from '$lib/seo/schema';
 
 	let { data } = $props();
+
+	const DOC_SEO: Record<string, { title: string; description: string }> = {
+		quickstart: {
+			title: 'CLI Quickstart & Binary Setup — Harmony Docs',
+			description:
+				'Launch ./harmony or harmony.exe with zero flags to scan hardware, save config.toml, pair workers via swarm://, or run explicit CLI subcommands.'
+		},
+		docker: {
+			title: 'Docker & Compose Deployment — Harmony Docs',
+			description:
+				'Run multi-container Harmony swarm simulations with docker-compose.sim.yml or deploy standalone CPU and CUDA GPU worker containers with Docker.'
+		},
+		kubernetes: {
+			title: 'Kubernetes Cluster Deployment — Harmony Docs',
+			description:
+				'Deploy Harmony Gateway Deployments, Worker StatefulSets, headless DNS discovery seeds, cluster secrets, and local WSL2 hostPath weight mounts.'
+		},
+		'hardware-sizing': {
+			title: 'Hardware Sizing & Memory Math — Harmony Docs',
+			description:
+				'Understand how harmony scan reserves OS RAM and display VRAM, computes Light/Balanced/Maximum budgets, and sizes 1 to 3+ pipeline replicas.'
+		},
+		'quic-security': {
+			title: 'QUIC Transport, mTLS & RAG — Harmony Docs',
+			description:
+				'Configure CA-less mutual TLS 1.3 PeerId pinning, --cluster-secret admission controls, LAN/DNS discovery, and private Federated RAG silos.'
+		},
+		'mcp-integration': {
+			title: 'MCP v2 Server Integration — Harmony Docs',
+			description:
+				'Connect Claude Desktop, Cursor, Windsurf, Cline, and VS Code Copilot to local Harmony Federated RAG and deep research via @harmony/mcp-server.'
+		},
+		'api-reference': {
+			title: 'OpenAI & Swarm HTTP API — Harmony Docs',
+			description:
+				'Use drop-in OpenAI chat completions, LoRA routing, Federated RAG ingestion, Starlark deep research, A2A tasks, and Prometheus metrics on :8787.'
+		}
+	};
+
+	let seoMeta = $derived(
+		DOC_SEO[data.doc.slug] ?? {
+			title: `${data.doc.shortTitle} — Harmony Docs`,
+			description: data.doc.summary
+		}
+	);
+
+	let articleJsonLd = $derived(
+		buildPageSchemaGraph({
+			canonicalPath: `/docs/${data.doc.slug}`,
+			title: seoMeta.title,
+			description: seoMeta.description,
+			imageAlt: `${data.doc.title} — Harmony Sovereign Technical Guide`,
+			breadcrumbs: [
+				{ name: 'Harmony Sovereign', path: '/' },
+				{ name: 'Documentation', path: '/docs' },
+				{ name: data.doc.shortTitle, path: `/docs/${data.doc.slug}` }
+			],
+			extraNodes: [
+				{
+					'@type': 'TechArticle',
+					'@id': `${absoluteUrl(`/docs/${data.doc.slug}`)}#article`,
+					headline: data.doc.title,
+					description: seoMeta.description,
+					url: absoluteUrl(`/docs/${data.doc.slug}`),
+					mainEntityOfPage: { '@id': `${absoluteUrl(`/docs/${data.doc.slug}`)}#webpage` },
+					author: { '@id': `${SITE_CONFIG.origin}/#organization` },
+					publisher: { '@id': `${SITE_CONFIG.origin}/#organization` },
+					isPartOf: { '@id': `${SITE_CONFIG.origin}/docs#webpage` },
+					about: [
+						'Decentralized LLM inference',
+						'P2P QUIC tensor and layer-sliced parallelism',
+						'Federated RAG',
+						data.doc.shortTitle
+					],
+					keywords: [
+						'Harmony',
+						data.doc.shortTitle,
+						'decentralized LLM inference',
+						'P2P QUIC',
+						'Federated RAG'
+					].join(', ')
+				}
+			]
+		})
+	);
 </script>
 
-<svelte:head>
-	<title>{data.doc.title} — Harmony Docs</title>
-	<meta name="description" content={data.doc.summary} />
-</svelte:head>
+<SeoHead
+	title={seoMeta.title}
+	description={seoMeta.description}
+	canonicalPath="/docs/{data.doc.slug}"
+	ogType="article"
+	keywords={[
+		'Harmony',
+		data.doc.shortTitle,
+		'decentralized LLM inference',
+		'P2P QUIC parallelism',
+		'Federated RAG'
+	]}
+	jsonLd={articleJsonLd}
+/>
 
 <article class="doc-article">
 	<header class="doc-header">
 		<h1>{data.doc.title}</h1>
 		<p class="doc-summary">{data.doc.summary}</p>
 	</header>
+
+	<div class="doc-preview">
+		<PagePreviewImage
+			alt="{data.doc.title} — Harmony Sovereign Documentation"
+			caption="Harmony Docs · {data.doc.shortTitle}"
+		/>
+	</div>
 
 	{#if data.doc.slug === 'quickstart'}
 		<div class="wizard-embed-wrap">
@@ -26,7 +133,7 @@
 
 	<div class="doc-sections">
 		{#each data.doc.sections as sec}
-			<section class="doc-section">
+			<section class="doc-section" id={slugifyHeading(sec.heading)}>
 				<h2>{sec.heading}</h2>
 
 				{#each sec.paragraphs as p}
@@ -81,6 +188,7 @@
 <style>
 	.doc-article, .doc-section, .doc-block { min-width: 0; max-width: 100%; }
 	.doc-header { padding-bottom: 22px; border-bottom: 1px solid var(--hairline); margin-bottom: 28px; }
+	.doc-preview { margin-bottom: 28px; }
 	.wizard-embed-wrap { margin-bottom: 30px; min-width: 0; max-width: 100%; }
 	.doc-header h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); margin-bottom: 10px; }
 	.doc-summary { font-size: 1.04rem; color: var(--ink-muted); max-width: 64ch; }

@@ -1,0 +1,28 @@
+{
+  "name": "Harmony Sovereign",
+  "short_name": "Harmony",
+  "description": "Decentralized peer-to-peer LLM inference, encrypted QUIC mTLS layer slicing, and privacy-preserving Federated RAG across everyday hardware.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#F7F6F2",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

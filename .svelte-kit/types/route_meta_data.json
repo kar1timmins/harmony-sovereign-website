@@ -3,6 +3,12 @@
 		"src/routes/+layout.ts",
 		"src/routes/+layout.ts"
 	],
+	"/architecture": [
+		"src/routes/+layout.ts"
+	],
+	"/configuration": [
+		"src/routes/+layout.ts"
+	],
 	"/docs": [
 		"src/routes/docs/+page.ts",
 		"src/routes/+layout.ts",
@@ -11,5 +17,17 @@
 	"/docs/[slug]": [
 		"src/routes/docs/[slug]/+page.ts",
 		"src/routes/+layout.ts"
+	],
+	"/quickstart": [
+		"src/routes/+layout.ts"
+	],
+	"/sdks": [
+		"src/routes/+layout.ts"
+	],
+	"/search-index.json": [
+		"src/routes/search-index.json/+server.ts"
+	],
+	"/sitemap.xml": [
+		"src/routes/sitemap.xml/+server.ts"
 	]
 }

@@ -1,57 +1,105 @@
-import { c as ensure_array_like, e as escape_html, b as attr_class, a4 as head, a as attr, s as stringify } from "../../../../chunks/index.js";
-import { I as InteractiveCliWizard, C as CodeCopyBlock } from "../../../../chunks/InteractiveCliWizard.js";
-function SpecTable($$renderer, $$props) {
-  let { columns, rows, monoFirstCol = true } = $$props;
-  $$renderer.push(`<div class="spec-wrap svelte-9r3xot"><table class="spec-table svelte-9r3xot"><thead class="svelte-9r3xot"><tr><!--[-->`);
-  const each_array = ensure_array_like(columns);
-  for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
-    let col = each_array[$$index];
-    $$renderer.push(`<th scope="col" class="svelte-9r3xot">${escape_html(col)}</th>`);
-  }
-  $$renderer.push(`<!--]--></tr></thead><tbody class="svelte-9r3xot"><!--[-->`);
-  const each_array_1 = ensure_array_like(rows);
-  for (let $$index_2 = 0, $$length = each_array_1.length; $$index_2 < $$length; $$index_2++) {
-    let row = each_array_1[$$index_2];
-    $$renderer.push(`<tr class="svelte-9r3xot"><!--[-->`);
-    const each_array_2 = ensure_array_like(row);
-    for (let idx = 0, $$length2 = each_array_2.length; idx < $$length2; idx++) {
-      let cell = each_array_2[idx];
-      $$renderer.push(`<td${attr_class("svelte-9r3xot", void 0, { "mono": monoFirstCol && idx === 0, "key-cell": idx === 0 })}>${escape_html(cell)}</td>`);
-    }
-    $$renderer.push(`<!--]--></tr>`);
-  }
-  $$renderer.push(`<!--]--></tbody></table></div>`);
-}
-function EndpointSpec($$renderer, $$props) {
-  let { endpoints } = $$props;
-  $$renderer.push(`<div class="endpoint-list svelte-27jlq2"><!--[-->`);
-  const each_array = ensure_array_like(endpoints);
-  for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
-    let ep = each_array[$$index];
-    $$renderer.push(`<div class="endpoint-row svelte-27jlq2"><div class="endpoint-head svelte-27jlq2"><span${attr_class("method-tag mono svelte-27jlq2", void 0, {
-      "method-get": ep.method === "GET",
-      "method-post": ep.method === "POST",
-      "method-del": ep.method === "DELETE"
-    })}>${escape_html(ep.method)}</span> <code class="endpoint-path svelte-27jlq2">${escape_html(ep.path)}</code></div> <p class="endpoint-summary svelte-27jlq2">${escape_html(ep.summary)}</p> `);
-    if (ep.notes) {
-      $$renderer.push(`<!--[0--><p class="endpoint-notes mono svelte-27jlq2">${escape_html(ep.notes)}</p>`);
-    } else {
-      $$renderer.push("<!--[-1-->");
-    }
-    $$renderer.push(`<!--]--></div>`);
-  }
-  $$renderer.push(`<!--]--></div>`);
-}
+import { f as stringify, e as escape_html, c as ensure_array_like, a as attr, d as derived } from "../../../../chunks/root.js";
+import { C as CodeCopyBlock } from "../../../../chunks/CodeCopyBlock.js";
+import { S as SpecTable } from "../../../../chunks/SpecTable.js";
+import { E as EndpointSpec } from "../../../../chunks/EndpointSpec.js";
+import { I as InteractiveCliWizard } from "../../../../chunks/InteractiveCliWizard.js";
+import { S as SeoHead, P as PagePreviewImage, b as buildPageSchemaGraph, a as absoluteUrl } from "../../../../chunks/schema.js";
+import { s as slugifyHeading } from "../../../../chunks/search.js";
+import { S as SITE_CONFIG } from "../../../../chunks/siteConfig.js";
 function _page($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {
     let { data } = $$props;
-    head("11o795e", $$renderer2, ($$renderer3) => {
-      $$renderer3.push(`<meta name="description"${attr("content", data.doc.summary)}/>`);
-      $$renderer3.title(($$renderer4) => {
-        $$renderer4.push(`<title>${escape_html(data.doc.title)} — AI Swarm Docs</title>`);
-      });
+    const DOC_SEO = {
+      quickstart: {
+        title: "CLI Quickstart & Binary Setup — Harmony Docs",
+        description: "Launch ./harmony or harmony.exe with zero flags to scan hardware, save config.toml, pair workers via swarm://, or run explicit CLI subcommands."
+      },
+      docker: {
+        title: "Docker & Compose Deployment — Harmony Docs",
+        description: "Run multi-container Harmony swarm simulations with docker-compose.sim.yml or deploy standalone CPU and CUDA GPU worker containers with Docker."
+      },
+      kubernetes: {
+        title: "Kubernetes Cluster Deployment — Harmony Docs",
+        description: "Deploy Harmony Gateway Deployments, Worker StatefulSets, headless DNS discovery seeds, cluster secrets, and local WSL2 hostPath weight mounts."
+      },
+      "hardware-sizing": {
+        title: "Hardware Sizing & Memory Math — Harmony Docs",
+        description: "Understand how harmony scan reserves OS RAM and display VRAM, computes Light/Balanced/Maximum budgets, and sizes 1 to 3+ pipeline replicas."
+      },
+      "quic-security": {
+        title: "QUIC Transport, mTLS & RAG — Harmony Docs",
+        description: "Configure CA-less mutual TLS 1.3 PeerId pinning, --cluster-secret admission controls, LAN/DNS discovery, and private Federated RAG silos."
+      },
+      "mcp-integration": {
+        title: "MCP v2 Server Integration — Harmony Docs",
+        description: "Connect Claude Desktop, Cursor, Windsurf, Cline, and VS Code Copilot to local Harmony Federated RAG and deep research via @harmony/mcp-server."
+      },
+      "api-reference": {
+        title: "OpenAI & Swarm HTTP API — Harmony Docs",
+        description: "Use drop-in OpenAI chat completions, LoRA routing, Federated RAG ingestion, Starlark deep research, A2A tasks, and Prometheus metrics on :8787."
+      }
+    };
+    let seoMeta = derived(() => DOC_SEO[data.doc.slug] ?? {
+      title: `${data.doc.shortTitle} — Harmony Docs`,
+      description: data.doc.summary
     });
-    $$renderer2.push(`<article class="doc-article svelte-11o795e"><header class="doc-header svelte-11o795e"><h1 class="svelte-11o795e">${escape_html(data.doc.title)}</h1> <p class="doc-summary svelte-11o795e">${escape_html(data.doc.summary)}</p></header> `);
+    let articleJsonLd = derived(() => buildPageSchemaGraph({
+      canonicalPath: `/docs/${data.doc.slug}`,
+      title: seoMeta().title,
+      description: seoMeta().description,
+      imageAlt: `${data.doc.title} — Harmony Sovereign Technical Guide`,
+      breadcrumbs: [
+        { name: "Harmony Sovereign", path: "/" },
+        { name: "Documentation", path: "/docs" },
+        { name: data.doc.shortTitle, path: `/docs/${data.doc.slug}` }
+      ],
+      extraNodes: [
+        {
+          "@type": "TechArticle",
+          "@id": `${absoluteUrl(`/docs/${data.doc.slug}`)}#article`,
+          headline: data.doc.title,
+          description: seoMeta().description,
+          url: absoluteUrl(`/docs/${data.doc.slug}`),
+          mainEntityOfPage: { "@id": `${absoluteUrl(`/docs/${data.doc.slug}`)}#webpage` },
+          author: { "@id": `${SITE_CONFIG.origin}/#organization` },
+          publisher: { "@id": `${SITE_CONFIG.origin}/#organization` },
+          isPartOf: { "@id": `${SITE_CONFIG.origin}/docs#webpage` },
+          about: [
+            "Decentralized LLM inference",
+            "P2P QUIC tensor and layer-sliced parallelism",
+            "Federated RAG",
+            data.doc.shortTitle
+          ],
+          keywords: [
+            "Harmony",
+            data.doc.shortTitle,
+            "decentralized LLM inference",
+            "P2P QUIC",
+            "Federated RAG"
+          ].join(", ")
+        }
+      ]
+    }));
+    SeoHead($$renderer2, {
+      title: seoMeta().title,
+      description: seoMeta().description,
+      canonicalPath: `/docs/${stringify(data.doc.slug)}`,
+      ogType: "article",
+      keywords: [
+        "Harmony",
+        data.doc.shortTitle,
+        "decentralized LLM inference",
+        "P2P QUIC parallelism",
+        "Federated RAG"
+      ],
+      jsonLd: articleJsonLd()
+    });
+    $$renderer2.push(`<!----> <article class="doc-article svelte-11o795e"><header class="doc-header svelte-11o795e"><h1 class="svelte-11o795e">${escape_html(data.doc.title)}</h1> <p class="doc-summary svelte-11o795e">${escape_html(data.doc.summary)}</p></header> <div class="doc-preview svelte-11o795e">`);
+    PagePreviewImage($$renderer2, {
+      alt: `${stringify(data.doc.title)} — Harmony Sovereign Documentation`,
+      caption: `Harmony Docs · ${stringify(data.doc.shortTitle)}`
+    });
+    $$renderer2.push(`<!----></div> `);
     if (data.doc.slug === "quickstart") {
       $$renderer2.push(`<!--[0--><div class="wizard-embed-wrap svelte-11o795e">`);
       InteractiveCliWizard($$renderer2, { embedded: true });
@@ -63,7 +111,7 @@ function _page($$renderer, $$props) {
     const each_array = ensure_array_like(data.doc.sections);
     for (let $$index_1 = 0, $$length = each_array.length; $$index_1 < $$length; $$index_1++) {
       let sec = each_array[$$index_1];
-      $$renderer2.push(`<section class="doc-section svelte-11o795e"><h2 class="svelte-11o795e">${escape_html(sec.heading)}</h2> <!--[-->`);
+      $$renderer2.push(`<section class="doc-section svelte-11o795e"${attr("id", slugifyHeading(sec.heading))}><h2 class="svelte-11o795e">${escape_html(sec.heading)}</h2> <!--[-->`);
       const each_array_1 = ensure_array_like(sec.paragraphs);
       for (let $$index = 0, $$length2 = each_array_1.length; $$index < $$length2; $$index++) {
         let p = each_array_1[$$index];

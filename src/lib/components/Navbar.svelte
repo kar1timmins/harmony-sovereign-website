@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { NAV_LINKS, SITE_CONFIG } from '$lib/data/siteConfig';
+	import AgenticSearch from './AgenticSearch.svelte';
 
 	let menuOpen = $state(false);
 
@@ -27,7 +29,9 @@
 					href={item.href}
 					target={item.external ? '_blank' : undefined}
 					rel={item.external ? 'noopener noreferrer' : undefined}
+					aria-current={page.url.pathname === item.href ? 'page' : undefined}
 					class="nav-link"
+					class:active={page.url.pathname === item.href}
 				>
 					{item.label}{#if item.external}<span class="ext-arrow" aria-hidden="true">↗</span>{/if}
 				</a>
@@ -35,6 +39,9 @@
 		</nav>
 
 		<div class="nav-actions">
+			<div class="desktop-search">
+				<AgenticSearch />
+			</div>
 			<a href="/#pool-simulator" class="btn-primary nav-cta">Size Your Hardware</a>
 			<button
 				type="button"
@@ -52,6 +59,9 @@
 	{#if menuOpen}
 		<nav id="mobile-nav-drawer" class="mobile-nav" aria-label="Mobile Navigation">
 			<div class="container mobile-nav-list">
+				<div class="mobile-search-wrap">
+					<AgenticSearch compact={true} onNavigate={closeMenu} />
+				</div>
 				{#each NAV_LINKS as item}
 					<a
 						href={item.href}
@@ -115,8 +125,16 @@
 		transition: color 120ms ease;
 	}
 
-	.nav-link:hover {
+	.nav-link:hover,
+	.nav-link.active {
 		color: var(--ink-primary);
+	}
+
+	.nav-link.active {
+		text-decoration: underline;
+		text-underline-offset: 6px;
+		text-decoration-color: var(--accent-signal);
+		text-decoration-thickness: 2px;
 	}
 
 	.ext-arrow {
@@ -182,7 +200,11 @@
 		width: 100%;
 	}
 
-	@media (max-width: 900px) {
+	.mobile-search-wrap {
+		margin-bottom: 8px;
+	}
+
+	@media (max-width: 960px) {
 		.desktop-nav {
 			display: none;
 		}
@@ -192,7 +214,8 @@
 		}
 	}
 
-	@media (max-width: 520px) {
+	@media (max-width: 560px) {
+		.desktop-search,
 		.nav-cta {
 			display: none;
 		}
