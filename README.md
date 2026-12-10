@@ -10,7 +10,7 @@ Harmony cleanly separates **air-gapped local reasoning** from **opt-in external 
 
 ### 1. Inbound Agent Access (MCP v2, A2A & Starlark Deep Research)
 
-- **MCP v2 Server (`@harmony-sovereign/mcp-server`):** External IDEs and coding agents (Claude Desktop, Cursor, Cline, Windsurf, VS Code Copilot) connect over `stdio` or Streamable HTTP (`/mcp`) to run `swarm_search_knowledge`, `swarm_deep_research`, and `rag_*` document tools against your local cluster.
+- **MCP v2 Server (`@harmony-sovereign/mcp-server`):** External IDEs and coding agents (Claude Desktop, Cursor, Cline, Windsurf, VS Code Copilot) connect over `stdio` or Streamable HTTP (`/mcp`) to run `harmony_search_knowledge`, `harmony_deep_research`, and `rag_*` document tools against your local cluster.
 - **Starlark Deep Research (`POST /v1/research/deep`):** Executes sandboxed recursive Starlark sub-query workflows across Federated RAG (`/v1/rag/query`) without exposing raw local documents outside your LAN.
 - **Agent-to-Agent (`A2A`):** Advertises capabilities at `GET /.well-known/agent.json` and accepts asynchronous task delegation via `POST /v1/a2a/tasks` and `GET /v1/a2a/tasks/{id}`.
 
