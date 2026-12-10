@@ -7,6 +7,23 @@
 ## 1. Packages, Repositories & Installation
 
 - **GitHub Repository:** https://github.com/harmony-sovereign/harmony
+- **Direct Release Binaries (`v0.1.0`):** https://github.com/harmony-sovereign/harmony/releases/latest
+  - **Windows x64 (CPU, no Rust toolchain required):** `https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64.exe`
+    ```powershell
+    irm https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64.exe -OutFile harmony.exe; .\harmony.exe
+    ```
+  - **Windows x64 (NVIDIA CUDA 12.4):** `https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64-cuda.exe`
+  - **macOS Apple Silicon (M1–M4):** `https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-macos-arm64`
+    ```bash
+    curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-macos-arm64 -o harmony && chmod +x harmony && ./harmony
+    ```
+  - **Linux x86_64 (CPU):** `https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64`
+    ```bash
+    curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64 -o harmony && chmod +x harmony && ./harmony
+    ```
+  - **Linux x86_64 (NVIDIA CUDA 12.4):** `https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64-cuda`
+  - **Linux ARM64:** `https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-arm64`
+  - **Checksums:** `https://github.com/harmony-sovereign/harmony/releases/latest/download/SHA256SUMS.txt`
 - **Python SDK (PyPI):** `harmony-sovereign` — https://pypi.org/project/harmony-sovereign/
   ```bash
   pip install harmony-sovereign

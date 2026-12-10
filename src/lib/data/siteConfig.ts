@@ -34,6 +34,8 @@ export const SITE_CONFIG = {
   origin: "https://harmonysovereign.com",
   url: "https://harmonysovereign.com/",
   repoUrl: "https://github.com/harmony-sovereign/harmony",
+  releasesUrl: "https://github.com/harmony-sovereign/harmony/releases/latest",
+  releaseVersion: "v0.1.0",
   licenseAgplUrl:
     "https://github.com/harmony-sovereign/harmony/blob/main/LICENSE-AGPL",
   commercialUrl:
@@ -45,6 +47,7 @@ export const SITE_CONFIG = {
   npmMcpUrl: "https://www.npmjs.com/package/@harmony-sovereign/mcp-server",
   npmSdkUrl: "https://www.npmjs.com/package/@harmony-sovereign/sdk",
   pypiSdkUrl: "https://pypi.org/project/harmony-sovereign/",
+  pythonUrl: "https://pypi.org/project/harmony-sovereign/",
   pythonPackage: "harmony-sovereign",
   rustCrate: "harmony-node",
   licensingEmail: "kot123@mailfence.com",

@@ -1,4 +1,5 @@
 import "../../chunks/siteConfig.js";
+import "../../chunks/downloads.js";
 function _layout($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {
     let { children } = $$props;

@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from '$lib/data/siteConfig';
+import { getPlatformDownload } from '$lib/downloads';
 
 export type InstallTarget = 'all' | 'cli' | 'python' | 'sdk' | 'mcp' | 'rust' | 'docker';
 export type InstallOs = 'all' | 'linux' | 'macos' | 'windows';
@@ -17,33 +18,37 @@ export function getHarmonyInstallCommands(
 	target: InstallTarget = 'all',
 	os: InstallOs = 'all'
 ): InstallCommandItem[] {
+	const win = getPlatformDownload('windows-x64');
+	const mac = getPlatformDownload('macos-arm64');
+	const linux = getPlatformDownload('linux-x64');
+
 	const catalog: InstallCommandItem[] = [
 		{
 			id: 'cli-unix',
 			target: 'cli',
 			os: 'linux',
-			label: 'Harmony CLI Binary (Linux / macOS)',
-			command: 'chmod +x harmony && ./harmony',
-			sourceUrl: SITE_CONFIG.repoUrl,
-			notes: 'Launches the zero-flag 3-step setup wizard and writes ~/.harmony/config.toml.'
+			label: 'Harmony CLI Binary (Linux x86_64)',
+			command: linux.installCommand,
+			sourceUrl: linux.downloadUrl,
+			notes: 'Downloads the standalone Linux x86_64 binary, sets +x, and launches the zero-flag 3-step setup wizard.'
 		},
 		{
 			id: 'cli-macos',
 			target: 'cli',
 			os: 'macos',
-			label: 'Harmony CLI Binary (macOS)',
-			command: 'chmod +x harmony && ./harmony scan --workload all-rounder --preset balanced',
-			sourceUrl: SITE_CONFIG.repoUrl,
-			notes: 'Scans Apple Silicon / CPU RAM and ranks fitting open-weight models.'
+			label: 'Harmony CLI Binary (macOS Apple Silicon M1–M4)',
+			command: mac.installCommand,
+			sourceUrl: mac.downloadUrl,
+			notes: 'Downloads harmony-macos-arm64, sets +x, and launches the zero-flag setup wizard.'
 		},
 		{
 			id: 'cli-windows',
 			target: 'cli',
 			os: 'windows',
-			label: 'Harmony CLI Binary (Windows PowerShell)',
-			command: '.\\harmony.exe',
-			sourceUrl: SITE_CONFIG.repoUrl,
-			notes: 'Run inside PowerShell; use .\\target\\release\\harmony.exe for source builds.'
+			label: 'Harmony CLI Binary (Windows PowerShell x64)',
+			command: win.installCommand,
+			sourceUrl: win.downloadUrl,
+			notes: 'Downloads harmony-windows-x86_64.exe as harmony.exe and launches the wizard. No Rust toolchain required.'
 		},
 		{
 			id: 'pypi-sdk',

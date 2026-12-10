@@ -5,6 +5,7 @@ import "@sveltejs/kit/internal";
 import "./exports.js";
 import "./utils2.js";
 import "@sveltejs/kit/internal/server";
+import "./downloads.js";
 function AgenticSearch($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {
     let { compact = false } = $$props;

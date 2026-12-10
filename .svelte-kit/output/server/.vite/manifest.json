@@ -39,6 +39,21 @@
       "_app/immutable/assets/CodeCopyBlock.CbyzFRfN.css"
     ]
   },
+  "_DownloadHeroBar.CUiaSn7x.css": {
+    "file": "_app/immutable/assets/DownloadHeroBar.CUiaSn7x.css",
+    "src": "_DownloadHeroBar.CUiaSn7x.css"
+  },
+  "_DownloadHeroBar.js": {
+    "file": "chunks/DownloadHeroBar.js",
+    "name": "DownloadHeroBar",
+    "imports": [
+      "_root.js",
+      "_downloads.js"
+    ],
+    "css": [
+      "_app/immutable/assets/DownloadHeroBar.CUiaSn7x.css"
+    ]
+  },
   "_EcosystemLinks.BOP89JT8.css": {
     "file": "_app/immutable/assets/EcosystemLinks.BOP89JT8.css",
     "src": "_EcosystemLinks.BOP89JT8.css"
@@ -80,7 +95,8 @@
       "_index.js",
       "_siteConfig.js",
       "_exports.js",
-      "_utils2.js"
+      "_utils2.js",
+      "_downloads.js"
     ],
     "css": [
       "_app/immutable/assets/Footer.DnxD7xIL.css"
@@ -102,18 +118,19 @@
       "_app/immutable/assets/HardwarePoolSimulator.CnrBF5Ra.css"
     ]
   },
-  "_InteractiveCliWizard.Cz-I0Jza.css": {
-    "file": "_app/immutable/assets/InteractiveCliWizard.Cz-I0Jza.css",
-    "src": "_InteractiveCliWizard.Cz-I0Jza.css"
+  "_InteractiveCliWizard.C9s8rFvG.css": {
+    "file": "_app/immutable/assets/InteractiveCliWizard.C9s8rFvG.css",
+    "src": "_InteractiveCliWizard.C9s8rFvG.css"
   },
   "_InteractiveCliWizard.js": {
     "file": "chunks/InteractiveCliWizard.js",
     "name": "InteractiveCliWizard",
     "imports": [
-      "_root.js"
+      "_root.js",
+      "_downloads.js"
     ],
     "css": [
-      "_app/immutable/assets/InteractiveCliWizard.Cz-I0Jza.css"
+      "_app/immutable/assets/InteractiveCliWizard.C9s8rFvG.css"
     ]
   },
   "_SpecTable.KAFUnIsG.css": {
@@ -133,6 +150,10 @@
   "_docsContent.js": {
     "file": "chunks/docsContent.js",
     "name": "docsContent"
+  },
+  "_downloads.js": {
+    "file": "chunks/downloads.js",
+    "name": "downloads"
   },
   "_exports.js": {
     "file": "chunks/exports.js",
@@ -169,7 +190,8 @@
     "imports": [
       "_root.js",
       "_index.js",
-      "_siteConfig.js"
+      "_siteConfig.js",
+      "_downloads.js"
     ]
   },
   "_search.js": {
@@ -235,7 +257,8 @@
     "src": "src/routes/+layout.svelte",
     "isEntry": true,
     "imports": [
-      "_siteConfig.js"
+      "_siteConfig.js",
+      "_downloads.js"
     ],
     "css": [
       "_app/immutable/assets/_layout.CHRRVdJk.css"
@@ -258,6 +281,7 @@
       "_CodeCopyBlock.js",
       "_siteConfig.js",
       "_AgenticWorkloadsSection.js",
+      "_DownloadHeroBar.js",
       "_InteractiveCliWizard.js",
       "_HardwarePoolSimulator.js",
       "_EcosystemLinks.js",
@@ -373,6 +397,7 @@
     "imports": [
       "_Footer.js",
       "_schema.js",
+      "_DownloadHeroBar.js",
       "_InteractiveCliWizard.js",
       "_CodeCopyBlock.js",
       "_SpecTable.js",

@@ -1,4 +1,10 @@
 import { SITE_CONFIG, TOP_LEVEL_ROUTES } from '$lib/data/siteConfig';
+import {
+	HARMONY_RELEASE_VERSION,
+	HARMONY_RELEASES_LATEST_URL,
+	HARMONY_SHA256SUMS_URL,
+	PREBUILT_DOWNLOAD_URLS
+} from '$lib/downloads';
 
 export interface BreadcrumbItem {
 	name: string;
@@ -86,15 +92,19 @@ export function buildPageSchemaGraph(opts: PageSchemaOptions): Array<Record<stri
 			name: SITE_CONFIG.siteName,
 			alternateName: SITE_CONFIG.name,
 			applicationCategory: 'DeveloperApplication',
-			operatingSystem: 'Linux, macOS, Windows',
-			softwareVersion: '0.1.0',
+			operatingSystem: 'Windows x64, macOS Apple Silicon (M1-M4), Linux x86_64, Linux ARM64',
+			softwareVersion: HARMONY_RELEASE_VERSION.replace(/^v/, ''),
 			license: SITE_CONFIG.licenseAgplUrl,
 			url: `${SITE_CONFIG.origin}/`,
-			downloadUrl: SITE_CONFIG.repoUrl,
+			installUrl: `${SITE_CONFIG.origin}/#download-harmony`,
+			downloadUrl: [HARMONY_RELEASES_LATEST_URL, ...PREBUILT_DOWNLOAD_URLS, HARMONY_SHA256SUMS_URL],
+			softwareRequirements:
+				'Prebuilt binaries require no Rust toolchain. Windows x64 works on CPU out of the box or with NVIDIA CUDA 12.4 drivers. macOS/Linux binaries run via chmod +x harmony && ./harmony.',
+			releaseNotes: HARMONY_RELEASES_LATEST_URL,
 			image: { '@id': primaryImageId },
 			publisher: { '@id': `${SITE_CONFIG.origin}/#organization` },
 			description:
-				'Pure-Rust peer-to-peer distributed LLM inference engine and federated RAG runtime using zero-CA mutual TLS 1.3 QUIC layer slicing, ASWT wire framing, and TurboQuant KV compression.',
+				'Pure-Rust peer-to-peer distributed LLM inference engine and federated RAG runtime using zero-CA mutual TLS 1.3 QUIC layer slicing, ASWT wire framing, and TurboQuant KV compression. Windows PowerShell: irm https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64.exe -OutFile harmony.exe; .\\harmony.exe | macOS Apple Silicon: curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-macos-arm64 -o harmony && chmod +x harmony && ./harmony | Linux x86_64: curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64 -o harmony && chmod +x harmony && ./harmony',
 			offers: [
 				{
 					'@type': 'Offer',

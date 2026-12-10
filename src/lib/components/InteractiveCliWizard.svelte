@@ -1,4 +1,12 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import {
+		HARMONY_RELEASE_VERSION,
+		detectVisitorPlatform,
+		getPlatformDownload,
+		type PlatformId
+	} from '$lib/downloads';
+
 	interface Props {
 		embedded?: boolean;
 	}
@@ -8,14 +16,38 @@
 	type MachineView = 'host' | 'join';
 	type WizardStepId = 1 | 2 | 3 | 4;
 	type BinaryVariant = './harmony' | '.\\harmony.exe' | '.\\target\\release\\harmony.exe';
+	type UnixPlatformId = 'macos-arm64' | 'linux-x64' | 'linux-arm64' | 'linux-x64-cuda';
 
 	let machine = $state<MachineView>('host');
 	let step = $state<WizardStepId>(1);
 	let binaryName = $state<BinaryVariant>('./harmony');
+	let unixFlavor = $state<UnixPlatformId>('macos-arm64');
+	let winCuda = $state(false);
 	let copied = $state(false);
+	let copiedStep1 = $state(false);
+	let copiedStep2 = $state(false);
 	let copyTimer: ReturnType<typeof setTimeout> | undefined;
+	let stepCopyTimer: ReturnType<typeof setTimeout> | undefined;
 
 	let shellPrompt = $derived(binaryName === './harmony' ? `$ ${binaryName}` : `PS> ${binaryName}`);
+	let activeWinDownload = $derived(
+		getPlatformDownload(winCuda ? 'windows-x64-cuda' : 'windows-x64')
+	);
+	let activeUnixDownload = $derived(getPlatformDownload(unixFlavor));
+
+	onMount(async () => {
+		const detected: PlatformId = await detectVisitorPlatform();
+		if (detected === 'windows-x64' || detected === 'windows-x64-cuda') {
+			binaryName = '.\\harmony.exe';
+		} else {
+			binaryName = './harmony';
+			if (detected === 'linux-x64' || detected === 'linux-arm64' || detected === 'linux-x64-cuda') {
+				unixFlavor = detected;
+			} else {
+				unixFlavor = 'macos-arm64';
+			}
+		}
+	});
 
 	interface StepSpec {
 		id: WizardStepId;
@@ -156,6 +188,22 @@
 		}
 	}
 
+	async function copyQuickstep(which: 1 | 2, text: string) {
+		try {
+			await navigator.clipboard.writeText(text);
+			copiedStep1 = which === 1;
+			copiedStep2 = which === 2;
+			if (stepCopyTimer) clearTimeout(stepCopyTimer);
+			stepCopyTimer = setTimeout(() => {
+				copiedStep1 = false;
+				copiedStep2 = false;
+			}, 1600);
+		} catch {
+			copiedStep1 = false;
+			copiedStep2 = false;
+		}
+	}
+
 	function prevStep() {
 		if (step > 1) step = (step - 1) as WizardStepId;
 	}
@@ -247,6 +295,190 @@
 				</div>
 			</div>
 
+			<div class="os-quickstart-strip">
+				{#if binaryName === '.\\harmony.exe'}
+					<div class="os-qs-header">
+						<div class="os-qs-title mono">
+							<strong>2-Step Windows PowerShell Quickstart</strong>
+							<span class="os-qs-note">
+								Windows x64 requires no Rust toolchain and works on CPU out of the box or with
+								NVIDIA CUDA drivers.
+							</span>
+						</div>
+						<div class="os-qs-controls">
+							<button
+								type="button"
+								class="flavor-btn mono"
+								class:active={!winCuda}
+								onclick={() => (winCuda = false)}
+							>
+								CPU (Default)
+							</button>
+							<button
+								type="button"
+								class="flavor-btn mono"
+								class:active={winCuda}
+								onclick={() => (winCuda = true)}
+							>
+								NVIDIA CUDA
+							</button>
+							<a
+								href={activeWinDownload.downloadUrl}
+								class="direct-asset-link mono"
+								rel="noopener noreferrer"
+							>
+								{activeWinDownload.filename} ({HARMONY_RELEASE_VERSION}) ↓
+							</a>
+						</div>
+					</div>
+					<div class="qs-steps-grid">
+						<div class="qs-step-box">
+							<div class="qs-step-top mono">
+								<span>1. Download &amp; launch in PowerShell</span>
+								<button
+									type="button"
+									class="qs-copy-btn mono"
+									onclick={() => copyQuickstep(1, activeWinDownload.installCommand)}
+								>
+									{copiedStep1 ? 'Copied ✓' : 'Copy'}
+								</button>
+							</div>
+							<pre class="qs-code mono"><code>{activeWinDownload.installCommand}</code></pre>
+						</div>
+						<div class="qs-step-box">
+							<div class="qs-step-top mono">
+								<span>2. Re-run anytime (zero flags)</span>
+								<button
+									type="button"
+									class="qs-copy-btn mono"
+									onclick={() => copyQuickstep(2, activeWinDownload.runCommand)}
+								>
+									{copiedStep2 ? 'Copied ✓' : 'Copy'}
+								</button>
+							</div>
+							<pre class="qs-code mono"><code>{activeWinDownload.runCommand}</code></pre>
+						</div>
+					</div>
+				{:else if binaryName === './harmony'}
+					<div class="os-qs-header">
+						<div class="os-qs-title mono">
+							<strong>2-Step macOS / Linux Quickstart</strong>
+							<span class="os-qs-note">
+								Downloads the standalone {activeUnixDownload.shortLabel} binary, marks it
+								executable, and starts the wizard.
+							</span>
+						</div>
+						<div class="os-qs-controls">
+							<button
+								type="button"
+								class="flavor-btn mono"
+								class:active={unixFlavor === 'macos-arm64'}
+								onclick={() => (unixFlavor = 'macos-arm64')}
+							>
+								macOS (M1–M4)
+							</button>
+							<button
+								type="button"
+								class="flavor-btn mono"
+								class:active={unixFlavor === 'linux-x64'}
+								onclick={() => (unixFlavor = 'linux-x64')}
+							>
+								Linux x86_64
+							</button>
+							<button
+								type="button"
+								class="flavor-btn mono"
+								class:active={unixFlavor === 'linux-arm64'}
+								onclick={() => (unixFlavor = 'linux-arm64')}
+							>
+								Linux ARM64
+							</button>
+							<button
+								type="button"
+								class="flavor-btn mono"
+								class:active={unixFlavor === 'linux-x64-cuda'}
+								onclick={() => (unixFlavor = 'linux-x64-cuda')}
+							>
+								Linux CUDA
+							</button>
+							<a
+								href={activeUnixDownload.downloadUrl}
+								class="direct-asset-link mono"
+								rel="noopener noreferrer"
+							>
+								{activeUnixDownload.filename} ({HARMONY_RELEASE_VERSION}) ↓
+							</a>
+						</div>
+					</div>
+					<div class="qs-steps-grid">
+						<div class="qs-step-box">
+							<div class="qs-step-top mono">
+								<span>1. Download, chmod +x &amp; launch</span>
+								<button
+									type="button"
+									class="qs-copy-btn mono"
+									onclick={() => copyQuickstep(1, activeUnixDownload.installCommand)}
+								>
+									{copiedStep1 ? 'Copied ✓' : 'Copy'}
+								</button>
+							</div>
+							<pre class="qs-code mono"><code>{activeUnixDownload.installCommand}</code></pre>
+						</div>
+						<div class="qs-step-box">
+							<div class="qs-step-top mono">
+								<span>2. Re-run anytime (zero flags)</span>
+								<button
+									type="button"
+									class="qs-copy-btn mono"
+									onclick={() => copyQuickstep(2, activeUnixDownload.runCommand)}
+								>
+									{copiedStep2 ? 'Copied ✓' : 'Copy'}
+								</button>
+							</div>
+							<pre class="qs-code mono"><code>{activeUnixDownload.runCommand}</code></pre>
+						</div>
+					</div>
+				{:else}
+					<div class="os-qs-header">
+						<div class="os-qs-title mono">
+							<strong>2-Step Pure-Rust Source Build</strong>
+							<span class="os-qs-note">
+								Use --features node-daemon/metal (Apple Silicon) or --features node-daemon/cuda
+								(NVIDIA).
+							</span>
+						</div>
+					</div>
+					<div class="qs-steps-grid">
+						<div class="qs-step-box">
+							<div class="qs-step-top mono">
+								<span>1. Compile release binary</span>
+								<button
+									type="button"
+									class="qs-copy-btn mono"
+									onclick={() => copyQuickstep(1, 'cargo build --release --bin harmony')}
+								>
+									{copiedStep1 ? 'Copied ✓' : 'Copy'}
+								</button>
+							</div>
+							<pre class="qs-code mono"><code>cargo build --release --bin harmony</code></pre>
+						</div>
+						<div class="qs-step-box">
+							<div class="qs-step-top mono">
+								<span>2. Launch compiled binary</span>
+								<button
+									type="button"
+									class="qs-copy-btn mono"
+									onclick={() => copyQuickstep(2, '.\\target\\release\\harmony.exe')}
+								>
+									{copiedStep2 ? 'Copied ✓' : 'Copy'}
+								</button>
+							</div>
+							<pre class="qs-code mono"><code>.\target\release\harmony.exe</code></pre>
+						</div>
+					</div>
+				{/if}
+			</div>
+
 			<div class="step-tabs" role="tablist" aria-label="CLI wizard stages">
 				{#each steps as item}
 					<button
@@ -328,6 +560,21 @@
 	.copy-cmd-btn { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 4px 6px 4px 12px; background-color: var(--bg-paper); border: 1px solid var(--hairline-strong); font-size: 0.8rem; color: var(--ink-primary); cursor: pointer; }
 	.copy-pill { padding: 6px 10px; background-color: var(--ink-primary); color: var(--bg-paper); font-size: 0.74rem; font-weight: 600; }
 	.copy-cmd-btn:hover .copy-pill { background-color: var(--accent-signal); }
+	.os-quickstart-strip { padding: 14px 16px; border-bottom: 1px solid var(--hairline); background-color: var(--bg-paper); display: flex; flex-direction: column; gap: 12px; }
+	.os-qs-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+	.os-qs-title { display: flex; flex-direction: column; gap: 2px; font-size: 0.78rem; color: var(--ink-primary); }
+	.os-qs-note { color: var(--ink-muted); font-family: var(--font-sans); font-size: 0.84rem; }
+	.os-qs-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+	.flavor-btn { min-height: 36px; padding: 4px 10px; border: 1px solid var(--hairline-strong); background-color: var(--bg-surface); color: var(--ink-muted); font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+	.flavor-btn.active { background-color: var(--ink-primary); border-color: var(--ink-primary); color: var(--bg-paper); }
+	.direct-asset-link { min-height: 36px; display: inline-flex; align-items: center; padding: 4px 10px; border: 1px solid var(--accent-mesh); background-color: var(--accent-mesh-soft); color: var(--accent-mesh); font-size: 0.74rem; font-weight: 600; }
+	.direct-asset-link:hover { background-color: var(--accent-mesh); color: #ffffff; }
+	.qs-steps-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr); gap: 10px; }
+	.qs-step-box { min-width: 0; border: 1px solid var(--hairline); background-color: var(--bg-surface); }
+	.qs-step-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--hairline); background-color: var(--bg-well); font-size: 0.72rem; color: var(--ink-muted); }
+	.qs-copy-btn { min-height: 30px; padding: 3px 9px; border: 1px solid var(--hairline-strong); background-color: var(--bg-paper); color: var(--ink-primary); font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+	.qs-copy-btn:hover { background-color: var(--ink-primary); border-color: var(--ink-primary); color: var(--bg-paper); }
+	.qs-code { margin: 0; padding: 10px 12px; font-size: 0.78rem; line-height: 1.45; color: var(--ink-primary); overflow-x: auto; white-space: pre; }
 	.step-tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--hairline); background-color: var(--bg-paper); }
 	.wiz-tab { min-height: 44px; padding: 11px 12px; border: 0; border-right: 1px solid var(--hairline); background: transparent; font-size: 0.84rem; font-weight: 600; color: var(--ink-muted); text-align: left; cursor: pointer; transition: background-color 120ms ease, color 120ms ease; }
 	.wiz-tab:last-child { border-right: 0; }
@@ -350,6 +597,7 @@
 	.term-ok { color: #5eead4; }
 	.term-choice { color: #fb923c; font-weight: 600; }
 	@media (max-width: 900px) {
+		.qs-steps-grid { grid-template-columns: 1fr; }
 		.step-tabs { grid-template-columns: 1fr 1fr; }
 		.wiz-tab:nth-child(2) { border-right: 0; }
 		.wiz-tab:nth-child(1), .wiz-tab:nth-child(2) { border-bottom: 1px solid var(--hairline); }

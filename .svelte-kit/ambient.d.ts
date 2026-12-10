@@ -80,6 +80,7 @@ declare module '$env/static/private' {
 	export const WT_PROFILE_ID: string;
 	export const NVM_SYMLINK: string;
 	export const OneDrive: string;
+	export const OneDriveConsumer: string;
 	export const USERDOMAIN: string;
 	export const PATH: string;
 	export const PATHEXT: string;
@@ -227,6 +228,7 @@ declare module '$env/dynamic/private' {
 		WT_PROFILE_ID: string;
 		NVM_SYMLINK: string;
 		OneDrive: string;
+		OneDriveConsumer: string;
 		USERDOMAIN: string;
 		PATH: string;
 		PATHEXT: string;

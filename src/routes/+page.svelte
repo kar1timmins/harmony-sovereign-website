@@ -3,6 +3,7 @@
   import HeroSovereign from "$lib/components/HeroSovereign.svelte";
   import SitelinkFeatureGrid from "$lib/components/SitelinkFeatureGrid.svelte";
   import HowItWorksTransition from "$lib/components/HowItWorksTransition.svelte";
+  import DownloadHeroBar from "$lib/components/DownloadHeroBar.svelte";
   import InteractiveCliWizard from "$lib/components/InteractiveCliWizard.svelte";
   import HardwarePoolSimulator from "$lib/components/HardwarePoolSimulator.svelte";
   import EcosystemLinks from "$lib/components/EcosystemLinks.svelte";
@@ -68,6 +69,7 @@
   const sectionLinks = [
     { id: "platform-overview", label: "Platform Overview" },
     { id: "how-it-works", label: "How It Works" },
+    { id: "download-harmony", label: "Download" },
     { id: "cli-wizard", label: "CLI Wizard" },
     { id: "pool-simulator", label: "Hardware Pooler" },
     { id: "ecosystem", label: "SDKs & MCP" },
@@ -110,6 +112,7 @@
 
   <SitelinkFeatureGrid />
   <HowItWorksTransition />
+  <DownloadHeroBar />
   <InteractiveCliWizard />
   <HardwarePoolSimulator />
   <AgenticWorkloadsSection />

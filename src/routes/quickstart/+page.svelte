@@ -2,6 +2,7 @@
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
+	import DownloadHeroBar from '$lib/components/DownloadHeroBar.svelte';
 	import InteractiveCliWizard from '$lib/components/InteractiveCliWizard.svelte';
 	import CodeCopyBlock from '$lib/components/CodeCopyBlock.svelte';
 	import SpecTable from '$lib/components/SpecTable.svelte';
@@ -67,10 +68,12 @@
 	<section class="page-section">
 		<h2>1. Interactive 3-step zero-flag wizard</h2>
 		<p class="section-copy">
-			Running <code>./harmony</code> (or <code>.\harmony.exe</code> in Windows PowerShell) detects
-			CPU cores, free RAM, and GPU VRAM, saves <code>~/.harmony/config.toml</code>, and prints a
-			copyable <code>swarm://</code> join URI for additional machines.
+			Download the standalone binary for your OS or run <code>./harmony</code> (or
+			<code>.\harmony.exe</code> in Windows PowerShell) to detect CPU cores, free RAM, and GPU
+			VRAM, save <code>~/.harmony/config.toml</code>, and print a copyable <code>swarm://</code>
+			join URI for additional machines.
 		</p>
+		<DownloadHeroBar embedded={true} />
 		<InteractiveCliWizard embedded={true} />
 	</section>
 

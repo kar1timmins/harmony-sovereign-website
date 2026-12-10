@@ -4,6 +4,24 @@
 
 Harmony turns heterogeneous local machines into one OpenAI-compatible inference cluster (`127.0.0.1:8787`) over zero-CA mutual TLS 1.3 QUIC (`UDP :7777`). Nodes shard transformer layers (`--layers auto` or explicit `[start..end)` spans) using zero-copy 40-byte ASWT activation frames (`f16` or `int8`) and TurboQuant KV compression (~5x memory savings), while indexing local documents via Tantivy BM25, TurboQuant 3.5-bit vectors, and RAGRoute 64-bit LSH / 2048-bit Bloom summaries. Dual-licensed under AGPL-3.0-only (free for personal home labs, research, and OSS) and COMMERCIAL.md for office or proprietary production use.
 
+## Direct Binary Downloads (v0.1.0)
+
+- [GitHub Releases (Latest)](https://github.com/harmony-sovereign/harmony/releases/latest): Prebuilt standalone binaries, CycloneDX SBOMs, Compose bundle, and `SHA256SUMS.txt`.
+- [SHA256SUMS.txt](https://github.com/harmony-sovereign/harmony/releases/latest/download/SHA256SUMS.txt): SHA-256 verification checksums for all release assets.
+- **Windows x64 (CPU, no Rust toolchain required):** [harmony-windows-x86_64.exe](https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64.exe)
+  - PowerShell one-liner: `irm https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64.exe -OutFile harmony.exe; .\harmony.exe`
+- **Windows x64 (NVIDIA CUDA 12.4):** [harmony-windows-x86_64-cuda.exe](https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64-cuda.exe)
+  - PowerShell one-liner: `irm https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64-cuda.exe -OutFile harmony.exe; .\harmony.exe`
+- **macOS Apple Silicon (M1–M4):** [harmony-macos-arm64](https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-macos-arm64)
+  - Terminal one-liner: `curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-macos-arm64 -o harmony && chmod +x harmony && ./harmony`
+- **Linux x86_64 (CPU):** [harmony-linux-x86_64](https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64)
+  - Terminal one-liner: `curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64 -o harmony && chmod +x harmony && ./harmony`
+- **Linux x86_64 (NVIDIA CUDA 12.4):** [harmony-linux-x86_64-cuda](https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64-cuda)
+  - Terminal one-liner: `curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64-cuda -o harmony && chmod +x harmony && ./harmony`
+- **Linux ARM64:** [harmony-linux-arm64](https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-arm64)
+  - Terminal one-liner: `curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-arm64 -o harmony && chmod +x harmony && ./harmony`
+- **macOS Intel (source build):** `git clone https://github.com/harmony-sovereign/harmony.git && cd harmony && cargo build --release --bin harmony && ./target/release/harmony`
+
 ## Quick CLI Usage
 
 - Interactive 3-step wizard (zero flags): `./harmony` (macOS/Linux) or `.\harmony.exe` (Windows PowerShell)
