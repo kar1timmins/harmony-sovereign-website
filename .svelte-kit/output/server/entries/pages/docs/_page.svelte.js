@@ -1,6 +1,5 @@
 import { c as ensure_array_like, a as attr, f as stringify, e as escape_html } from "../../../chunks/root.js";
 import { b as buildPageSchemaGraph, a as absoluteUrl, S as SeoHead } from "../../../chunks/schema.js";
-import { P as PagePreviewImage } from "../../../chunks/PagePreviewImage.js";
 import { D as DOC_PAGES } from "../../../chunks/docsContent.js";
 import { S as SITE_CONFIG } from "../../../chunks/siteConfig.js";
 function _page($$renderer, $$props) {
@@ -52,12 +51,7 @@ function _page($$renderer, $$props) {
       jsonLd: docsIndexJsonLd
     });
     $$renderer2.push(`<!----> <article class="docs-index"><header class="docs-header svelte-1xmjmrw"><h1 class="svelte-1xmjmrw">Developer Documentation</h1> <p class="docs-lead svelte-1xmjmrw">Ground-truth CLI reference, hardware sizing math, mutual-TLS QUIC security, MCP server
-			configuration, and HTTP endpoints for Harmony.</p></header> <div class="docs-preview svelte-1xmjmrw">`);
-    PagePreviewImage($$renderer2, {
-      alt: "Harmony Sovereign Developer Documentation Preview",
-      caption: "Developer Reference Guides — CLI, Docker, Kubernetes, Sizing, QUIC mTLS, MCP v2 & API"
-    });
-    $$renderer2.push(`<!----></div> <div class="guide-list svelte-1xmjmrw"><!--[-->`);
+			configuration, and HTTP endpoints for Harmony.</p></header> <div class="guide-list svelte-1xmjmrw"><!--[-->`);
     const each_array = ensure_array_like(DOC_PAGES);
     for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
       let doc = each_array[$$index];

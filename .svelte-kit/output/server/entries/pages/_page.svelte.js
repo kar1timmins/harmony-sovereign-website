@@ -2,11 +2,11 @@ import { a as attr, b as attr_class, e as escape_html, d as derived, c as ensure
 import { N as Navbar, F as Footer } from "../../chunks/Footer.js";
 import { C as CodeCopyBlock } from "../../chunks/CodeCopyBlock.js";
 import { T as TOP_LEVEL_ROUTES, S as SITE_CONFIG } from "../../chunks/siteConfig.js";
-import { b as buildPageSchemaGraph, S as SeoHead } from "../../chunks/schema.js";
 import { H as HowItWorksTransition, A as AgenticWorkloadsSection } from "../../chunks/AgenticWorkloadsSection.js";
 import { I as InteractiveCliWizard } from "../../chunks/InteractiveCliWizard.js";
 import { H as HardwarePoolSimulator } from "../../chunks/HardwarePoolSimulator.js";
 import { E as EcosystemLinks } from "../../chunks/EcosystemLinks.js";
+import { b as buildPageSchemaGraph, S as SeoHead } from "../../chunks/schema.js";
 function HomeSwarmCanvas($$renderer) {
   let mode = "local";
   let egressLabel = derived(() => "0 B external egress");

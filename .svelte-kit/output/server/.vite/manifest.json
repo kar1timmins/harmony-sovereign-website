@@ -116,14 +116,6 @@
       "_app/immutable/assets/InteractiveCliWizard.Cz-I0Jza.css"
     ]
   },
-  "_PagePreviewImage.js": {
-    "file": "chunks/PagePreviewImage.js",
-    "name": "PagePreviewImage",
-    "imports": [
-      "_root.js",
-      "_schema.js"
-    ]
-  },
   "_SpecTable.KAFUnIsG.css": {
     "file": "_app/immutable/assets/SpecTable.KAFUnIsG.css",
     "src": "_SpecTable.KAFUnIsG.css"
@@ -171,10 +163,6 @@
     "file": "chunks/root.js",
     "name": "root"
   },
-  "_schema.C52i2wTz.css": {
-    "file": "_app/immutable/assets/schema.C52i2wTz.css",
-    "src": "_schema.C52i2wTz.css"
-  },
   "_schema.js": {
     "file": "chunks/schema.js",
     "name": "schema",
@@ -182,9 +170,6 @@
       "_root.js",
       "_index.js",
       "_siteConfig.js"
-    ],
-    "css": [
-      "_app/immutable/assets/schema.C52i2wTz.css"
     ]
   },
   "_search.js": {
@@ -272,11 +257,11 @@
       "_Footer.js",
       "_CodeCopyBlock.js",
       "_siteConfig.js",
-      "_schema.js",
       "_AgenticWorkloadsSection.js",
       "_InteractiveCliWizard.js",
       "_HardwarePoolSimulator.js",
-      "_EcosystemLinks.js"
+      "_EcosystemLinks.js",
+      "_schema.js"
     ],
     "css": [
       "_app/immutable/assets/_page.D_tcc7dH.css"
@@ -290,13 +275,12 @@
     "imports": [
       "_Footer.js",
       "_schema.js",
-      "_PagePreviewImage.js",
       "_AgenticWorkloadsSection.js",
       "_SpecTable.js",
       "_siteConfig.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.CSyzDQCE.css"
+      "_app/immutable/assets/_page.D0IrAb2j.css"
     ]
   },
   "src/routes/configuration/+page.svelte": {
@@ -307,14 +291,13 @@
     "imports": [
       "_Footer.js",
       "_schema.js",
-      "_PagePreviewImage.js",
       "_HardwarePoolSimulator.js",
       "_SpecTable.js",
       "_CodeCopyBlock.js",
       "_siteConfig.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.coJUk3BV.css"
+      "_app/immutable/assets/_page.Cm9Btip9.css"
     ]
   },
   "src/routes/docs/+layout.svelte": {
@@ -341,12 +324,11 @@
     "imports": [
       "_root.js",
       "_schema.js",
-      "_PagePreviewImage.js",
       "_docsContent.js",
       "_siteConfig.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.C_W-Mz6D.css"
+      "_app/immutable/assets/_page.DQ_UnQtG.css"
     ]
   },
   "src/routes/docs/+page.ts": {
@@ -366,13 +348,12 @@
       "_SpecTable.js",
       "_EndpointSpec.js",
       "_InteractiveCliWizard.js",
-      "_PagePreviewImage.js",
       "_schema.js",
       "_search.js",
       "_siteConfig.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.aG0GwR-A.css"
+      "_app/immutable/assets/_page.00oHakhv.css"
     ]
   },
   "src/routes/docs/[slug]/+page.ts": {
@@ -392,14 +373,13 @@
     "imports": [
       "_Footer.js",
       "_schema.js",
-      "_PagePreviewImage.js",
       "_InteractiveCliWizard.js",
       "_CodeCopyBlock.js",
       "_SpecTable.js",
       "_siteConfig.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.CsCd2dVI.css"
+      "_app/immutable/assets/_page.D0n6F2e8.css"
     ]
   },
   "src/routes/sdks/+page.svelte": {
@@ -410,14 +390,13 @@
     "imports": [
       "_Footer.js",
       "_schema.js",
-      "_PagePreviewImage.js",
       "_EcosystemLinks.js",
       "_CodeCopyBlock.js",
       "_EndpointSpec.js",
       "_siteConfig.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.s4qR62Sg.css"
+      "_app/immutable/assets/_page.BQuDvmHw.css"
     ]
   },
   "src/routes/search-index.json/+server.ts": {

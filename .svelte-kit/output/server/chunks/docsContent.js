@@ -3,7 +3,7 @@ const DOC_PAGES = [
     slug: "quickstart",
     title: "Quickstart: Interactive CLI Wizard & Binary Setup",
     shortTitle: "Quickstart",
-    summary: "Launch the binary with zero flags (./harmony or .\\harmony.exe) to scan hardware, save ~/.harmony/config.toml, pair a second machine via swarm://, or run explicit subcommands.",
+    summary: "Launch the binary with zero flags (./harmony or .\\harmony.exe) to scan hardware, save ~/.harmony/config.toml, pair a second machine via harmony://, or run explicit subcommands.",
     sections: [
       {
         heading: "1. Running the binary (Windows PowerShell, macOS & Linux)",
@@ -27,14 +27,14 @@ const DOC_PAGES = [
       {
         heading: "2. Zero-flag wizard & saved config reload",
         paragraphs: [
-          "Running ./harmony or .\\harmony.exe with zero flags opens the 3-step guided setup: [Step 1/3] Swarm Role, [Step 2/3] Model Weights & Layer Slice, and [Step 3/3] Resource Allocation. It writes ~/.harmony/identity.key, cluster.secret, and ~/.harmony/config.toml.",
+          "Running ./harmony or .\\harmony.exe with zero flags opens the 3-step guided setup: [Step 1/3] harmony Role, [Step 2/3] Model Weights & Layer Slice, and [Step 3/3] Resource Allocation. It writes ~/.harmony/identity.key, cluster.secret, and ~/.harmony/config.toml.",
           "On subsequent launches, press [Enter] to reload ~/.harmony/config.toml immediately, press [r] to reconfigure, or run ./harmony setup (or .\\harmony.exe setup)."
         ]
       },
       {
         heading: "3. Pairing extra machines & testing two terminals locally",
         paragraphs: [
-          "The host prints === Harmony Ready === with a copyable Join URI: swarm://<PEER_ID>@<HOST>:<PORT>?token=<HEX_SECRET>. Run the binary on a second laptop, choose [2] Join an existing Swarm (Worker only), and paste that URI.",
+          "The host prints === Harmony Ready === with a copyable Join URI: harmony://<PEER_ID>@<HOST>:<PORT>?token=<HEX_SECRET>. Run the binary on a second laptop, choose [2] Join an existing harmony (Worker only), and paste that URI.",
           "If UDP :7777 is already bound (such as running two terminals on one machine), harmony automatically steps to 7778+ and isolates keys per port in ~/.harmony/identity-<PORT>.key."
         ],
         code: {
@@ -52,7 +52,7 @@ const DOC_PAGES = [
           rows: [
             ["./harmony (or .\\harmony.exe)", "Zero-flag interactive wizard (or [Enter] reload from ~/.harmony/config.toml)"],
             ["./harmony serve --open", "Start OpenAI-compatible gateway (:8787) and open /dashboard"],
-            ["./harmony contribute", "Join an existing swarm and host an assigned or auto-sized layer slice"],
+            ["./harmony contribute", "Join an existing harmony and host an assigned or auto-sized layer slice"],
             ["./harmony scan", "Probe local RAM/VRAM/GPUs and rank models for your cluster"],
             ["./harmony setup", "Re-run the 3-step guided configuration wizard"],
             ['./harmony chat "text"', "Ask one question directly from the terminal"],
@@ -76,13 +76,13 @@ const DOC_PAGES = [
     slug: "docker",
     title: "Docker & Docker Compose Deployment",
     shortTitle: "Docker & Compose",
-    summary: "Run a multi-container local swarm simulation or deploy individual gateway and GPU worker containers with mounted model weights and RAG volumes.",
+    summary: "Run a multi-container local harmony simulation or deploy individual gateway and GPU worker containers with mounted model weights and RAG volumes.",
     sections: [
       {
         heading: "1. Multi-container local simulation (docker-compose.sim.yml)",
         paragraphs: [
           "The repository ships docker-compose.sim.yml to spin up two isolated layer-sliced workers (worker-1 holding 0-14, worker-2 holding 14-28) plus an HTTP gateway on port 8000 over a dedicated bridge network.",
-          "Configure MODEL_DIR and AI_SWARM_CLUSTER_SECRET in .env before launching."
+          "Configure MODEL_DIR and HARMONY_CLUSTER_SECRET in .env before launching."
         ],
         code: {
           label: ".env + Compose Simulation",
@@ -96,7 +96,7 @@ const DOC_PAGES = [
         ],
         code: {
           label: "Standalone Gateway & GPU Worker",
-          snippet: '# Gateway container (CPU)\ndocker run --rm -p 8787:8787 -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v harmony-data:/var/lib/harmony \\\n  -e AI_SWARM_CLUSTER_SECRET="change-me" \\\n  ghcr.io/example/harmony:latest \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --tokenizer-path /models/tokenizer.json \\\n  --layers auto --data-dir /var/lib/harmony serve --http-listen-addr 0.0.0.0:8787\n\n# GPU Worker container (--gpus all)\ndocker run --rm --gpus all -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v harmony-hf:/var/lib/aiswarm/.cache/huggingface \\\n  -e AI_SWARM_CLUSTER_SECRET="change-me" \\\n  ghcr.io/example/harmony:cuda \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --layers auto \\\n  --bootstrap-peers 192.168.1.10:7777 contribute'
+          snippet: '# Gateway container (CPU)\ndocker run --rm -p 8787:8787 -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v harmony-data:/var/lib/harmony \\\n  -e HARMONY_CLUSTER_SECRET="change-me" \\\n  ghcr.io/example/harmony:latest \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --tokenizer-path /models/tokenizer.json \\\n  --layers auto --data-dir /var/lib/harmony serve --http-listen-addr 0.0.0.0:8787\n\n# GPU Worker container (--gpus all)\ndocker run --rm --gpus all -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v harmony-hf:/var/lib/aiharmony/.cache/huggingface \\\n  -e HARMONY_CLUSTER_SECRET="change-me" \\\n  ghcr.io/example/harmony:cuda \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --layers auto \\\n  --bootstrap-peers 192.168.1.10:7777 contribute'
         }
       },
       {
@@ -208,7 +208,7 @@ const DOC_PAGES = [
         ],
         code: {
           label: "Pinned Cluster Admission",
-          snippet: './harmony \\\n  --cluster-secret "$AI_SWARM_CLUSTER_SECRET" \\\n  --allowed-peers-file ./allowed-peers.txt \\\n  --api-key "$AI_SWARM_API_KEY" \\\n  --rate-limit-rpm 120 \\\n  serve'
+          snippet: './harmony \\\n  --cluster-secret "$HARMONY_CLUSTER_SECRET" \\\n  --allowed-peers-file ./allowed-peers.txt \\\n  --api-key "$HARMONY_API_KEY" \\\n  --rate-limit-rpm 120 \\\n  serve'
         }
       },
       {
@@ -241,8 +241,8 @@ const DOC_PAGES = [
         table: {
           columns: ["MCP Tool", "Parameters", "Behavior"],
           rows: [
-            ["swarm_search_knowledge", "query, top_k (1..32), document_ids?", "LSH-routed federated BM25 + vector search with peer attributions"],
-            ["swarm_deep_research", "question, max_iterations (1..5), document_ids?", "Distributed Starlark recursive sub-query decomposition"],
+            ["harmony_search_knowledge", "query, top_k (1..32), document_ids?", "LSH-routed federated BM25 + vector search with peer attributions"],
+            ["harmony_deep_research", "question, max_iterations (1..5), document_ids?", "Distributed Starlark recursive sub-query decomposition"],
             ["rag_ingest_document", "filename, content | content_base64, tags?", "Upload and BLAKE3-deduplicate a document into the mesh"],
             ["rag_list_documents", "limit?, offset?", "List ingested documents and chunk counts"],
             ["rag_delete_document", "document_id", "Delete a document from the RAG corpus"]
@@ -252,7 +252,7 @@ const DOC_PAGES = [
       {
         heading: "2. Claude Desktop / Cursor / VS Code configuration",
         paragraphs: [
-          "Point HARMONY_GATEWAY_URL (or AI_SWARM_GATEWAY_URL) at your running node (http://127.0.0.1:8787 for bare-metal serve, or http://127.0.0.1:8000 for Docker Compose). Optionally set HARMONY_RECEIPTS_PATH to record cryptographic execution receipts."
+          "Point HARMONY_GATEWAY_URL at your running node (http://127.0.0.1:8787 for bare-metal serve, or http://127.0.0.1:8000 for Docker Compose). Optionally set HARMONY_RECEIPTS_PATH to record cryptographic execution receipts."
         ],
         code: {
           label: "mcpServers JSON",
@@ -270,14 +270,14 @@ const DOC_PAGES = [
   },
   {
     slug: "api-reference",
-    title: "OpenAI-Compatible & Swarm HTTP API",
+    title: "OpenAI-Compatible & Harmony HTTP API",
     shortTitle: "API Reference",
     summary: "Drop-in OpenAI endpoints alongside federated RAG ingestion, Starlark deep research, A2A task endpoints, and Prometheus metrics.",
     sections: [
       {
         heading: "1. Inference & OpenAI compatibility",
         paragraphs: [
-          "The gateway listens on 127.0.0.1:8787 by default (or :8000 in Docker Compose). Pass --api-key or AI_SWARM_API_KEY to enforce Bearer authentication."
+          "The gateway listens on 127.0.0.1:8787 by default (or :8000 in Docker Compose). Pass --api-key or HARMONY_API_KEY to enforce Bearer authentication."
         ],
         endpoints: [
           {
@@ -325,17 +325,17 @@ const DOC_PAGES = [
           },
           {
             method: "GET",
-            path: "/v1/swarm/status",
+            path: "/v1/harmony/status",
             summary: "Inspect connected peers, assigned layer spans, and pipeline coverage."
           },
           {
             method: "GET",
-            path: "/v1/swarm/recommend",
+            path: "/v1/harmony/recommend",
             summary: "Return ranked SetupRecommendation blueprints for the live cluster."
           },
           {
             method: "POST",
-            path: "/v1/swarm/profile",
+            path: "/v1/harmony/profile",
             summary: "Persist updated node-profile.json workload or donation preset settings."
           },
           {

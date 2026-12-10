@@ -3,7 +3,6 @@ import { C as CodeCopyBlock } from "../../../../chunks/CodeCopyBlock.js";
 import { S as SpecTable } from "../../../../chunks/SpecTable.js";
 import { E as EndpointSpec } from "../../../../chunks/EndpointSpec.js";
 import { I as InteractiveCliWizard } from "../../../../chunks/InteractiveCliWizard.js";
-import { P as PagePreviewImage } from "../../../../chunks/PagePreviewImage.js";
 import { S as SeoHead, b as buildPageSchemaGraph, a as absoluteUrl } from "../../../../chunks/schema.js";
 import { s as slugifyHeading } from "../../../../chunks/search.js";
 import { S as SITE_CONFIG } from "../../../../chunks/siteConfig.js";
@@ -95,12 +94,7 @@ function _page($$renderer, $$props) {
       ],
       jsonLd: articleJsonLd()
     });
-    $$renderer2.push(`<!----> <article class="doc-article svelte-11o795e"><header class="doc-header svelte-11o795e"><h1 class="svelte-11o795e">${escape_html(data.doc.title)}</h1> <p class="doc-summary svelte-11o795e">${escape_html(data.doc.summary)}</p></header> <div class="doc-preview svelte-11o795e">`);
-    PagePreviewImage($$renderer2, {
-      alt: `${stringify(data.doc.title)} — Harmony Sovereign Documentation`,
-      caption: `Harmony Docs · ${stringify(data.doc.shortTitle)}`
-    });
-    $$renderer2.push(`<!----></div> `);
+    $$renderer2.push(`<!----> <article class="doc-article svelte-11o795e"><header class="doc-header svelte-11o795e"><h1 class="svelte-11o795e">${escape_html(data.doc.title)}</h1> <p class="doc-summary svelte-11o795e">${escape_html(data.doc.summary)}</p></header> `);
     if (data.doc.slug === "quickstart") {
       $$renderer2.push(`<!--[0--><div class="wizard-embed-wrap svelte-11o795e">`);
       InteractiveCliWizard($$renderer2, { embedded: true });
