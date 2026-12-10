@@ -290,13 +290,20 @@ export const DOC_PAGES: DocPage[] = [
 			{
 				heading: '2. Claude Desktop / Cursor / VS Code configuration',
 				paragraphs: [
-					'Point AI_SWARM_GATEWAY_URL at your running node (http://127.0.0.1:8787 for bare-metal serve, or http://127.0.0.1:8000 for Docker Compose).'
+					'Point HARMONY_GATEWAY_URL (or AI_SWARM_GATEWAY_URL) at your running node (http://127.0.0.1:8787 for bare-metal serve, or http://127.0.0.1:8000 for Docker Compose). Optionally set HARMONY_RECEIPTS_PATH to record cryptographic execution receipts.'
 				],
 				code: {
 					label: 'mcpServers JSON',
 					snippet:
-						'{\n  "mcpServers": {\n    "harmony": {\n      "command": "npx",\n      "args": ["-y", "@harmony/mcp-server"],\n      "env": {\n        "AI_SWARM_GATEWAY_URL": "http://127.0.0.1:8787"\n      }\n    }\n  }\n}'
+						'{\n  "mcpServers": {\n    "harmony": {\n      "command": "npx",\n      "args": ["-y", "@harmony-sovereign/mcp-server"],\n      "env": {\n        "HARMONY_GATEWAY_URL": "http://127.0.0.1:8787",\n        "HARMONY_RECEIPTS_PATH": "~/.harmony/receipts.jsonl"\n      }\n    }\n  }\n}'
 				}
+			},
+			{
+				heading: '3. Outbound tool calling & air-gapped sovereignty',
+				paragraphs: [
+					'harmony-node makes zero unsolicited outbound network calls by default—keeping weights, KV caches, and --knowledge-dir indexes air-gapped on your LAN.',
+					'When workflows need live web search (SearXNG, Brave, Tavily), SQL databases, or external SaaS APIs, local models emit structured OpenAI JSON tool calls on POST /v1/chat/completions that your @harmony-sovereign/sdk or harmony-sovereign orchestrator executes explicitly at the gateway boundary.'
+				]
 			}
 		]
 	},
