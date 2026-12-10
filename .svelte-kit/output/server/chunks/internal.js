@@ -103,7 +103,7 @@ const options = {
     app: ({ head, body, assets, nonce, env }) => '<!doctype html>\r\n<html lang="en">\r\n	<head>\r\n		<meta charset="utf-8" />\r\n		<meta name="viewport" content="width=device-width, initial-scale=1" />\r\n		<link rel="icon" href="' + assets + '/favicon.ico" sizes="any" />\r\n		<link rel="icon" href="' + assets + '/favicon.svg" type="image/svg+xml" />\r\n		<link rel="apple-touch-icon" sizes="180x180" href="' + assets + '/apple-touch-icon.png" />\r\n		<link rel="manifest" href="' + assets + '/site.webmanifest" />\r\n		<link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Documentation Index" />\r\n		<meta name="theme-color" content="#F7F6F2" />\r\n		<link rel="preconnect" href="https://fonts.googleapis.com" />\r\n		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />\r\n		<link\r\n			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"\r\n			rel="stylesheet"\r\n		/>\r\n		' + head + '\r\n	</head>\r\n	<body>\r\n		<div style="display: contents">' + body + "</div>\r\n	</body>\r\n</html>\r\n",
     error
   },
-  version_hash: "ahmpq1"
+  version_hash: "1rwvwgp"
 };
 async function get_hooks() {
   let handle;
