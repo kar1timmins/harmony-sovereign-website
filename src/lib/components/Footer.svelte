@@ -87,9 +87,6 @@
 				<li>
 					<a href="mailto:{SITE_CONFIG.licensingEmail}">{SITE_CONFIG.licensingEmail}</a>
 				</li>
-				<li>
-					<a href="mailto:{SITE_CONFIG.securityEmail}">{SITE_CONFIG.securityEmail}</a>
-				</li>
 			</ul>
 		</div>
 	</div>

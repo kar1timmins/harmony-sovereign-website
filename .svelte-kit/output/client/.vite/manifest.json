@@ -1,6 +1,6 @@
 {
   ".svelte-kit/generated/client-optimized/app.js": {
-    "file": "_app/immutable/entry/app.CeYxbpl3.js",
+    "file": "_app/immutable/entry/app.CzaDs5BH.js",
     "name": "entry/app",
     "src": ".svelte-kit/generated/client-optimized/app.js",
     "isEntry": true,
@@ -28,7 +28,7 @@
     ]
   },
   ".svelte-kit/generated/client-optimized/nodes/0.js": {
-    "file": "_app/immutable/nodes/0.CvRnHmQV.js",
+    "file": "_app/immutable/nodes/0.Cb3fkBlq.js",
     "name": "nodes/0",
     "src": ".svelte-kit/generated/client-optimized/nodes/0.js",
     "isEntry": true,
@@ -37,14 +37,14 @@
       "_1Eob2OWt.js",
       "_Cihy_xDj.js",
       "_B86eSH_0.js",
-      "_C9HjDJLZ.js"
+      "_BYG6P7PW.js"
     ],
     "css": [
       "_app/immutable/assets/0.CHRRVdJk.css"
     ]
   },
   ".svelte-kit/generated/client-optimized/nodes/1.js": {
-    "file": "_app/immutable/nodes/1.Du6DTqbe.js",
+    "file": "_app/immutable/nodes/1.C1AzS3dt.js",
     "name": "nodes/1",
     "src": ".svelte-kit/generated/client-optimized/nodes/1.js",
     "isEntry": true,
@@ -53,11 +53,11 @@
       "_1Eob2OWt.js",
       "_Cihy_xDj.js",
       "_CLyFVwcB.js",
-      "_DEwf4hI4.js"
+      "_Cp2jEvaE.js"
     ]
   },
   ".svelte-kit/generated/client-optimized/nodes/2.js": {
-    "file": "_app/immutable/nodes/2.RaCw9Mnj.js",
+    "file": "_app/immutable/nodes/2.OiT-tWiH.js",
     "name": "nodes/2",
     "src": ".svelte-kit/generated/client-optimized/nodes/2.js",
     "isEntry": true,
@@ -70,17 +70,17 @@
       "_B86eSH_0.js",
       "_Ok7NVgo5.js",
       "_Bgg0GKYV.js",
-      "_DEwf4hI4.js",
-      "_BMoVqwzJ.js",
+      "_Cp2jEvaE.js",
+      "_CoQgq4AX.js",
       "_DnSFzdJ_.js",
-      "_C6O64B9-.js"
+      "_CAftQlm9.js"
     ],
     "css": [
       "_app/immutable/assets/2.ig3LYy_4.css"
     ]
   },
   ".svelte-kit/generated/client-optimized/nodes/3.js": {
-    "file": "_app/immutable/nodes/3.BhS85FJ6.js",
+    "file": "_app/immutable/nodes/3.DRyrDZe8.js",
     "name": "nodes/3",
     "src": ".svelte-kit/generated/client-optimized/nodes/3.js",
     "isEntry": true,
@@ -91,24 +91,24 @@
       "_Cihy_xDj.js",
       "_CLyFVwcB.js",
       "_Ok7NVgo5.js",
-      "_BMoVqwzJ.js",
+      "_CoQgq4AX.js",
       "_DLnM6dvZ.js",
       "_Bgg0GKYV.js",
       "_LNxSJ-9W.js",
       "_30jsuB1c.js",
-      "_C6O64B9-.js",
+      "_CAftQlm9.js",
       "_DQwAzpZK.js",
       "_NnrSIq63.js",
       "_DCVlv2_0.js",
-      "_DLfyf_t6.js",
-      "_CX2rRxQ8.js"
+      "_B-3k-Bvk.js",
+      "_Bw7A0900.js"
     ],
     "css": [
       "_app/immutable/assets/3.D_tcc7dH.css"
     ]
   },
   ".svelte-kit/generated/client-optimized/nodes/4.js": {
-    "file": "_app/immutable/nodes/4.DbolfwLN.js",
+    "file": "_app/immutable/nodes/4.Clh4Sgbr.js",
     "name": "nodes/4",
     "src": ".svelte-kit/generated/client-optimized/nodes/4.js",
     "isEntry": true,
@@ -117,18 +117,18 @@
       "_1Eob2OWt.js",
       "_CYUgrutJ.js",
       "_Cihy_xDj.js",
-      "_BMoVqwzJ.js",
-      "_CX2rRxQ8.js",
+      "_CoQgq4AX.js",
+      "_Bw7A0900.js",
       "_DQwAzpZK.js",
       "_8s1hbQBL.js",
-      "_C6O64B9-.js"
+      "_CAftQlm9.js"
     ],
     "css": [
       "_app/immutable/assets/4.D0IrAb2j.css"
     ]
   },
   ".svelte-kit/generated/client-optimized/nodes/5.js": {
-    "file": "_app/immutable/nodes/5.BJdS7qcs.js",
+    "file": "_app/immutable/nodes/5.Bd7sXsxD.js",
     "name": "nodes/5",
     "src": ".svelte-kit/generated/client-optimized/nodes/5.js",
     "isEntry": true,
@@ -137,19 +137,19 @@
       "_1Eob2OWt.js",
       "_CYUgrutJ.js",
       "_Cihy_xDj.js",
-      "_BMoVqwzJ.js",
-      "_CX2rRxQ8.js",
+      "_CoQgq4AX.js",
+      "_Bw7A0900.js",
       "_DCVlv2_0.js",
       "_8s1hbQBL.js",
       "_LNxSJ-9W.js",
-      "_C6O64B9-.js"
+      "_CAftQlm9.js"
     ],
     "css": [
       "_app/immutable/assets/5.Cm9Btip9.css"
     ]
   },
   ".svelte-kit/generated/client-optimized/nodes/6.js": {
-    "file": "_app/immutable/nodes/6.D2su8lRV.js",
+    "file": "_app/immutable/nodes/6.tzJE101q.js",
     "name": "nodes/6",
     "src": ".svelte-kit/generated/client-optimized/nodes/6.js",
     "isEntry": true,
@@ -160,23 +160,23 @@
       "_Cihy_xDj.js",
       "_CLyFVwcB.js",
       "_Ok7NVgo5.js",
-      "_CX2rRxQ8.js",
+      "_Bw7A0900.js",
       "_DnSFzdJ_.js",
-      "_C6O64B9-.js"
+      "_CAftQlm9.js"
     ],
     "css": [
       "_app/immutable/assets/6.DQ_UnQtG.css"
     ]
   },
   ".svelte-kit/generated/client-optimized/nodes/7.js": {
-    "file": "_app/immutable/nodes/7.B6kMuIhJ.js",
+    "file": "_app/immutable/nodes/7.BDVlL2ov.js",
     "name": "nodes/7",
     "src": ".svelte-kit/generated/client-optimized/nodes/7.js",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
       "_-UyI9lYi.js",
-      "_C1ar1Dyf.js",
+      "_CG5NQYKu.js",
       "_DnSFzdJ_.js",
       "_1Eob2OWt.js",
       "_Cihy_xDj.js",
@@ -187,16 +187,16 @@
       "_8s1hbQBL.js",
       "_DWunb_jn.js",
       "_NnrSIq63.js",
-      "_CX2rRxQ8.js",
+      "_Bw7A0900.js",
       "_oANctMcQ.js",
-      "_C6O64B9-.js"
+      "_CAftQlm9.js"
     ],
     "css": [
       "_app/immutable/assets/7.00oHakhv.css"
     ]
   },
   ".svelte-kit/generated/client-optimized/nodes/8.js": {
-    "file": "_app/immutable/nodes/8.BdfTptuP.js",
+    "file": "_app/immutable/nodes/8.DDIAJ1DL.js",
     "name": "nodes/8",
     "src": ".svelte-kit/generated/client-optimized/nodes/8.js",
     "isEntry": true,
@@ -205,19 +205,19 @@
       "_1Eob2OWt.js",
       "_CYUgrutJ.js",
       "_Cihy_xDj.js",
-      "_BMoVqwzJ.js",
-      "_CX2rRxQ8.js",
+      "_CoQgq4AX.js",
+      "_Bw7A0900.js",
       "_NnrSIq63.js",
       "_LNxSJ-9W.js",
       "_8s1hbQBL.js",
-      "_C6O64B9-.js"
+      "_CAftQlm9.js"
     ],
     "css": [
       "_app/immutable/assets/8.D0n6F2e8.css"
     ]
   },
   ".svelte-kit/generated/client-optimized/nodes/9.js": {
-    "file": "_app/immutable/nodes/9.BsnC9mcQ.js",
+    "file": "_app/immutable/nodes/9.OSoEbYUj.js",
     "name": "nodes/9",
     "src": ".svelte-kit/generated/client-optimized/nodes/9.js",
     "isEntry": true,
@@ -226,12 +226,12 @@
       "_1Eob2OWt.js",
       "_CYUgrutJ.js",
       "_Cihy_xDj.js",
-      "_BMoVqwzJ.js",
-      "_CX2rRxQ8.js",
-      "_DLfyf_t6.js",
+      "_CoQgq4AX.js",
+      "_Bw7A0900.js",
+      "_B-3k-Bvk.js",
       "_LNxSJ-9W.js",
       "_DWunb_jn.js",
-      "_C6O64B9-.js"
+      "_CAftQlm9.js"
     ],
     "css": [
       "_app/immutable/assets/9.BQuDvmHw.css"
@@ -282,6 +282,22 @@
     "file": "_app/immutable/assets/AgenticWorkloadsSection.hQOcVEes.css",
     "src": "_AgenticWorkloadsSection.hQOcVEes.css"
   },
+  "_B-3k-Bvk.js": {
+    "file": "_app/immutable/chunks/B-3k-Bvk.js",
+    "name": "EcosystemLinks",
+    "imports": [
+      "_1Eob2OWt.js",
+      "_Cihy_xDj.js",
+      "_DLnM6dvZ.js",
+      "_CLyFVwcB.js",
+      "_30jsuB1c.js",
+      "_Ok7NVgo5.js",
+      "_CAftQlm9.js"
+    ],
+    "css": [
+      "_app/immutable/assets/EcosystemLinks.BOP89JT8.css"
+    ]
+  },
   "_B86eSH_0.js": {
     "file": "_app/immutable/chunks/B86eSH_0.js",
     "name": "snippet",
@@ -290,35 +306,12 @@
       "_V7Ovvq5Q.js"
     ]
   },
-  "_BMoVqwzJ.js": {
-    "file": "_app/immutable/chunks/BMoVqwzJ.js",
-    "name": "Footer",
+  "_BYG6P7PW.js": {
+    "file": "_app/immutable/chunks/BYG6P7PW.js",
+    "name": "webmcp",
     "imports": [
-      "_1Eob2OWt.js",
-      "_Cihy_xDj.js",
-      "_DLnM6dvZ.js",
-      "_CLyFVwcB.js",
-      "_30jsuB1c.js",
-      "_Ok7NVgo5.js",
-      "_Bgg0GKYV.js",
-      "_DEwf4hI4.js",
-      "_C6O64B9-.js",
-      "_ejGbfUL6.js",
-      "_Bbxy_8lV.js",
-      "_C9HjDJLZ.js",
-      "_CYUgrutJ.js"
-    ],
-    "css": [
-      "_app/immutable/assets/Footer.BvNZolfI.css"
-    ]
-  },
-  "_Bbxy_8lV.js": {
-    "file": "_app/immutable/chunks/Bbxy_8lV.js",
-    "name": "entry",
-    "imports": [
-      "_Cihy_xDj.js",
-      "_C1ar1Dyf.js",
-      "_-UyI9lYi.js"
+      "_oANctMcQ.js",
+      "_CAftQlm9.js"
     ]
   },
   "_Bgg0GKYV.js": {
@@ -328,24 +321,28 @@
       "_Cihy_xDj.js"
     ]
   },
-  "_C1ar1Dyf.js": {
-    "file": "_app/immutable/chunks/C1ar1Dyf.js",
+  "_Bw7A0900.js": {
+    "file": "_app/immutable/chunks/Bw7A0900.js",
+    "name": "schema",
+    "imports": [
+      "_1Eob2OWt.js",
+      "_Cihy_xDj.js",
+      "_30jsuB1c.js",
+      "_Ok7NVgo5.js",
+      "_Cp2jEvaE.js",
+      "_CAftQlm9.js"
+    ]
+  },
+  "_CAftQlm9.js": {
+    "file": "_app/immutable/chunks/CAftQlm9.js",
+    "name": "siteConfig"
+  },
+  "_CG5NQYKu.js": {
+    "file": "_app/immutable/chunks/CG5NQYKu.js",
     "name": "state.svelte",
     "imports": [
       "_Cihy_xDj.js",
       "_DLnM6dvZ.js"
-    ]
-  },
-  "_C6O64B9-.js": {
-    "file": "_app/immutable/chunks/C6O64B9-.js",
-    "name": "siteConfig"
-  },
-  "_C9HjDJLZ.js": {
-    "file": "_app/immutable/chunks/C9HjDJLZ.js",
-    "name": "webmcp",
-    "imports": [
-      "_oANctMcQ.js",
-      "_C6O64B9-.js"
     ]
   },
   "_CLyFVwcB.js": {
@@ -354,18 +351,6 @@
     "imports": [
       "_Cihy_xDj.js",
       "_1Eob2OWt.js"
-    ]
-  },
-  "_CX2rRxQ8.js": {
-    "file": "_app/immutable/chunks/CX2rRxQ8.js",
-    "name": "schema",
-    "imports": [
-      "_1Eob2OWt.js",
-      "_Cihy_xDj.js",
-      "_30jsuB1c.js",
-      "_Ok7NVgo5.js",
-      "_DEwf4hI4.js",
-      "_C6O64B9-.js"
     ]
   },
   "_CYUgrutJ.js": {
@@ -379,9 +364,47 @@
     "file": "_app/immutable/chunks/Cihy_xDj.js",
     "name": "index-client"
   },
+  "_CoQgq4AX.js": {
+    "file": "_app/immutable/chunks/CoQgq4AX.js",
+    "name": "Footer",
+    "imports": [
+      "_1Eob2OWt.js",
+      "_Cihy_xDj.js",
+      "_DLnM6dvZ.js",
+      "_CLyFVwcB.js",
+      "_30jsuB1c.js",
+      "_Ok7NVgo5.js",
+      "_Bgg0GKYV.js",
+      "_Cp2jEvaE.js",
+      "_CAftQlm9.js",
+      "_ejGbfUL6.js",
+      "_D8p6ni0G.js",
+      "_BYG6P7PW.js",
+      "_CYUgrutJ.js"
+    ],
+    "css": [
+      "_app/immutable/assets/Footer.BvNZolfI.css"
+    ]
+  },
   "_CodeCopyBlock.CbyzFRfN.css": {
     "file": "_app/immutable/assets/CodeCopyBlock.CbyzFRfN.css",
     "src": "_CodeCopyBlock.CbyzFRfN.css"
+  },
+  "_Cp2jEvaE.js": {
+    "file": "_app/immutable/chunks/Cp2jEvaE.js",
+    "name": "index",
+    "imports": [
+      "_CG5NQYKu.js"
+    ]
+  },
+  "_D8p6ni0G.js": {
+    "file": "_app/immutable/chunks/D8p6ni0G.js",
+    "name": "entry",
+    "imports": [
+      "_Cihy_xDj.js",
+      "_CG5NQYKu.js",
+      "_-UyI9lYi.js"
+    ]
   },
   "_DCVlv2_0.js": {
     "file": "_app/immutable/chunks/DCVlv2_0.js",
@@ -398,29 +421,6 @@
     ],
     "css": [
       "_app/immutable/assets/HardwarePoolSimulator.CnrBF5Ra.css"
-    ]
-  },
-  "_DEwf4hI4.js": {
-    "file": "_app/immutable/chunks/DEwf4hI4.js",
-    "name": "index",
-    "imports": [
-      "_C1ar1Dyf.js"
-    ]
-  },
-  "_DLfyf_t6.js": {
-    "file": "_app/immutable/chunks/DLfyf_t6.js",
-    "name": "EcosystemLinks",
-    "imports": [
-      "_1Eob2OWt.js",
-      "_Cihy_xDj.js",
-      "_DLnM6dvZ.js",
-      "_CLyFVwcB.js",
-      "_30jsuB1c.js",
-      "_Ok7NVgo5.js",
-      "_C6O64B9-.js"
-    ],
-    "css": [
-      "_app/immutable/assets/EcosystemLinks.BOP89JT8.css"
     ]
   },
   "_DLnM6dvZ.js": {
@@ -550,13 +550,13 @@
     "name": "search"
   },
   "node_modules/.pnpm/@sveltejs+kit@2.70.4_@svelt_a99244d1e97efa5dfc6f121e318ce67b/node_modules/@sveltejs/kit/src/runtime/client/entry.js": {
-    "file": "_app/immutable/entry/start.BAOg6ei7.js",
+    "file": "_app/immutable/entry/start.t2C0Mv4a.js",
     "name": "entry/start",
     "src": "node_modules/.pnpm/@sveltejs+kit@2.70.4_@svelt_a99244d1e97efa5dfc6f121e318ce67b/node_modules/@sveltejs/kit/src/runtime/client/entry.js",
     "isEntry": true,
     "imports": [
-      "_Bbxy_8lV.js",
-      "_C1ar1Dyf.js"
+      "_D8p6ni0G.js",
+      "_CG5NQYKu.js"
     ]
   }
 }
