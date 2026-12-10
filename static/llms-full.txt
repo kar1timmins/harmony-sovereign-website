@@ -97,10 +97,13 @@ Shared flags (`--hf-model`, `--candle-model`, `--tokenizer-path`, `--listen-addr
 
 ---
 
-## 5. Federated Local RAG & MCP v2 Integration
+## 5. Agentic Workloads & MCP Integration (MCP v2, A2A & Tool Calling)
 
-- **Local Silo Privacy:** Documents indexed via `--knowledge-dir` never leave their host machine. Peers advertise compact RAGRoute summaries (64-bit LSH centroids + 2048-bit lexical Bloom filters) so queries route only to peers holding relevant silos.
-- **Hybrid Retrieval:** Combines Tantivy BM25 lexical scoring with TurboQuant 3.5-bit semantic vectors and BLAKE3 deduplication + zstd compression.
+- **Architecture Flow:** `User Prompt` -> `Harmony Local Inference & Federated RAG` <-> `MCP v2 / OpenAI Tool Calls` -> `External Web Search / Third-Party APIs / A2A Peers`.
+- **Outbound Function Calling & Third-Party Tools:** Via OpenAI-compatible `POST /v1/chat/completions` with `@harmony-sovereign/sdk` or `harmony-sovereign` (Python), local models generate structured JSON tool calls to connect to web search providers (`SearXNG`, `Brave`, `Tavily`), SQL databases, or external MCP servers while private documents remain inside the local mesh.
+- **Inbound MCP v2 & Starlark Deep Research:** External IDEs and coding agents (`Claude Desktop`, `Cursor`, `Cline`, `Windsurf`) connect via `npx -y @harmony-sovereign/mcp-server` (`stdio` or Streamable HTTP `/mcp`) to query Federated RAG (`POST /v1/rag/query`) and execute sandboxed recursive Starlark research workflows (`POST /v1/research/deep`).
+- **Agent-to-Agent (A2A) & Air-Gapped Boundaries:** `harmony-node` makes zero unsolicited outbound network calls by default, preserving air-gapped sovereignty. Controlled external tool access happens explicitly at the SDK/MCP gateway layer (`GET /.well-known/agent.json`, `POST /v1/a2a/tasks`) with optional cryptographic execution receipts (`HARMONY_RECEIPTS_PATH`).
+- **Local Silo Privacy:** Documents indexed via `--knowledge-dir` never leave their host machine. Peers advertise compact RAGRoute summaries (64-bit LSH centroids + 2048-bit lexical Bloom filters) combining Tantivy BM25 lexical scoring with TurboQuant 3.5-bit semantic vectors and BLAKE3 deduplication.
 - **MCP v2 Tools (`@harmony-sovereign/mcp-server`):**
   - `swarm_search_knowledge(query, top_k, document_ids?)`: LSH-routed federated BM25 + vector search with peer attributions.
   - `swarm_deep_research(question, max_iterations, document_ids?)`: Distributed Starlark recursive sub-query decomposition.
@@ -115,7 +118,8 @@ Shared flags (`--hf-model`, `--candle-model`, `--tokenizer-path`, `--listen-addr
       "command": "npx",
       "args": ["-y", "@harmony-sovereign/mcp-server"],
       "env": {
-        "AI_SWARM_GATEWAY_URL": "http://127.0.0.1:8787"
+        "HARMONY_GATEWAY_URL": "http://127.0.0.1:8787",
+        "HARMONY_RECEIPTS_PATH": "~/.harmony/receipts.jsonl"
       }
     }
   }

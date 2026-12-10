@@ -3,7 +3,7 @@ import { N as Navbar, F as Footer } from "../../chunks/Footer.js";
 import { C as CodeCopyBlock } from "../../chunks/CodeCopyBlock.js";
 import { T as TOP_LEVEL_ROUTES, S as SITE_CONFIG } from "../../chunks/siteConfig.js";
 import { b as buildPageSchemaGraph, S as SeoHead } from "../../chunks/schema.js";
-import { H as HowItWorksTransition } from "../../chunks/HowItWorksTransition.js";
+import { H as HowItWorksTransition, A as AgenticWorkloadsSection } from "../../chunks/AgenticWorkloadsSection.js";
 import { I as InteractiveCliWizard } from "../../chunks/InteractiveCliWizard.js";
 import { H as HardwarePoolSimulator } from "../../chunks/HardwarePoolSimulator.js";
 import { E as EcosystemLinks } from "../../chunks/EcosystemLinks.js";
@@ -173,6 +173,7 @@ function _page($$renderer, $$props) {
       { id: "cli-wizard", label: "CLI Wizard" },
       { id: "pool-simulator", label: "Hardware Pooler" },
       { id: "ecosystem", label: "SDKs & MCP" },
+      { id: "agentic-workloads", label: "Agentic Workloads" },
       { id: "editions", label: "Open Source / Pro" }
     ];
     SeoHead($$renderer2, {
@@ -187,6 +188,8 @@ function _page($$renderer, $$props) {
         "private local AI cluster",
         "OpenAI compatible local gateway",
         "MCP v2 server",
+        "A2A tool calling",
+        "Starlark deep research",
         "Harmony Sovereign"
       ],
       jsonLd: homeJsonLd
@@ -211,6 +214,8 @@ function _page($$renderer, $$props) {
     HardwarePoolSimulator($$renderer2);
     $$renderer2.push(`<!----> `);
     EcosystemLinks($$renderer2);
+    $$renderer2.push(`<!----> `);
+    AgenticWorkloadsSection($$renderer2, {});
     $$renderer2.push(`<!----> `);
     EditionsCompare($$renderer2);
     $$renderer2.push(`<!----></main> `);

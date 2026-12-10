@@ -26,6 +26,13 @@ Harmony turns heterogeneous local machines into one OpenAI-compatible inference 
 - [MCP v2 Server & Editor Integration](https://harmonysovereign.com/docs/mcp-integration): Stdio and `/mcp` Streamable HTTP bridge for Claude Desktop, Cursor, Windsurf, Cline, and VS Code Copilot.
 - [OpenAI-Compatible & Swarm HTTP API](https://harmonysovereign.com/docs/api-reference): `/v1/chat/completions`, `/v1/models`, `/v1/research/deep`, `/v1/rag/*`, `/v1/swarm/*`, `/.well-known/agent.json`, `/v1/a2a/tasks`, and `/metrics`.
 
+## Agentic Workloads & MCP Integration
+
+- **Architecture Flow:** `User Prompt` -> `Harmony Local Inference & Federated RAG` <-> `MCP v2 / OpenAI Tool Calls` -> `External Web Search / Third-Party APIs / A2A Peers`.
+- **Outbound Function Calling & Third-Party Tools:** Local models served via OpenAI-compatible `/v1/chat/completions` (`@harmony-sovereign/sdk` or `harmony-sovereign` Python) emit structured JSON tool calls to SearXNG, Brave, Tavily, SQL databases, or external MCP servers while keeping private document context local.
+- **Inbound MCP v2 & Starlark Deep Research:** Claude Desktop, Cursor, Cline, and Windsurf connect via `npx -y @harmony-sovereign/mcp-server` (`stdio` or Streamable HTTP `/mcp` with `HARMONY_GATEWAY_URL=http://127.0.0.1:8787`) to query Federated RAG (`/v1/rag/query`) and run sandboxed recursive Starlark research (`/v1/research/deep`).
+- **A2A & Air-Gapped Sovereignty:** `harmony-node` makes zero unsolicited outbound network calls by default; explicit tool/agent actions occur at the SDK/MCP gateway layer (`/.well-known/agent.json`, `/v1/a2a/tasks`) with optional cryptographic execution receipts (`HARMONY_RECEIPTS_PATH`).
+
 ## Packages & Source
 
 - [PyPI: harmony-sovereign](https://pypi.org/project/harmony-sovereign/): Python SDK (`pip install harmony-sovereign`) for Harmony gateway inference, RAG, and deep research.

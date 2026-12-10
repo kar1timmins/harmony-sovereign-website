@@ -111,7 +111,7 @@ export function initAgenticSearch(): HarmonySearchGlobal | null {
 		{
 			name: 'search_harmony_docs',
 			description:
-				'Search Harmony Sovereign documentation, CLI flags, QUIC mTLS security, hardware sizing, Federated RAG, Docker/Kubernetes setup, and HTTP API endpoints.',
+				'Search Harmony Sovereign documentation for decentralized LLM inference, P2P QUIC mTLS, Federated RAG, agentic workloads (MCP v2, A2A, OpenAI function/tool calling, Starlark deep research), hardware sizing, and HTTP APIs.',
 			inputSchema: {
 				type: 'object',
 				properties: {

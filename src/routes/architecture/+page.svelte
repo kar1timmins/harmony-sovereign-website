@@ -4,6 +4,7 @@
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import PagePreviewImage from '$lib/components/PagePreviewImage.svelte';
 	import HowItWorksTransition from '$lib/components/HowItWorksTransition.svelte';
+	import AgenticWorkloadsSection from '$lib/components/AgenticWorkloadsSection.svelte';
 	import SpecTable from '$lib/components/SpecTable.svelte';
 	import { buildPageSchemaGraph, absoluteUrl } from '$lib/seo/schema';
 	import { SITE_CONFIG } from '$lib/data/siteConfig';
@@ -46,7 +47,12 @@
 		'CandleSliceBackend',
 		'ASWT framing',
 		'TurboQuant KV compression',
-		'Federated RAGRoute'
+		'Federated RAGRoute',
+		'agentic workloads',
+		'MCP v2',
+		'A2A',
+		'Starlark deep research',
+		'tool calling'
 	]}
 	{jsonLd}
 />
@@ -71,6 +77,8 @@
 	</div>
 
 	<HowItWorksTransition />
+
+	<AgenticWorkloadsSection embedded={true} />
 
 	<section class="page-section">
 		<h2>Protocol &amp; compression specifications</h2>

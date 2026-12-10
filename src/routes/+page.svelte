@@ -6,6 +6,7 @@
 	import InteractiveCliWizard from '$lib/components/InteractiveCliWizard.svelte';
 	import HardwarePoolSimulator from '$lib/components/HardwarePoolSimulator.svelte';
 	import EcosystemLinks from '$lib/components/EcosystemLinks.svelte';
+	import AgenticWorkloadsSection from '$lib/components/AgenticWorkloadsSection.svelte';
 	import EditionsCompare from '$lib/components/EditionsCompare.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
@@ -70,6 +71,7 @@
 		{ id: 'cli-wizard', label: 'CLI Wizard' },
 		{ id: 'pool-simulator', label: 'Hardware Pooler' },
 		{ id: 'ecosystem', label: 'SDKs & MCP' },
+		{ id: 'agentic-workloads', label: 'Agentic Workloads' },
 		{ id: 'editions', label: 'Open Source / Pro' }
 	];
 </script>
@@ -86,6 +88,8 @@
 		'private local AI cluster',
 		'OpenAI compatible local gateway',
 		'MCP v2 server',
+		'A2A tool calling',
+		'Starlark deep research',
 		'Harmony Sovereign'
 	]}
 	jsonLd={homeJsonLd}
@@ -109,6 +113,7 @@
 	<InteractiveCliWizard />
 	<HardwarePoolSimulator />
 	<EcosystemLinks />
+	<AgenticWorkloadsSection />
 	<EditionsCompare />
 </main>
 

@@ -53,6 +53,54 @@ export const GET: RequestHandler = () => {
 				'Compute pipeline_mem_gb = weight_gb * 1.20 across laptops, mini-PCs, Macs, and desktop GPUs while reserving 2048 MB OS RAM and 350 MB display VRAM.'
 		},
 		{
+			id: 'home-agentic-workloads',
+			title: 'Agentic Workloads: Local Reasoning + External Action (MCP v2, A2A & Tool Calling)',
+			url: '/#agentic-workloads',
+			category: 'overview',
+			summary:
+				'Orchestrate outbound OpenAI JSON function/tool calling (SearXNG, Brave, Tavily, SQL), inbound MCP v2 & Starlark deep research (/v1/research/deep), and air-gapped A2A peer workflows with HARMONY_RECEIPTS_PATH.',
+			keywords: [
+				'agentic',
+				'agentic workloads',
+				'mcp',
+				'mcp v2',
+				'a2a',
+				'tool calling',
+				'function calling',
+				'starlark',
+				'web search',
+				'searxng',
+				'brave',
+				'tavily',
+				'harmony_gateway_url',
+				'harmony_receipts_path',
+				'air-gapped'
+			],
+			content:
+				'User Prompt -> Harmony Local Inference & Federated RAG <-> MCP v2 / OpenAI Tool Calls -> External Web Search / Third-Party APIs / A2A Peers. harmony-node makes zero unsolicited outbound network calls by default. Connect Claude Desktop, Cursor, Cline, and Windsurf via npx -y @harmony-sovereign/mcp-server with HARMONY_GATEWAY_URL=http://127.0.0.1:8787.'
+		},
+		{
+			id: 'architecture-agentic-workloads',
+			title: 'Architecture: Agentic Boundary, Outbound Tool Calling, MCP v2 & A2A',
+			url: '/architecture#agentic-workloads',
+			category: 'section',
+			summary:
+				'How Harmony combines air-gapped local inference and Federated RAG with explicit SDK/MCP gateway action, Starlark recursive workflows, and cryptographic execution receipts.',
+			keywords: [
+				'agentic',
+				'mcp',
+				'a2a',
+				'tool calling',
+				'function calling',
+				'starlark',
+				'web search',
+				'harmony-node',
+				'receipts'
+			],
+			content:
+				'Outbound Function Calling via /v1/chat/completions, Inbound MCP v2 stdio and Streamable HTTP /mcp, Starlark /v1/research/deep, A2A /.well-known/agent.json and /v1/a2a/tasks, HARMONY_RECEIPTS_PATH.'
+		},
+		{
 			id: 'home-editions',
 			title: 'Licensing: Home & Open Source (AGPL-3.0) vs. Office & Enterprise',
 			url: '/#editions',

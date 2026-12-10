@@ -10,6 +10,21 @@
       "_internal.js"
     ]
   },
+  "_AgenticWorkloadsSection.hQOcVEes.css": {
+    "file": "_app/immutable/assets/AgenticWorkloadsSection.hQOcVEes.css",
+    "src": "_AgenticWorkloadsSection.hQOcVEes.css"
+  },
+  "_AgenticWorkloadsSection.js": {
+    "file": "chunks/AgenticWorkloadsSection.js",
+    "name": "AgenticWorkloadsSection",
+    "imports": [
+      "_root.js",
+      "_CodeCopyBlock.js"
+    ],
+    "css": [
+      "_app/immutable/assets/AgenticWorkloadsSection.hQOcVEes.css"
+    ]
+  },
   "_CodeCopyBlock.CbyzFRfN.css": {
     "file": "_app/immutable/assets/CodeCopyBlock.CbyzFRfN.css",
     "src": "_CodeCopyBlock.CbyzFRfN.css"
@@ -85,20 +100,6 @@
     ],
     "css": [
       "_app/immutable/assets/HardwarePoolSimulator.CnrBF5Ra.css"
-    ]
-  },
-  "_HowItWorksTransition.fJem3OEX.css": {
-    "file": "_app/immutable/assets/HowItWorksTransition.fJem3OEX.css",
-    "src": "_HowItWorksTransition.fJem3OEX.css"
-  },
-  "_HowItWorksTransition.js": {
-    "file": "chunks/HowItWorksTransition.js",
-    "name": "HowItWorksTransition",
-    "imports": [
-      "_root.js"
-    ],
-    "css": [
-      "_app/immutable/assets/HowItWorksTransition.fJem3OEX.css"
     ]
   },
   "_InteractiveCliWizard.Cz-I0Jza.css": {
@@ -209,30 +210,30 @@
     "file": "chunks/utils2.js",
     "name": "utils"
   },
-  "node_modules/.pnpm/@sveltejs+kit@2.70.4_@sveltejs+vite-plugin-svelte@5.1.1_svelte@5.60.2_vite@6.4.6__svelte@5.60_fvakyc6h6r6c3ivmun6yqrw3ke/node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js": {
+  "node_modules/.pnpm/@sveltejs+kit@2.70.4_@svelt_a99244d1e97efa5dfc6f121e318ce67b/node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js": {
     "file": "remote-entry.js",
     "name": "remote-entry",
-    "src": "node_modules/.pnpm/@sveltejs+kit@2.70.4_@sveltejs+vite-plugin-svelte@5.1.1_svelte@5.60.2_vite@6.4.6__svelte@5.60_fvakyc6h6r6c3ivmun6yqrw3ke/node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
+    "src": "node_modules/.pnpm/@sveltejs+kit@2.70.4_@svelt_a99244d1e97efa5dfc6f121e318ce67b/node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
     "isEntry": true,
     "imports": [
       "_utils.js",
       "_server.js"
     ]
   },
-  "node_modules/.pnpm/@sveltejs+kit@2.70.4_@sveltejs+vite-plugin-svelte@5.1.1_svelte@5.60.2_vite@6.4.6__svelte@5.60_fvakyc6h6r6c3ivmun6yqrw3ke/node_modules/@sveltejs/kit/src/runtime/components/svelte-5/error.svelte": {
+  "node_modules/.pnpm/@sveltejs+kit@2.70.4_@svelt_a99244d1e97efa5dfc6f121e318ce67b/node_modules/@sveltejs/kit/src/runtime/components/svelte-5/error.svelte": {
     "file": "entries/fallbacks/error.svelte.js",
     "name": "entries/fallbacks/error.svelte",
-    "src": "node_modules/.pnpm/@sveltejs+kit@2.70.4_@sveltejs+vite-plugin-svelte@5.1.1_svelte@5.60.2_vite@6.4.6__svelte@5.60_fvakyc6h6r6c3ivmun6yqrw3ke/node_modules/@sveltejs/kit/src/runtime/components/svelte-5/error.svelte",
+    "src": "node_modules/.pnpm/@sveltejs+kit@2.70.4_@svelt_a99244d1e97efa5dfc6f121e318ce67b/node_modules/@sveltejs/kit/src/runtime/components/svelte-5/error.svelte",
     "isEntry": true,
     "imports": [
       "_root.js",
       "_index.js"
     ]
   },
-  "node_modules/.pnpm/@sveltejs+kit@2.70.4_@sveltejs+vite-plugin-svelte@5.1.1_svelte@5.60.2_vite@6.4.6__svelte@5.60_fvakyc6h6r6c3ivmun6yqrw3ke/node_modules/@sveltejs/kit/src/runtime/server/index.js": {
+  "node_modules/.pnpm/@sveltejs+kit@2.70.4_@svelt_a99244d1e97efa5dfc6f121e318ce67b/node_modules/@sveltejs/kit/src/runtime/server/index.js": {
     "file": "index.js",
     "name": "index",
-    "src": "node_modules/.pnpm/@sveltejs+kit@2.70.4_@sveltejs+vite-plugin-svelte@5.1.1_svelte@5.60.2_vite@6.4.6__svelte@5.60_fvakyc6h6r6c3ivmun6yqrw3ke/node_modules/@sveltejs/kit/src/runtime/server/index.js",
+    "src": "node_modules/.pnpm/@sveltejs+kit@2.70.4_@svelt_a99244d1e97efa5dfc6f121e318ce67b/node_modules/@sveltejs/kit/src/runtime/server/index.js",
     "isEntry": true,
     "imports": [
       "_utils.js",
@@ -272,7 +273,7 @@
       "_CodeCopyBlock.js",
       "_siteConfig.js",
       "_schema.js",
-      "_HowItWorksTransition.js",
+      "_AgenticWorkloadsSection.js",
       "_InteractiveCliWizard.js",
       "_HardwarePoolSimulator.js",
       "_EcosystemLinks.js"
@@ -290,7 +291,7 @@
       "_Footer.js",
       "_schema.js",
       "_PagePreviewImage.js",
-      "_HowItWorksTransition.js",
+      "_AgenticWorkloadsSection.js",
       "_SpecTable.js",
       "_siteConfig.js"
     ],
