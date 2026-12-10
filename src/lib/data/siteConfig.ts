@@ -128,7 +128,7 @@ export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
     name: "Python SDK",
     packageOrHandle: "harmony-sovereign",
     summary:
-      "Typed client libraries under AGPL-3.0-only for home/OSS, or COMMERCIAL.md for proprietary apps.",
+      "Python client libraries under AGPL-3.0-only for home/OSS, or COMMERCIAL.md for proprietary apps.",
     command: "pip install harmony-sovereign",
     href: SITE_CONFIG.pypiSdkUrl,
     external: true,
