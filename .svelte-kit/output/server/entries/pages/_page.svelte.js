@@ -2,7 +2,7 @@ import { a as attr, b as attr_class, e as escape_html, d as derived, c as ensure
 import { N as Navbar, F as Footer } from "../../chunks/Footer.js";
 import { C as CodeCopyBlock } from "../../chunks/CodeCopyBlock.js";
 import { T as TOP_LEVEL_ROUTES, S as SITE_CONFIG } from "../../chunks/siteConfig.js";
-import { P as PagePreviewImage, b as buildPageSchemaGraph, S as SeoHead } from "../../chunks/schema.js";
+import { b as buildPageSchemaGraph, S as SeoHead } from "../../chunks/schema.js";
 import { H as HowItWorksTransition } from "../../chunks/HowItWorksTransition.js";
 import { I as InteractiveCliWizard } from "../../chunks/InteractiveCliWizard.js";
 import { H as HardwarePoolSimulator } from "../../chunks/HardwarePoolSimulator.js";
@@ -61,12 +61,7 @@ function HeroSovereign($$renderer) {
 }
 function SitelinkFeatureGrid($$renderer) {
   $$renderer.push(`<section id="platform-overview" class="section-block svelte-11q3o3v" aria-labelledby="platform-overview-heading"><div class="container"><div class="section-header svelte-11q3o3v"><h2 id="platform-overview-heading" class="svelte-11q3o3v">Explore Harmony Sovereign capabilities</h2> <p class="section-lead svelte-11q3o3v">Navigate directly to quickstart binaries, QUIC layer-slicing architecture, developer docs,
-				SDKs &amp; MCP tooling, and hardware pool configuration.</p></div> <div class="preview-wrap svelte-11q3o3v">`);
-  PagePreviewImage($$renderer, {
-    alt: "Harmony Sovereign architecture card showing decentralized LLM inference, QUIC mTLS layer slicing, OpenAI API, MCP v2, and Federated Local RAG",
-    caption: "Harmony Sovereign — Pure-Rust P2P QUIC inference & Federated Local RAG (1200×630 overview)"
-  });
-  $$renderer.push(`<!----></div> <div class="route-grid svelte-11q3o3v"><!--[-->`);
+				SDKs &amp; MCP tooling, and hardware pool configuration.</p></div> <div class="route-grid svelte-11q3o3v"><!--[-->`);
   const each_array = ensure_array_like(TOP_LEVEL_ROUTES);
   for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
     let route = each_array[$$index];

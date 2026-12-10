@@ -13,13 +13,6 @@
 			</p>
 		</div>
 
-		<div class="preview-wrap">
-			<PagePreviewImage
-				alt="Harmony Sovereign architecture card showing decentralized LLM inference, QUIC mTLS layer slicing, OpenAI API, MCP v2, and Federated Local RAG"
-				caption="Harmony Sovereign — Pure-Rust P2P QUIC inference &amp; Federated Local RAG (1200×630 overview)"
-			/>
-		</div>
-
 		<div class="route-grid">
 			{#each TOP_LEVEL_ROUTES as route}
 				<article class="route-card">
@@ -54,10 +47,6 @@
 	.section-lead {
 		color: var(--ink-muted);
 		font-size: 1.02rem;
-	}
-
-	.preview-wrap {
-		margin-bottom: 28px;
 	}
 
 	.route-grid {

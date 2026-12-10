@@ -3,7 +3,8 @@ import { C as CodeCopyBlock } from "../../../../chunks/CodeCopyBlock.js";
 import { S as SpecTable } from "../../../../chunks/SpecTable.js";
 import { E as EndpointSpec } from "../../../../chunks/EndpointSpec.js";
 import { I as InteractiveCliWizard } from "../../../../chunks/InteractiveCliWizard.js";
-import { S as SeoHead, P as PagePreviewImage, b as buildPageSchemaGraph, a as absoluteUrl } from "../../../../chunks/schema.js";
+import { P as PagePreviewImage } from "../../../../chunks/PagePreviewImage.js";
+import { S as SeoHead, b as buildPageSchemaGraph, a as absoluteUrl } from "../../../../chunks/schema.js";
 import { s as slugifyHeading } from "../../../../chunks/search.js";
 import { S as SITE_CONFIG } from "../../../../chunks/siteConfig.js";
 function _page($$renderer, $$props) {

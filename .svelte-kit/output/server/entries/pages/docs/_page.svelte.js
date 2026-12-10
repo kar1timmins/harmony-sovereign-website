@@ -1,5 +1,6 @@
 import { c as ensure_array_like, a as attr, f as stringify, e as escape_html } from "../../../chunks/root.js";
-import { b as buildPageSchemaGraph, a as absoluteUrl, S as SeoHead, P as PagePreviewImage } from "../../../chunks/schema.js";
+import { b as buildPageSchemaGraph, a as absoluteUrl, S as SeoHead } from "../../../chunks/schema.js";
+import { P as PagePreviewImage } from "../../../chunks/PagePreviewImage.js";
 import { D as DOC_PAGES } from "../../../chunks/docsContent.js";
 import { S as SITE_CONFIG } from "../../../chunks/siteConfig.js";
 function _page($$renderer, $$props) {

@@ -115,6 +115,14 @@
       "_app/immutable/assets/InteractiveCliWizard.Cz-I0Jza.css"
     ]
   },
+  "_PagePreviewImage.js": {
+    "file": "chunks/PagePreviewImage.js",
+    "name": "PagePreviewImage",
+    "imports": [
+      "_root.js",
+      "_schema.js"
+    ]
+  },
   "_SpecTable.KAFUnIsG.css": {
     "file": "_app/immutable/assets/SpecTable.KAFUnIsG.css",
     "src": "_SpecTable.KAFUnIsG.css"
@@ -270,7 +278,7 @@
       "_EcosystemLinks.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.Bd7boZPJ.css"
+      "_app/immutable/assets/_page.D_tcc7dH.css"
     ]
   },
   "src/routes/architecture/+page.svelte": {
@@ -281,6 +289,7 @@
     "imports": [
       "_Footer.js",
       "_schema.js",
+      "_PagePreviewImage.js",
       "_HowItWorksTransition.js",
       "_SpecTable.js",
       "_siteConfig.js"
@@ -297,6 +306,7 @@
     "imports": [
       "_Footer.js",
       "_schema.js",
+      "_PagePreviewImage.js",
       "_HardwarePoolSimulator.js",
       "_SpecTable.js",
       "_CodeCopyBlock.js",
@@ -330,6 +340,7 @@
     "imports": [
       "_root.js",
       "_schema.js",
+      "_PagePreviewImage.js",
       "_docsContent.js",
       "_siteConfig.js"
     ],
@@ -354,6 +365,7 @@
       "_SpecTable.js",
       "_EndpointSpec.js",
       "_InteractiveCliWizard.js",
+      "_PagePreviewImage.js",
       "_schema.js",
       "_search.js",
       "_siteConfig.js"
@@ -379,6 +391,7 @@
     "imports": [
       "_Footer.js",
       "_schema.js",
+      "_PagePreviewImage.js",
       "_InteractiveCliWizard.js",
       "_CodeCopyBlock.js",
       "_SpecTable.js",
@@ -396,6 +409,7 @@
     "imports": [
       "_Footer.js",
       "_schema.js",
+      "_PagePreviewImage.js",
       "_EcosystemLinks.js",
       "_CodeCopyBlock.js",
       "_EndpointSpec.js",
