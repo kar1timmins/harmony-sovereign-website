@@ -213,9 +213,9 @@ function _page($$renderer, $$props) {
     $$renderer2.push(`<!----> `);
     HardwarePoolSimulator($$renderer2);
     $$renderer2.push(`<!----> `);
-    EcosystemLinks($$renderer2);
-    $$renderer2.push(`<!----> `);
     AgenticWorkloadsSection($$renderer2, {});
+    $$renderer2.push(`<!----> `);
+    EcosystemLinks($$renderer2);
     $$renderer2.push(`<!----> `);
     EditionsCompare($$renderer2);
     $$renderer2.push(`<!----></main> `);
