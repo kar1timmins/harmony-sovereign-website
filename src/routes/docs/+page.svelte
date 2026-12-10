@@ -1,6 +1,5 @@
 <script lang="ts">
 	import SeoHead from '$lib/components/SeoHead.svelte';
-	import PagePreviewImage from '$lib/components/PagePreviewImage.svelte';
 	import { DOC_PAGES } from '$lib/data/docsContent';
 	import { SITE_CONFIG } from '$lib/data/siteConfig';
 	import { absoluteUrl, buildPageSchemaGraph } from '$lib/seo/schema';
@@ -65,13 +64,6 @@
 		</p>
 	</header>
 
-	<div class="docs-preview">
-		<PagePreviewImage
-			alt="Harmony Sovereign Developer Documentation Preview"
-			caption="Developer Reference Guides — CLI, Docker, Kubernetes, Sizing, QUIC mTLS, MCP v2 &amp; API"
-		/>
-	</div>
-
 	<div class="guide-list">
 		{#each DOC_PAGES as doc}
 			<a href="/docs/{doc.slug}" class="guide-row">
@@ -89,10 +81,6 @@
 	.docs-header {
 		padding-bottom: 24px;
 		border-bottom: 1px solid var(--hairline);
-		margin-bottom: 24px;
-	}
-
-	.docs-preview {
 		margin-bottom: 24px;
 	}
 

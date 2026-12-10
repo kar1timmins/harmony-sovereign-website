@@ -2,7 +2,6 @@
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
-	import PagePreviewImage from '$lib/components/PagePreviewImage.svelte';
 	import HardwarePoolSimulator from '$lib/components/HardwarePoolSimulator.svelte';
 	import SpecTable from '$lib/components/SpecTable.svelte';
 	import CodeCopyBlock from '$lib/components/CodeCopyBlock.svelte';
@@ -64,13 +63,6 @@
 		</p>
 	</header>
 
-	<div class="preview-block">
-		<PagePreviewImage
-			alt="Harmony Sovereign Configuration — Hardware Memory Presets, Docker Compose, and Kubernetes"
-			caption="Light / Balanced / Maximum Presets · 2048 MB OS RAM Reserve · 350 MB Display VRAM Reserve"
-		/>
-	</div>
-
 	<HardwarePoolSimulator />
 
 	<section class="page-section">
@@ -107,7 +99,6 @@
 	.eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--accent-mesh); margin-bottom: 8px; }
 	.page-header h1 { font-size: clamp(1.85rem, 3.2vw, 2.5rem); margin-bottom: 12px; }
 	.page-lead { font-size: 1.05rem; color: var(--ink-muted); max-width: 68ch; }
-	.preview-block { margin-bottom: 16px; }
 	.page-section { margin-top: 40px; margin-bottom: 36px; }
 	.page-section h2 { font-size: 1.32rem; margin-bottom: 14px; }
 	.code-wrap { margin-top: 16px; }

@@ -2,7 +2,6 @@
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
-	import PagePreviewImage from '$lib/components/PagePreviewImage.svelte';
 	import InteractiveCliWizard from '$lib/components/InteractiveCliWizard.svelte';
 	import CodeCopyBlock from '$lib/components/CodeCopyBlock.svelte';
 	import SpecTable from '$lib/components/SpecTable.svelte';
@@ -65,13 +64,6 @@
 		</p>
 	</header>
 
-	<div class="preview-block">
-		<PagePreviewImage
-			alt="Harmony Sovereign Quickstart — Decentralized LLM Inference and Federated Local RAG"
-			caption="Quickstart CLI Wizard &amp; Multi-Machine Pairing Overview"
-		/>
-	</div>
-
 	<section class="page-section">
 		<h2>1. Interactive 3-step zero-flag wizard</h2>
 		<p class="section-copy">
@@ -116,7 +108,6 @@
 	.eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--accent-mesh); margin-bottom: 8px; }
 	.page-header h1 { font-size: clamp(1.85rem, 3.2vw, 2.5rem); margin-bottom: 12px; }
 	.page-lead { font-size: 1.05rem; color: var(--ink-muted); max-width: 68ch; }
-	.preview-block { margin-bottom: 36px; }
 	.page-section { margin-bottom: 40px; }
 	.page-section h2 { font-size: 1.32rem; margin-bottom: 12px; }
 	.section-copy { color: var(--ink-muted); max-width: 72ch; margin-bottom: 16px; }

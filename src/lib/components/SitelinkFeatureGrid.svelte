@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { TOP_LEVEL_ROUTES } from '$lib/data/siteConfig';
-	import PagePreviewImage from './PagePreviewImage.svelte';
 </script>
 
 <section id="platform-overview" class="section-block" aria-labelledby="platform-overview-heading">

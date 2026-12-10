@@ -2,7 +2,6 @@
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
-	import PagePreviewImage from '$lib/components/PagePreviewImage.svelte';
 	import HowItWorksTransition from '$lib/components/HowItWorksTransition.svelte';
 	import AgenticWorkloadsSection from '$lib/components/AgenticWorkloadsSection.svelte';
 	import SpecTable from '$lib/components/SpecTable.svelte';
@@ -69,13 +68,6 @@
 		</p>
 	</header>
 
-	<div class="preview-block">
-		<PagePreviewImage
-			alt="Harmony Sovereign P2P QUIC Mutual TLS 1.3 and Federated Local RAG Architecture"
-			caption="Encrypted QUIC Mesh (UDP :7777) · ASWT 40B Zero-Copy Wire Framing · RAGRoute LSH + Bloom"
-		/>
-	</div>
-
 	<HowItWorksTransition />
 
 	<AgenticWorkloadsSection embedded={true} />
@@ -108,7 +100,6 @@
 	.eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--accent-mesh); margin-bottom: 8px; }
 	.page-header h1 { font-size: clamp(1.85rem, 3.2vw, 2.5rem); margin-bottom: 12px; }
 	.page-lead { font-size: 1.05rem; color: var(--ink-muted); max-width: 68ch; }
-	.preview-block { margin-bottom: 12px; }
 	.page-section { margin-top: 40px; margin-bottom: 36px; }
 	.page-section h2 { font-size: 1.32rem; margin-bottom: 14px; }
 	.related-links { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid var(--hairline); }

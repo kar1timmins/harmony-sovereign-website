@@ -2,7 +2,6 @@
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
-	import PagePreviewImage from '$lib/components/PagePreviewImage.svelte';
 	import EcosystemLinks from '$lib/components/EcosystemLinks.svelte';
 	import CodeCopyBlock from '$lib/components/CodeCopyBlock.svelte';
 	import EndpointSpec from '$lib/components/EndpointSpec.svelte';
@@ -64,13 +63,6 @@
 		</p>
 	</header>
 
-	<div class="preview-block">
-		<PagePreviewImage
-			alt="Harmony Sovereign SDKs, MCP v2 Server, and OpenAI-Compatible API Gateway"
-			caption="PyPI harmony-sovereign · npm @harmony-sovereign/sdk · npm @harmony-sovereign/mcp-server"
-		/>
-	</div>
-
 	<section class="page-section">
 		<h2>1. Install packages &amp; connect MCP v2</h2>
 		<div class="install-grid">
@@ -124,7 +116,6 @@
 	.eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--accent-mesh); margin-bottom: 8px; }
 	.page-header h1 { font-size: clamp(1.85rem, 3.2vw, 2.5rem); margin-bottom: 12px; }
 	.page-lead { font-size: 1.05rem; color: var(--ink-muted); max-width: 68ch; }
-	.preview-block { margin-bottom: 32px; }
 	.page-section { margin-top: 36px; margin-bottom: 36px; }
 	.page-section h2 { font-size: 1.32rem; margin-bottom: 14px; }
 	.install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }

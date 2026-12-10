@@ -3,7 +3,6 @@
 	import SpecTable from '$lib/components/SpecTable.svelte';
 	import EndpointSpec from '$lib/components/EndpointSpec.svelte';
 	import InteractiveCliWizard from '$lib/components/InteractiveCliWizard.svelte';
-	import PagePreviewImage from '$lib/components/PagePreviewImage.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { slugifyHeading } from '$lib/agentic/search';
 	import { SITE_CONFIG } from '$lib/data/siteConfig';
@@ -118,13 +117,6 @@
 		<p class="doc-summary">{data.doc.summary}</p>
 	</header>
 
-	<div class="doc-preview">
-		<PagePreviewImage
-			alt="{data.doc.title} — Harmony Sovereign Documentation"
-			caption="Harmony Docs · {data.doc.shortTitle}"
-		/>
-	</div>
-
 	{#if data.doc.slug === 'quickstart'}
 		<div class="wizard-embed-wrap">
 			<InteractiveCliWizard embedded={true} />
@@ -188,7 +180,6 @@
 <style>
 	.doc-article, .doc-section, .doc-block { min-width: 0; max-width: 100%; }
 	.doc-header { padding-bottom: 22px; border-bottom: 1px solid var(--hairline); margin-bottom: 28px; }
-	.doc-preview { margin-bottom: 28px; }
 	.wizard-embed-wrap { margin-bottom: 30px; min-width: 0; max-width: 100%; }
 	.doc-header h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); margin-bottom: 10px; }
 	.doc-summary { font-size: 1.04rem; color: var(--ink-muted); max-width: 64ch; }
