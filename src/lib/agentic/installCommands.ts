@@ -30,7 +30,7 @@ export function getHarmonyInstallCommands(
 			label: 'Harmony CLI Binary (Linux x86_64)',
 			command: linux.installCommand,
 			sourceUrl: linux.downloadUrl,
-			notes: 'Downloads the standalone Linux x86_64 binary, sets +x, and launches the zero-flag 3-step setup wizard.'
+			notes: 'Downloads the pinned Linux x86_64 binary and SHA256SUMS.txt, verifies sha256sum before chmod +x, and launches the zero-flag 3-step setup wizard.'
 		},
 		{
 			id: 'cli-macos',
@@ -39,7 +39,7 @@ export function getHarmonyInstallCommands(
 			label: 'Harmony CLI Binary (macOS Apple Silicon M1–M4)',
 			command: mac.installCommand,
 			sourceUrl: mac.downloadUrl,
-			notes: 'Downloads harmony-macos-arm64, sets +x, and launches the zero-flag setup wizard.'
+			notes: 'Downloads pinned harmony-macos-arm64 and SHA256SUMS.txt, verifies shasum -a 256 before chmod +x, and launches the zero-flag setup wizard.'
 		},
 		{
 			id: 'cli-windows',
@@ -48,7 +48,7 @@ export function getHarmonyInstallCommands(
 			label: 'Harmony CLI Binary (Windows PowerShell x64)',
 			command: win.installCommand,
 			sourceUrl: win.downloadUrl,
-			notes: 'Downloads harmony-windows-x86_64.exe as harmony.exe and launches the wizard. No Rust toolchain required.'
+			notes: 'Downloads pinned harmony-windows-x86_64.exe and SHA256SUMS.txt, verifies SHA-256 via Get-FileHash before launching harmony.exe. No Rust toolchain required.'
 		},
 		{
 			id: 'pypi-sdk',

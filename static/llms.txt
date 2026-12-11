@@ -6,20 +6,20 @@ Harmony turns heterogeneous local machines into one OpenAI-compatible inference 
 
 ## Direct Binary Downloads (v0.1.0)
 
-- [GitHub Releases (Latest)](https://github.com/harmony-sovereign/harmony/releases/latest): Prebuilt standalone binaries, CycloneDX SBOMs, Compose bundle, and `SHA256SUMS.txt`.
-- [SHA256SUMS.txt](https://github.com/harmony-sovereign/harmony/releases/latest/download/SHA256SUMS.txt): SHA-256 verification checksums for all release assets.
-- **Windows x64 (CPU, no Rust toolchain required):** [harmony-windows-x86_64.exe](https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64.exe)
-  - PowerShell one-liner: `irm https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64.exe -OutFile harmony.exe; .\harmony.exe`
-- **Windows x64 (NVIDIA CUDA 12.6):** [harmony-windows-x86_64-cuda.exe](https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64-cuda.exe)
-  - PowerShell one-liner: `irm https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64-cuda.exe -OutFile harmony.exe; .\harmony.exe`
-- **macOS Apple Silicon (M1–M4):** [harmony-macos-arm64](https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-macos-arm64)
-  - Terminal one-liner: `curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-macos-arm64 -o harmony && chmod +x harmony && ./harmony`
-- **Linux x86_64 (CPU):** [harmony-linux-x86_64](https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64)
-  - Terminal one-liner: `curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64 -o harmony && chmod +x harmony && ./harmony`
-- **Linux x86_64 (NVIDIA CUDA 12.6):** [harmony-linux-x86_64-cuda](https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64-cuda)
-  - Terminal one-liner: `curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64-cuda -o harmony && chmod +x harmony && ./harmony`
-- **Linux ARM64:** [harmony-linux-arm64](https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-arm64)
-  - Terminal one-liner: `curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-arm64 -o harmony && chmod +x harmony && ./harmony`
+- [GitHub Release (v0.1.0)](https://github.com/harmony-sovereign/harmony/releases/tag/v0.1.0): Prebuilt standalone binaries, CycloneDX SBOMs, Compose bundle, and `SHA256SUMS.txt`.
+- [SHA256SUMS.txt](https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/SHA256SUMS.txt): SHA-256 verification checksums for all release assets.
+- **Windows x64 (CPU, no Rust toolchain required):** [harmony-windows-x86_64.exe](https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/harmony-windows-x86_64.exe)
+  - PowerShell one-liner (SHA-256 verified): `& { $ErrorActionPreference = 'Stop'; irm https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/harmony-windows-x86_64.exe -OutFile harmony-windows-x86_64.exe; irm https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/SHA256SUMS.txt -OutFile SHA256SUMS.txt; $exp = (Select-String '  harmony-windows-x86_64\.exe$' SHA256SUMS.txt).Line.Split(' ')[0]; if (-not $exp -or (Get-FileHash harmony-windows-x86_64.exe -Algorithm SHA256).Hash.ToLower() -ne $exp.ToLower()) { throw 'SHA-256 mismatch!' }; Move-Item -Force harmony-windows-x86_64.exe harmony.exe; .\harmony.exe }`
+- **Windows x64 (NVIDIA CUDA 12.6):** [harmony-windows-x86_64-cuda.exe](https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/harmony-windows-x86_64-cuda.exe)
+  - PowerShell one-liner (SHA-256 verified): `& { $ErrorActionPreference = 'Stop'; irm https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/harmony-windows-x86_64-cuda.exe -OutFile harmony-windows-x86_64-cuda.exe; irm https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/SHA256SUMS.txt -OutFile SHA256SUMS.txt; $exp = (Select-String '  harmony-windows-x86_64-cuda\.exe$' SHA256SUMS.txt).Line.Split(' ')[0]; if (-not $exp -or (Get-FileHash harmony-windows-x86_64-cuda.exe -Algorithm SHA256).Hash.ToLower() -ne $exp.ToLower()) { throw 'SHA-256 mismatch!' }; Move-Item -Force harmony-windows-x86_64-cuda.exe harmony.exe; .\harmony.exe }`
+- **macOS Apple Silicon (M1–M4):** [harmony-macos-arm64](https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/harmony-macos-arm64)
+  - Terminal one-liner (SHA-256 verified): `curl -fsSLO https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/harmony-macos-arm64 && curl -fsSLO https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/SHA256SUMS.txt && grep '  harmony-macos-arm64$' SHA256SUMS.txt | shasum -a 256 -c - && chmod +x harmony-macos-arm64 && mv harmony-macos-arm64 harmony && ./harmony`
+- **Linux x86_64 (CPU):** [harmony-linux-x86_64](https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/harmony-linux-x86_64)
+  - Terminal one-liner (SHA-256 verified): `curl -fsSLO https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/harmony-linux-x86_64 && curl -fsSLO https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/SHA256SUMS.txt && grep '  harmony-linux-x86_64$' SHA256SUMS.txt | sha256sum -c - && chmod +x harmony-linux-x86_64 && mv harmony-linux-x86_64 harmony && ./harmony`
+- **Linux x86_64 (NVIDIA CUDA 12.6):** [harmony-linux-x86_64-cuda](https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/harmony-linux-x86_64-cuda)
+  - Terminal one-liner (SHA-256 verified): `curl -fsSLO https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/harmony-linux-x86_64-cuda && curl -fsSLO https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/SHA256SUMS.txt && grep '  harmony-linux-x86_64-cuda$' SHA256SUMS.txt | sha256sum -c - && chmod +x harmony-linux-x86_64-cuda && mv harmony-linux-x86_64-cuda harmony && ./harmony`
+- **Linux ARM64:** [harmony-linux-arm64](https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/harmony-linux-arm64)
+  - Terminal one-liner (SHA-256 verified): `curl -fsSLO https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/harmony-linux-arm64 && curl -fsSLO https://github.com/harmony-sovereign/harmony/releases/download/v0.1.0/SHA256SUMS.txt && grep '  harmony-linux-arm64$' SHA256SUMS.txt | sha256sum -c - && chmod +x harmony-linux-arm64 && mv harmony-linux-arm64 harmony && ./harmony`
 - **macOS Intel (source build):** `git clone https://github.com/harmony-sovereign/harmony.git && cd harmony && cargo build --release --bin harmony && ./target/release/harmony`
 
 ## Quick CLI Usage

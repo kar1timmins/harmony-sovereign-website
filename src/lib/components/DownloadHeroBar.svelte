@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import {
+		HARMONY_RELEASE_TAG_URL,
 		HARMONY_RELEASE_VERSION,
-		HARMONY_RELEASES_LATEST_URL,
 		HARMONY_SHA256SUMS_URL,
 		PLATFORM_DOWNLOADS,
 		detectVisitorPlatformContext,
@@ -184,7 +184,7 @@
 						<span>Verify SHA-256 or browse release artifacts:</span>
 						<div class="checksum-links">
 							<a href={HARMONY_SHA256SUMS_URL} rel="noopener noreferrer">SHA256SUMS.txt ↓</a>
-							<a href={HARMONY_RELEASES_LATEST_URL} target="_blank" rel="noopener noreferrer">
+							<a href={HARMONY_RELEASE_TAG_URL} target="_blank" rel="noopener noreferrer">
 								GitHub Releases ({HARMONY_RELEASE_VERSION}) ↗
 							</a>
 						</div>

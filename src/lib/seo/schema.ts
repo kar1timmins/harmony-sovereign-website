@@ -1,9 +1,10 @@
 import { SITE_CONFIG, TOP_LEVEL_ROUTES } from '$lib/data/siteConfig';
 import {
+	HARMONY_RELEASE_TAG_URL,
 	HARMONY_RELEASE_VERSION,
-	HARMONY_RELEASES_LATEST_URL,
 	HARMONY_SHA256SUMS_URL,
-	PREBUILT_DOWNLOAD_URLS
+	PREBUILT_DOWNLOAD_URLS,
+	getPlatformDownload
 } from '$lib/downloads';
 
 export interface BreadcrumbItem {
@@ -97,14 +98,13 @@ export function buildPageSchemaGraph(opts: PageSchemaOptions): Array<Record<stri
 			license: SITE_CONFIG.licenseAgplUrl,
 			url: `${SITE_CONFIG.origin}/`,
 			installUrl: `${SITE_CONFIG.origin}/#download`,
-			downloadUrl: [HARMONY_RELEASES_LATEST_URL, ...PREBUILT_DOWNLOAD_URLS, HARMONY_SHA256SUMS_URL],
+			downloadUrl: [HARMONY_RELEASE_TAG_URL, ...PREBUILT_DOWNLOAD_URLS, HARMONY_SHA256SUMS_URL],
 			softwareRequirements:
-				'Prebuilt binaries require no Rust toolchain. Windows x64 works on CPU out of the box or with NVIDIA CUDA 12.6 drivers. macOS/Linux binaries run via chmod +x harmony && ./harmony.',
-			releaseNotes: HARMONY_RELEASES_LATEST_URL,
+				'Prebuilt binaries require no Rust toolchain. Windows x64 works on CPU out of the box or with NVIDIA CUDA 12.6 drivers. macOS/Linux binaries verify SHA256SUMS.txt before chmod +x and execution.',
+			releaseNotes: HARMONY_RELEASE_TAG_URL,
 			image: { '@id': primaryImageId },
 			publisher: { '@id': `${SITE_CONFIG.origin}/#organization` },
-			description:
-				'Pure-Rust peer-to-peer distributed LLM inference engine and federated RAG runtime using zero-CA mutual TLS 1.3 QUIC layer slicing, ASWT wire framing, and TurboQuant KV compression. Windows PowerShell: irm https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-windows-x86_64.exe -OutFile harmony.exe; .\\harmony.exe | macOS Apple Silicon: curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-macos-arm64 -o harmony && chmod +x harmony && ./harmony | Linux x86_64: curl -fL https://github.com/harmony-sovereign/harmony/releases/latest/download/harmony-linux-x86_64 -o harmony && chmod +x harmony && ./harmony',
+			description: `Pure-Rust peer-to-peer distributed LLM inference engine and federated RAG runtime using zero-CA mutual TLS 1.3 QUIC layer slicing, ASWT wire framing, and TurboQuant KV compression. Windows PowerShell: ${getPlatformDownload('windows-x64').installCommand} | macOS Apple Silicon: ${getPlatformDownload('macos-arm64').installCommand} | Linux x86_64: ${getPlatformDownload('linux-x64').installCommand}`,
 			offers: [
 				{
 					'@type': 'Offer',

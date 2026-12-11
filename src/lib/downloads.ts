@@ -1,7 +1,8 @@
 export const HARMONY_RELEASE_VERSION = 'v0.1.0';
 export const HARMONY_REPO_BASE = 'https://github.com/harmony-sovereign/harmony';
 export const HARMONY_RELEASES_LATEST_URL = `${HARMONY_REPO_BASE}/releases/latest`;
-export const HARMONY_DOWNLOAD_BASE_URL = `${HARMONY_RELEASES_LATEST_URL}/download`;
+export const HARMONY_RELEASE_TAG_URL = `${HARMONY_REPO_BASE}/releases/tag/${HARMONY_RELEASE_VERSION}`;
+export const HARMONY_DOWNLOAD_BASE_URL = `${HARMONY_REPO_BASE}/releases/download/${HARMONY_RELEASE_VERSION}`;
 export const HARMONY_SHA256SUMS_URL = `${HARMONY_DOWNLOAD_BASE_URL}/SHA256SUMS.txt`;
 
 export type PlatformId =
@@ -33,8 +34,21 @@ export interface PlatformDownload {
 	note: string;
 }
 
-function latestAssetUrl(filename: string): string {
+function releaseAssetUrl(filename: string): string {
 	return `${HARMONY_DOWNLOAD_BASE_URL}/${filename}`;
+}
+
+function windowsVerifiedInstallCommand(filename: string): string {
+	const escapedFilename = filename.replace(/\./g, '\\.');
+	return `& { $ErrorActionPreference = 'Stop'; irm ${releaseAssetUrl(filename)} -OutFile ${filename}; irm ${HARMONY_SHA256SUMS_URL} -OutFile SHA256SUMS.txt; $exp = (Select-String '  ${escapedFilename}$' SHA256SUMS.txt).Line.Split(' ')[0]; if (-not $exp -or (Get-FileHash ${filename} -Algorithm SHA256).Hash.ToLower() -ne $exp.ToLower()) { throw 'SHA-256 mismatch!' }; Move-Item -Force ${filename} harmony.exe; .\\harmony.exe }`;
+}
+
+function macosVerifiedInstallCommand(filename: string): string {
+	return `curl -fsSLO ${releaseAssetUrl(filename)} && curl -fsSLO ${HARMONY_SHA256SUMS_URL} && grep '  ${filename}$' SHA256SUMS.txt | shasum -a 256 -c - && chmod +x ${filename} && mv ${filename} harmony && ./harmony`;
+}
+
+function linuxVerifiedInstallCommand(filename: string): string {
+	return `curl -fsSLO ${releaseAssetUrl(filename)} && curl -fsSLO ${HARMONY_SHA256SUMS_URL} && grep '  ${filename}$' SHA256SUMS.txt | sha256sum -c - && chmod +x ${filename} && mv ${filename} harmony && ./harmony`;
 }
 
 export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
@@ -46,14 +60,14 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
 		archLabel: 'x86_64 · CPU (Out-of-the-box)',
 		targetTriple: 'x86_64-pc-windows-msvc',
 		filename: 'harmony-windows-x86_64.exe',
-		downloadUrl: latestAssetUrl('harmony-windows-x86_64.exe'),
-		fallbackUrl: HARMONY_RELEASES_LATEST_URL,
+		downloadUrl: releaseAssetUrl('harmony-windows-x86_64.exe'),
+		fallbackUrl: HARMONY_RELEASE_TAG_URL,
 		isPrebuilt: true,
 		isCudaVariant: false,
 		shellLabel: 'PowerShell',
-		installCommand: `irm ${latestAssetUrl('harmony-windows-x86_64.exe')} -OutFile harmony.exe; .\\harmony.exe`,
+		installCommand: windowsVerifiedInstallCommand('harmony-windows-x86_64.exe'),
 		runCommand: '.\\harmony.exe',
-		note: 'No Rust toolchain required — runs on CPU out of the box, or pick the CUDA binary if you have NVIDIA drivers.'
+		note: 'Verifies SHA-256 against SHA256SUMS.txt before execution — runs on CPU out of the box, or pick the CUDA binary if you have NVIDIA drivers.'
 	},
 	{
 		id: 'windows-x64-cuda',
@@ -63,14 +77,14 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
 		archLabel: 'x86_64 · NVIDIA CUDA 12.6',
 		targetTriple: 'x86_64-pc-windows-msvc',
 		filename: 'harmony-windows-x86_64-cuda.exe',
-		downloadUrl: latestAssetUrl('harmony-windows-x86_64-cuda.exe'),
-		fallbackUrl: HARMONY_RELEASES_LATEST_URL,
+		downloadUrl: releaseAssetUrl('harmony-windows-x86_64-cuda.exe'),
+		fallbackUrl: HARMONY_RELEASE_TAG_URL,
 		isPrebuilt: true,
 		isCudaVariant: true,
 		shellLabel: 'PowerShell',
-		installCommand: `irm ${latestAssetUrl('harmony-windows-x86_64-cuda.exe')} -OutFile harmony.exe; .\\harmony.exe`,
+		installCommand: windowsVerifiedInstallCommand('harmony-windows-x86_64-cuda.exe'),
 		runCommand: '.\\harmony.exe',
-		note: 'Requires NVIDIA GPU drivers (CUDA 12.6 runtime). No Rust or Visual Studio toolchain required.'
+		note: 'Verifies SHA-256 against SHA256SUMS.txt before execution. Requires NVIDIA GPU drivers (CUDA 12.6 runtime); no Rust or Visual Studio toolchain required.'
 	},
 	{
 		id: 'macos-arm64',
@@ -80,14 +94,14 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
 		archLabel: 'arm64 · Apple Silicon M1–M4',
 		targetTriple: 'aarch64-apple-darwin',
 		filename: 'harmony-macos-arm64',
-		downloadUrl: latestAssetUrl('harmony-macos-arm64'),
-		fallbackUrl: HARMONY_RELEASES_LATEST_URL,
+		downloadUrl: releaseAssetUrl('harmony-macos-arm64'),
+		fallbackUrl: HARMONY_RELEASE_TAG_URL,
 		isPrebuilt: true,
 		isCudaVariant: false,
 		shellLabel: 'macOS / Linux Terminal',
-		installCommand: `curl -fL ${latestAssetUrl('harmony-macos-arm64')} -o harmony && chmod +x harmony && ./harmony`,
+		installCommand: macosVerifiedInstallCommand('harmony-macos-arm64'),
 		runCommand: './harmony',
-		note: 'Native Apple Silicon binary. For Metal GPU acceleration, build from source with --features node-daemon/metal.'
+		note: 'Verifies SHA-256 via shasum before chmod +x. For Metal GPU acceleration, build from source with --features node-daemon/metal.'
 	},
 	{
 		id: 'macos-intel',
@@ -97,8 +111,8 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
 		archLabel: 'x86_64 · Build from source',
 		targetTriple: 'x86_64-apple-darwin',
 		filename: null,
-		downloadUrl: HARMONY_RELEASES_LATEST_URL,
-		fallbackUrl: HARMONY_RELEASES_LATEST_URL,
+		downloadUrl: HARMONY_RELEASE_TAG_URL,
+		fallbackUrl: HARMONY_RELEASE_TAG_URL,
 		isPrebuilt: false,
 		isCudaVariant: false,
 		shellLabel: 'macOS / Linux Terminal',
@@ -114,14 +128,14 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
 		archLabel: 'x86_64 · CPU',
 		targetTriple: 'x86_64-unknown-linux-gnu',
 		filename: 'harmony-linux-x86_64',
-		downloadUrl: latestAssetUrl('harmony-linux-x86_64'),
-		fallbackUrl: HARMONY_RELEASES_LATEST_URL,
+		downloadUrl: releaseAssetUrl('harmony-linux-x86_64'),
+		fallbackUrl: HARMONY_RELEASE_TAG_URL,
 		isPrebuilt: true,
 		isCudaVariant: false,
 		shellLabel: 'macOS / Linux Terminal',
-		installCommand: `curl -fL ${latestAssetUrl('harmony-linux-x86_64')} -o harmony && chmod +x harmony && ./harmony`,
+		installCommand: linuxVerifiedInstallCommand('harmony-linux-x86_64'),
 		runCommand: './harmony',
-		note: 'Standalone Linux x86_64 binary. Use the CUDA binary below for NVIDIA GPU acceleration.'
+		note: 'Verifies SHA-256 via sha256sum before chmod +x. Use the CUDA binary below for NVIDIA GPU acceleration.'
 	},
 	{
 		id: 'linux-x64-cuda',
@@ -131,14 +145,14 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
 		archLabel: 'x86_64 · NVIDIA CUDA 12.6',
 		targetTriple: 'x86_64-unknown-linux-gnu',
 		filename: 'harmony-linux-x86_64-cuda',
-		downloadUrl: latestAssetUrl('harmony-linux-x86_64-cuda'),
-		fallbackUrl: HARMONY_RELEASES_LATEST_URL,
+		downloadUrl: releaseAssetUrl('harmony-linux-x86_64-cuda'),
+		fallbackUrl: HARMONY_RELEASE_TAG_URL,
 		isPrebuilt: true,
 		isCudaVariant: true,
 		shellLabel: 'macOS / Linux Terminal',
-		installCommand: `curl -fL ${latestAssetUrl('harmony-linux-x86_64-cuda')} -o harmony && chmod +x harmony && ./harmony`,
+		installCommand: linuxVerifiedInstallCommand('harmony-linux-x86_64-cuda'),
 		runCommand: './harmony',
-		note: 'Linux x86_64 binary compiled with NVIDIA CUDA 12.6 support.'
+		note: 'Verifies SHA-256 via sha256sum before chmod +x. Linux x86_64 binary compiled with NVIDIA CUDA 12.6 support.'
 	},
 	{
 		id: 'linux-arm64',
@@ -148,14 +162,14 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
 		archLabel: 'aarch64 · Servers, SBCs & Jetson',
 		targetTriple: 'aarch64-unknown-linux-gnu',
 		filename: 'harmony-linux-arm64',
-		downloadUrl: latestAssetUrl('harmony-linux-arm64'),
-		fallbackUrl: HARMONY_RELEASES_LATEST_URL,
+		downloadUrl: releaseAssetUrl('harmony-linux-arm64'),
+		fallbackUrl: HARMONY_RELEASE_TAG_URL,
 		isPrebuilt: true,
 		isCudaVariant: false,
 		shellLabel: 'macOS / Linux Terminal',
-		installCommand: `curl -fL ${latestAssetUrl('harmony-linux-arm64')} -o harmony && chmod +x harmony && ./harmony`,
+		installCommand: linuxVerifiedInstallCommand('harmony-linux-arm64'),
 		runCommand: './harmony',
-		note: 'Standalone ARM64 Linux binary for ARM servers, Raspberry Pi / SBCs, and ARM64 cloud VMs.'
+		note: 'Verifies SHA-256 via sha256sum before chmod +x. Standalone ARM64 Linux binary for ARM servers, Raspberry Pi / SBCs, and ARM64 cloud VMs.'
 	}
 ];
 
