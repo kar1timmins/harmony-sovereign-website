@@ -1,2 +1,8 @@
+packages:
+  - .
+
 allowBuilds:
-  esbuild: false
+  esbuild: true
+
+onlyBuiltDependencies:
+  - esbuild
