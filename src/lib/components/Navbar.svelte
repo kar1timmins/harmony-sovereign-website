@@ -4,6 +4,9 @@
 	import AgenticSearch from './AgenticSearch.svelte';
 
 	let menuOpen = $state(false);
+	let onHomePage = $derived(page.url.pathname === '/');
+	let ctaHref = $derived(onHomePage ? '/hardware' : '/#download');
+	let ctaLabel = $derived(onHomePage ? 'Size Your Hardware' : 'Download Harmony');
 
 	function closeMenu() {
 		menuOpen = false;
@@ -44,7 +47,7 @@
 			<div class="desktop-search">
 				<AgenticSearch />
 			</div>
-			<a href="/hardware" class="btn-primary nav-cta">Size Your Hardware</a>
+			<a href={ctaHref} class="btn-primary nav-cta">{ctaLabel}</a>
 			<button
 				type="button"
 				class="menu-toggle"
@@ -76,8 +79,8 @@
 						{#if item.external}<span class="ext-arrow" aria-hidden="true">↗</span>{/if}
 					</a>
 				{/each}
-				<a href="/hardware" class="btn-primary mobile-cta" onclick={closeMenu}>
-					Size Your Hardware
+				<a href={ctaHref} class="btn-primary mobile-cta" onclick={closeMenu}>
+					{ctaLabel}
 				</a>
 			</div>
 		</nav>

@@ -144,13 +144,13 @@ function _page($$renderer, $$props) {
     }
     $$renderer2.push(`<!--]--></div> <nav class="doc-pager svelte-11o795e" aria-label="Documentation pagination"><div>`);
     if (data.prev) {
-      $$renderer2.push(`<!--[0--><a${attr("href", `/docs/${stringify(data.prev.slug)}`)} class="pager-link svelte-11o795e"><span class="pager-dir mono svelte-11o795e">← Previous</span> <span class="pager-title svelte-11o795e">${escape_html(data.prev.shortTitle)}</span></a>`);
+      $$renderer2.push(`<!--[0--><a${attr("href", data.prev.href)} class="pager-link svelte-11o795e"><span class="pager-dir mono svelte-11o795e">← Previous</span> <span class="pager-title svelte-11o795e">${escape_html(data.prev.shortTitle)}</span></a>`);
     } else {
       $$renderer2.push("<!--[-1-->");
     }
     $$renderer2.push(`<!--]--></div> <div class="pager-right svelte-11o795e">`);
     if (data.next) {
-      $$renderer2.push(`<!--[0--><a${attr("href", `/docs/${stringify(data.next.slug)}`)} class="pager-link svelte-11o795e"><span class="pager-dir mono svelte-11o795e">Next →</span> <span class="pager-title svelte-11o795e">${escape_html(data.next.shortTitle)}</span></a>`);
+      $$renderer2.push(`<!--[0--><a${attr("href", data.next.href)} class="pager-link svelte-11o795e"><span class="pager-dir mono svelte-11o795e">Next →</span> <span class="pager-title svelte-11o795e">${escape_html(data.next.shortTitle)}</span></a>`);
     } else {
       $$renderer2.push("<!--[-1-->");
     }

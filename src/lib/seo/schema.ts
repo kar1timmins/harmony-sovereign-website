@@ -96,7 +96,7 @@ export function buildPageSchemaGraph(opts: PageSchemaOptions): Array<Record<stri
 			softwareVersion: HARMONY_RELEASE_VERSION.replace(/^v/, ''),
 			license: SITE_CONFIG.licenseAgplUrl,
 			url: `${SITE_CONFIG.origin}/`,
-			installUrl: `${SITE_CONFIG.origin}/#download-harmony`,
+			installUrl: `${SITE_CONFIG.origin}/#download`,
 			downloadUrl: [HARMONY_RELEASES_LATEST_URL, ...PREBUILT_DOWNLOAD_URLS, HARMONY_SHA256SUMS_URL],
 			softwareRequirements:
 				'Prebuilt binaries require no Rust toolchain. Windows x64 works on CPU out of the box or with NVIDIA CUDA 12.6 drivers. macOS/Linux binaries run via chmod +x harmony && ./harmony.',

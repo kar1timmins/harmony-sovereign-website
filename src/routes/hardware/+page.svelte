@@ -76,10 +76,19 @@
 
 		<HardwarePoolSimulator {initialState} embedded={true} />
 
-		<nav class="related-links" aria-label="Next setup steps">
-			<a href="/docs/hardware-sizing" class="btn-secondary">← Hardware Sizing &amp; Memory Math</a>
-			<a href="/configuration" class="btn-secondary">CLI Presets &amp; Config →</a>
-			<a href="/quickstart" class="btn-primary cta-signal">Install &amp; Launch Quickstart →</a>
+		<nav class="doc-pager" aria-label="Documentation pagination">
+			<div>
+				<a href="/docs/hardware-sizing" class="pager-link">
+					<span class="pager-dir mono">← Previous</span>
+					<span class="pager-title">Hardware Sizing</span>
+				</a>
+			</div>
+			<div class="pager-right">
+				<a href="/docs/quic-security" class="pager-link">
+					<span class="pager-dir mono">Next →</span>
+					<span class="pager-title">QUIC &amp; Security</span>
+				</a>
+			</div>
 		</nav>
 	</article>
 </DocsShell>
@@ -93,15 +102,16 @@
 	.back-link:hover { color: var(--ink-primary); }
 	.page-header h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); margin-bottom: 10px; }
 	.page-lead { font-size: 1.03rem; color: var(--ink-muted); max-width: 72ch; }
-	.related-links { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 28px; margin-top: 32px; border-top: 1px solid var(--hairline); }
-	.cta-signal {
-		background-color: var(--accent-signal);
-		border-color: var(--accent-signal);
-		color: #ffffff;
-	}
-	.cta-signal:hover {
-		background-color: var(--accent-signal-hover);
-		border-color: var(--accent-signal-hover);
+	.doc-pager { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+	.pager-right { text-align: right; }
+	.pager-link { min-height: 44px; display: inline-flex; flex-direction: column; gap: 3px; padding: 10px 14px; border: 1px solid var(--hairline-strong); background-color: var(--bg-surface); transition: border-color 120ms ease, background-color 120ms ease; }
+	.pager-link:hover { border-color: var(--ink-primary); background-color: var(--bg-well); }
+	.pager-dir { font-size: 0.76rem; color: var(--ink-subtle); }
+	.pager-title { font-family: var(--font-display); font-weight: 600; font-size: 0.96rem; }
+	@media (max-width: 540px) {
+		.doc-pager { flex-direction: column; }
+		.pager-right { text-align: left; }
+		.pager-link { width: 100%; }
 	}
 </style>
 

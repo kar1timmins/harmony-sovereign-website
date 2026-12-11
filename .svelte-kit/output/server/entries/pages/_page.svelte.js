@@ -298,7 +298,7 @@ function _page($$renderer, $$props) {
     const sectionLinks = [
       { id: "platform-overview", label: "Platform Overview" },
       { id: "how-it-works", label: "How It Works" },
-      { id: "download-harmony", label: "Download" },
+      { id: "download", label: "Download" },
       { id: "cli-wizard", label: "CLI Wizard" },
       { id: "pool-simulator", label: "Hardware Pooler" },
       { id: "ecosystem", label: "SDKs & MCP" },
@@ -337,9 +337,9 @@ function _page($$renderer, $$props) {
     SitelinkFeatureGrid($$renderer2);
     $$renderer2.push(`<!----> `);
     HowItWorksTransition($$renderer2);
-    $$renderer2.push(`<!----> `);
+    $$renderer2.push(`<!----> <section id="download" class="scroll-mt-24 svelte-1uha8ag"><div id="download-harmony" aria-hidden="true"></div> `);
     InteractiveCliWizard($$renderer2, {});
-    $$renderer2.push(`<!----> `);
+    $$renderer2.push(`<!----></section> `);
     HardwarePreview($$renderer2);
     $$renderer2.push(`<!----> `);
     AgenticWorkloadsSection($$renderer2, {});

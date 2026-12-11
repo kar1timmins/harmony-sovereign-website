@@ -68,7 +68,7 @@
   const sectionLinks = [
     { id: "platform-overview", label: "Platform Overview" },
     { id: "how-it-works", label: "How It Works" },
-    { id: "download-harmony", label: "Download" },
+    { id: "download", label: "Download" },
     { id: "cli-wizard", label: "CLI Wizard" },
     { id: "pool-simulator", label: "Hardware Pooler" },
     { id: "ecosystem", label: "SDKs & MCP" },
@@ -111,7 +111,10 @@
 
   <SitelinkFeatureGrid />
   <HowItWorksTransition />
-  <InteractiveCliWizard />
+  <section id="download" class="scroll-mt-24">
+    <div id="download-harmony" aria-hidden="true"></div>
+    <InteractiveCliWizard />
+  </section>
   <HardwarePreview />
   <AgenticWorkloadsSection />
   <EcosystemLinks />
@@ -147,5 +150,9 @@
 
   .rail-link:hover {
     color: var(--ink-primary);
+  }
+
+  .scroll-mt-24 {
+    scroll-margin-top: calc(var(--nav-height) + 24px);
   }
 </style>

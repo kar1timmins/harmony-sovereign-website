@@ -1,4 +1,4 @@
-import { b as attr_class, a as attr, e as escape_html, c as ensure_array_like, f as stringify } from "./root.js";
+import { b as attr_class, a as attr, e as escape_html, c as ensure_array_like, d as derived, f as stringify } from "./root.js";
 import { p as page } from "./index.js";
 import { N as NAV_LINKS, S as SITE_CONFIG } from "./siteConfig.js";
 import "@sveltejs/kit/internal";
@@ -21,6 +21,9 @@ function AgenticSearch($$renderer, $$props) {
 function Navbar($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {
     let menuOpen = false;
+    let onHomePage = derived(() => page.url.pathname === "/");
+    let ctaHref = derived(() => onHomePage() ? "/hardware" : "/#download");
+    let ctaLabel = derived(() => onHomePage() ? "Size Your Hardware" : "Download Harmony");
     $$renderer2.push(`<header class="site-header svelte-rfuq4y"><div class="container nav-inner svelte-rfuq4y"><a href="/" class="brand svelte-rfuq4y"${attr("aria-label", `${stringify(SITE_CONFIG.name)} Home`)}><img src="/icon-512.png" class="brand-mark svelte-rfuq4y" width="24" height="24" alt="" aria-hidden="true" decoding="async"/> <span class="brand-name">${escape_html(SITE_CONFIG.name)}</span></a> <nav class="desktop-nav svelte-rfuq4y" aria-label="Primary"><!--[-->`);
     const each_array = ensure_array_like(NAV_LINKS);
     for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
@@ -35,7 +38,7 @@ function Navbar($$renderer, $$props) {
     }
     $$renderer2.push(`<!--]--></nav> <div class="nav-actions svelte-rfuq4y"><div class="desktop-search svelte-rfuq4y">`);
     AgenticSearch($$renderer2, {});
-    $$renderer2.push(`<!----></div> <a href="/hardware" class="btn-primary nav-cta svelte-rfuq4y">Size Your Hardware</a> <button type="button" class="menu-toggle svelte-rfuq4y"${attr("aria-expanded", menuOpen)} aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">${escape_html("Menu")}</button></div></div> `);
+    $$renderer2.push(`<!----></div> <a${attr("href", ctaHref())} class="btn-primary nav-cta svelte-rfuq4y">${escape_html(ctaLabel())}</a> <button type="button" class="menu-toggle svelte-rfuq4y"${attr("aria-expanded", menuOpen)} aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">${escape_html("Menu")}</button></div></div> `);
     {
       $$renderer2.push("<!--[-1-->");
     }

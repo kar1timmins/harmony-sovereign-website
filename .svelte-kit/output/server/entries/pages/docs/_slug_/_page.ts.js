@@ -10,8 +10,20 @@ function load({ params }) {
     throw error(404, `Documentation page not found: ${params.slug}`);
   }
   const index = DOC_PAGES.findIndex((d) => d.slug === params.slug);
-  const prev = index > 0 ? DOC_PAGES[index - 1] : null;
-  const next = index < DOC_PAGES.length - 1 ? DOC_PAGES[index + 1] : null;
+  let prev = index > 0 ? {
+    href: `/docs/${DOC_PAGES[index - 1].slug}`,
+    shortTitle: DOC_PAGES[index - 1].shortTitle
+  } : null;
+  let next = index < DOC_PAGES.length - 1 ? {
+    href: `/docs/${DOC_PAGES[index + 1].slug}`,
+    shortTitle: DOC_PAGES[index + 1].shortTitle
+  } : null;
+  if (params.slug === "hardware-sizing") {
+    next = { href: "/hardware", shortTitle: "Hardware Planner" };
+  }
+  if (params.slug === "quic-security") {
+    prev = { href: "/hardware", shortTitle: "Hardware Planner" };
+  }
   return {
     doc,
     prev,

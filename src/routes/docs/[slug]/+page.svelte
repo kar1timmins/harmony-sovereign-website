@@ -160,7 +160,7 @@
 	<nav class="doc-pager" aria-label="Documentation pagination">
 		<div>
 			{#if data.prev}
-				<a href="/docs/{data.prev.slug}" class="pager-link">
+				<a href={data.prev.href} class="pager-link">
 					<span class="pager-dir mono">← Previous</span>
 					<span class="pager-title">{data.prev.shortTitle}</span>
 				</a>
@@ -168,7 +168,7 @@
 		</div>
 		<div class="pager-right">
 			{#if data.next}
-				<a href="/docs/{data.next.slug}" class="pager-link">
+				<a href={data.next.href} class="pager-link">
 					<span class="pager-dir mono">Next →</span>
 					<span class="pager-title">{data.next.shortTitle}</span>
 				</a>
