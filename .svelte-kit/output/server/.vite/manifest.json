@@ -39,6 +39,24 @@
       "_app/immutable/assets/CodeCopyBlock.CbyzFRfN.css"
     ]
   },
+  "_DocsShell.92cDTh0Q.css": {
+    "file": "_app/immutable/assets/DocsShell.92cDTh0Q.css",
+    "src": "_DocsShell.92cDTh0Q.css"
+  },
+  "_DocsShell.js": {
+    "file": "chunks/DocsShell.js",
+    "name": "DocsShell",
+    "imports": [
+      "_root.js",
+      "_index.js",
+      "_Footer.js",
+      "_docsContent.js",
+      "_siteConfig.js"
+    ],
+    "css": [
+      "_app/immutable/assets/DocsShell.92cDTh0Q.css"
+    ]
+  },
   "_EcosystemLinks.BOP89JT8.css": {
     "file": "_app/immutable/assets/EcosystemLinks.BOP89JT8.css",
     "src": "_EcosystemLinks.BOP89JT8.css"
@@ -87,22 +105,6 @@
       "_app/immutable/assets/Footer._Rx7kZnM.css"
     ]
   },
-  "_HardwarePoolSimulator.CnrBF5Ra.css": {
-    "file": "_app/immutable/assets/HardwarePoolSimulator.CnrBF5Ra.css",
-    "src": "_HardwarePoolSimulator.CnrBF5Ra.css"
-  },
-  "_HardwarePoolSimulator.js": {
-    "file": "chunks/HardwarePoolSimulator.js",
-    "name": "HardwarePoolSimulator",
-    "imports": [
-      "_root.js",
-      "_CodeCopyBlock.js",
-      "_modelCatalog.js"
-    ],
-    "css": [
-      "_app/immutable/assets/HardwarePoolSimulator.CnrBF5Ra.css"
-    ]
-  },
   "_InteractiveCliWizard.C2OosA3k.css": {
     "file": "_app/immutable/assets/InteractiveCliWizard.C2OosA3k.css",
     "src": "_InteractiveCliWizard.C2OosA3k.css"
@@ -144,6 +146,10 @@
     "file": "chunks/exports.js",
     "name": "exports"
   },
+  "_hardware-planner.js": {
+    "file": "chunks/hardware-planner.js",
+    "name": "hardware-planner"
+  },
   "_index.js": {
     "file": "chunks/index.js",
     "name": "index",
@@ -160,10 +166,6 @@
       "_root.js",
       "_server.js"
     ]
-  },
-  "_modelCatalog.js": {
-    "file": "chunks/modelCatalog.js",
-    "name": "modelCatalog"
   },
   "_root.js": {
     "file": "chunks/root.js",
@@ -267,12 +269,12 @@
       "_siteConfig.js",
       "_AgenticWorkloadsSection.js",
       "_InteractiveCliWizard.js",
-      "_HardwarePoolSimulator.js",
+      "_hardware-planner.js",
       "_EcosystemLinks.js",
       "_schema.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.D_tcc7dH.css"
+      "_app/immutable/assets/_page.Dthduksn.css"
     ]
   },
   "src/routes/architecture/+page.svelte": {
@@ -299,13 +301,12 @@
     "imports": [
       "_Footer.js",
       "_schema.js",
-      "_HardwarePoolSimulator.js",
       "_SpecTable.js",
       "_CodeCopyBlock.js",
       "_siteConfig.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.Cm9Btip9.css"
+      "_app/immutable/assets/_page.vAZavLb4.css"
     ]
   },
   "src/routes/docs/+layout.svelte": {
@@ -314,14 +315,7 @@
     "src": "src/routes/docs/+layout.svelte",
     "isEntry": true,
     "imports": [
-      "_root.js",
-      "_index.js",
-      "_Footer.js",
-      "_docsContent.js",
-      "_siteConfig.js"
-    ],
-    "css": [
-      "_app/immutable/assets/_layout.ig3LYy_4.css"
+      "_DocsShell.js"
     ]
   },
   "src/routes/docs/+page.svelte": {
@@ -373,6 +367,23 @@
       "_docsContent.js"
     ]
   },
+  "src/routes/hardware/+page.svelte": {
+    "file": "entries/pages/hardware/_page.svelte.js",
+    "name": "entries/pages/hardware/_page.svelte",
+    "src": "src/routes/hardware/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_DocsShell.js",
+      "_schema.js",
+      "_root.js",
+      "_CodeCopyBlock.js",
+      "_hardware-planner.js",
+      "_siteConfig.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.BySDIiEp.css"
+    ]
+  },
   "src/routes/quickstart/+page.svelte": {
     "file": "entries/pages/quickstart/_page.svelte.js",
     "name": "entries/pages/quickstart/_page.svelte",
@@ -414,7 +425,7 @@
     "isEntry": true,
     "imports": [
       "_docsContent.js",
-      "_modelCatalog.js",
+      "_hardware-planner.js",
       "_siteConfig.js",
       "_search.js"
     ]

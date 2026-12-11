@@ -18,7 +18,8 @@ export const nodes = [
 	() => import('./nodes/6'),
 	() => import('./nodes/7'),
 	() => import('./nodes/8'),
-	() => import('./nodes/9')
+	() => import('./nodes/9'),
+	() => import('./nodes/10')
 ];
 
 export const server_loads = [];
@@ -29,8 +30,9 @@ export const dictionary = {
 		"/configuration": [5],
 		"/docs": [6,[2]],
 		"/docs/[slug]": [7,[2]],
-		"/quickstart": [8],
-		"/sdks": [9]
+		"/hardware": [8],
+		"/quickstart": [9],
+		"/sdks": [10]
 	};
 
 export const hooks = {

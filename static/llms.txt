@@ -36,6 +36,7 @@ Harmony turns heterogeneous local machines into one OpenAI-compatible inference 
 - [Developer Docs Index](https://harmonysovereign.com/docs): Overview of CLI reference, deployment, hardware sizing, QUIC security, MCP v2, and HTTP endpoints.
 - [SDKs, MCP v2 & HTTP API](https://harmonysovereign.com/sdks): `@harmony-sovereign/sdk`, `harmony-sovereign`, `@harmony-sovereign/mcp-server`, and OpenAI-compatible gateway endpoints.
 - [Configuration, Hardware Sizing & Deploy](https://harmonysovereign.com/configuration): `~/.harmony/config.toml` presets, OS RAM / VRAM reserves, Docker Compose, and Kubernetes manifests.
+- [Full Capacity & Replica Planner](https://harmonysovereign.com/hardware): Interactive Preset, Quick Fleet, and Mixed-Node shard, replica, memory, and storage planner.
 - [Quickstart: Interactive CLI Wizard & Binary Setup](https://harmonysovereign.com/docs/quickstart): Zero-flag wizard, `~/.harmony/config.toml` reload, `swarm://` pairing, subcommands, and Cargo Metal/CUDA builds.
 - [Docker & Docker Compose Deployment](https://harmonysovereign.com/docs/docker): Multi-container local cluster stacks (`docker-compose.yml` & `docker-compose.sim.yml`), standalone CPU/CUDA containers, and GPU Compose overrides.
 - [Kubernetes Cluster Deployment](https://harmonysovereign.com/docs/kubernetes): Gateway Deployment, Worker StatefulSet, headless DNS seed (`--dns-seed`), WSL2 hostPath setup, and UDP buffer sysctl tuning.

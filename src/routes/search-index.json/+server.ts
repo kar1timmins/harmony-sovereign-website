@@ -31,24 +31,25 @@ export const GET: RequestHandler = () => {
 				'Zero-CA mutual TLS 1.3 over QUIC UDP 7777, CandleSliceBackend pure-Rust layer slicing, 40-byte ASWT wire framing (f16/int8), TurboQuant KV compression, RAGRoute 64-bit LSH and 2048-bit Bloom filters, OpenAI gateway on 127.0.0.1:8787, MCP v2 server.'
 		},
 		{
-			id: 'home-pool-simulator',
-			title: 'Hardware Pool Simulator & Model Blueprint Calculator',
-			url: '/#pool-simulator',
+			id: 'hardware-planner',
+			title: 'Full Capacity & Replica Planner (/hardware)',
+			url: '/hardware',
 			category: 'overview',
 			summary:
-				'Calculate combined RAM and VRAM budgets across heterogeneous machines to size Qwen 2.5 (1.5B–32B), Foundation-Sec 8B, Devstral 24B, and Llama 3.3 70B pipelines.',
+				'Full-featured cluster sizing planner supporting Preset Clusters, Quick Fleets, Mixed Nodes (+ Add Node), per-node layer shard breakdowns, storage budgets, and launch commands.',
 			keywords: [
-				'hardware pooler',
-				'calculator',
+				'hardware planner',
+				'capacity calculator',
 				'ram',
 				'vram',
+				'storage',
+				'shards',
 				'replicas',
 				'qwen2.5',
 				'llama 3.3 70b',
 				'balanced',
 				'light',
-				'dedicated',
-				'maximum'
+				'dedicated'
 			],
 			content:
 				'Compute pipeline_mem_gb = weight_gb * 1.20 across laptops, mini-PCs, Macs, and desktop GPUs while reserving 2048 MB OS RAM and 350 MB display VRAM.'

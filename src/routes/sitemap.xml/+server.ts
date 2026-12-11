@@ -30,6 +30,12 @@ export const GET: RequestHandler = () => {
 			changefreq: 'weekly',
 			priority: '1.0'
 		},
+		{
+			loc: `${SITE_CONFIG.origin}/hardware`,
+			lastmod,
+			changefreq: 'weekly',
+			priority: '0.9'
+		},
 		...TOP_LEVEL_ROUTES.map((route) => ({
 			loc: `${SITE_CONFIG.origin}${route.href}`,
 			lastmod,

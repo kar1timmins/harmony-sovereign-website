@@ -35,7 +35,7 @@ function Navbar($$renderer, $$props) {
     }
     $$renderer2.push(`<!--]--></nav> <div class="nav-actions svelte-rfuq4y"><div class="desktop-search svelte-rfuq4y">`);
     AgenticSearch($$renderer2, {});
-    $$renderer2.push(`<!----></div> <a href="/#pool-simulator" class="btn-primary nav-cta svelte-rfuq4y">Size Your Hardware</a> <button type="button" class="menu-toggle svelte-rfuq4y"${attr("aria-expanded", menuOpen)} aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">${escape_html("Menu")}</button></div></div> `);
+    $$renderer2.push(`<!----></div> <a href="/hardware" class="btn-primary nav-cta svelte-rfuq4y">Size Your Hardware</a> <button type="button" class="menu-toggle svelte-rfuq4y"${attr("aria-expanded", menuOpen)} aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">${escape_html("Menu")}</button></div></div> `);
     {
       $$renderer2.push("<!--[-1-->");
     }

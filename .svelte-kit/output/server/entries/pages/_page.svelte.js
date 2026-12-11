@@ -4,7 +4,7 @@ import { C as CodeCopyBlock } from "../../chunks/CodeCopyBlock.js";
 import { T as TOP_LEVEL_ROUTES, S as SITE_CONFIG } from "../../chunks/siteConfig.js";
 import { H as HowItWorksTransition, A as AgenticWorkloadsSection } from "../../chunks/AgenticWorkloadsSection.js";
 import { I as InteractiveCliWizard } from "../../chunks/InteractiveCliWizard.js";
-import { H as HardwarePoolSimulator } from "../../chunks/HardwarePoolSimulator.js";
+import { H as HARDWARE_DEVICES, D as DEFAULT_DEVICE_STORAGE_GB, c as computeNodeBudgetDetails, r as rankClusterModels, s as serializePlannerQuery, b as buildPlannedNodesFromSpecs } from "../../chunks/hardware-planner.js";
 import { E as EcosystemLinks } from "../../chunks/EcosystemLinks.js";
 import { b as buildPageSchemaGraph, S as SeoHead } from "../../chunks/schema.js";
 function HomeSwarmCanvas($$renderer) {
@@ -68,6 +68,134 @@ function SitelinkFeatureGrid($$renderer) {
     $$renderer.push(`<article class="route-card svelte-11q3o3v"><span class="route-label mono svelte-11q3o3v">${escape_html(route.href)}</span> <h3 class="svelte-11q3o3v">${escape_html(route.title)}</h3> <p class="svelte-11q3o3v">${escape_html(route.summary)}</p> <a${attr("href", route.href)} class="route-link svelte-11q3o3v">${escape_html(route.anchorText)} →</a></article>`);
   }
   $$renderer.push(`<!--]--></div></div></section>`);
+}
+function HardwarePreview($$renderer, $$props) {
+  $$renderer.component(($$renderer2) => {
+    const PREVIEW_PRESETS = [
+      {
+        id: "work-laptop",
+        name: "Work Laptop",
+        meta: "16 GB RAM · CPU · 512 GB",
+        nodeCount: 1,
+        nodes: [HARDWARE_DEVICES[0]],
+        defaultSelected: true
+      },
+      {
+        id: "office-minipc",
+        name: "Office Mini-PC",
+        meta: "16 GB RAM · CPU · 512 GB",
+        nodeCount: 1,
+        nodes: [HARDWARE_DEVICES[1]],
+        defaultSelected: true
+      },
+      {
+        id: "edge-fleet-3x8",
+        name: "3× 8GB Edge Fleet",
+        meta: "3 nodes × 8 GB RAM · 500 GB",
+        nodeCount: 3,
+        nodes: [1, 2, 3].map((i) => ({
+          id: `edge-${i}`,
+          name: `Edge Node ${i}`,
+          totalRamGb: 8,
+          vramGb: 0,
+          storageGb: DEFAULT_DEVICE_STORAGE_GB,
+          unifiedMemory: false
+        })),
+        defaultSelected: false
+      },
+      {
+        id: "desktop-gpu",
+        name: "Desktop Workstation",
+        meta: "32 GB RAM · 12 GB GPU · 1 TB",
+        nodeCount: 1,
+        nodes: [HARDWARE_DEVICES[2]],
+        defaultSelected: true
+      }
+    ];
+    let mode = "preset";
+    let selectedPresetIds = PREVIEW_PRESETS.filter((p) => p.defaultSelected).map((p) => p.id);
+    let workload = "all-rounder";
+    function presetBudgetGb(opt) {
+      const total = opt.nodes.reduce((sum, n) => sum + computeNodeBudgetDetails(n, "balanced").totalBudgetGb, 0);
+      return Math.round(total * 10) / 10;
+    }
+    let activeSpecs = derived(() => {
+      {
+        return PREVIEW_PRESETS.filter((p) => selectedPresetIds.includes(p.id)).flatMap((p) => p.nodes);
+      }
+    });
+    let plannedNodes = derived(() => buildPlannedNodesFromSpecs(activeSpecs(), "balanced"));
+    let totalNodes = derived(() => plannedNodes().length);
+    let clusterPoolGb = derived(() => Math.round(plannedNodes().reduce((sum, n) => sum + n.budgetGb, 0) * 10) / 10);
+    let rankedModels = derived(() => rankClusterModels(plannedNodes(), workload));
+    let fittingModels = derived(() => rankedModels().filter((item) => item.fitsCluster));
+    let bestMatch = derived(() => fittingModels()[0] ?? null);
+    let alsoUnlocked = derived(() => fittingModels().slice(1, 4));
+    let fullPlannerHref = derived(() => {
+      if (selectedPresetIds.length === 1 && selectedPresetIds[0] === "edge-fleet-3x8") {
+        return `/hardware${serializePlannerQuery({
+          mode: "custom",
+          devices: 3,
+          ramGb: 8,
+          vramGb: 0,
+          storageGb: DEFAULT_DEVICE_STORAGE_GB,
+          preset: "balanced",
+          workload
+        })}`;
+      }
+      return `/hardware${serializePlannerQuery({
+        mode: "preset",
+        selectedPresetIds,
+        preset: "balanced",
+        workload
+      })}`;
+    });
+    const workloadOptions = [
+      { id: "all-rounder", label: "All-Rounder" },
+      { id: "coding", label: "Coding" },
+      { id: "general", label: "General & RAG" }
+    ];
+    $$renderer2.push(`<section id="pool-simulator" class="section-block svelte-9gotkc" aria-labelledby="sim-heading"><div id="hardware-planner" class="sr-anchor svelte-9gotkc" aria-hidden="true"></div> <div class="container"><div class="section-header svelte-9gotkc"><h2 id="sim-heading" class="svelte-9gotkc">See what your existing hardware can run together</h2> <p class="section-lead svelte-9gotkc">Check how much model capacity your laptops, mini-PCs, or GPUs unlock on your local network
+				with safe OS memory headroom reserved automatically.</p></div> <div class="preview-grid svelte-9gotkc"><div class="control-card svelte-9gotkc"><div class="card-head svelte-9gotkc"><h3 class="control-title svelte-9gotkc">1. Hardware Pool</h3> <div class="mode-tabs svelte-9gotkc" role="tablist" aria-label="Hardware preview input mode"><button type="button" role="tab"${attr("aria-selected", mode === "preset")}${attr_class("mode-tab svelte-9gotkc", void 0, { "active": mode === "preset" })}>Presets</button> <button type="button" role="tab"${attr("aria-selected", mode === "custom")}${attr_class("mode-tab svelte-9gotkc", void 0, { "active": mode === "custom" })}>Quick Custom</button></div></div> `);
+    {
+      $$renderer2.push(`<!--[0--><div class="preset-list svelte-9gotkc"><!--[-->`);
+      const each_array = ensure_array_like(PREVIEW_PRESETS);
+      for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+        let opt = each_array[$$index];
+        const checked = selectedPresetIds.includes(opt.id);
+        $$renderer2.push(`<label${attr_class("preset-row svelte-9gotkc", void 0, { "selected": checked })}><input type="checkbox"${attr("checked", checked, true)} class="svelte-9gotkc"/> <span class="preset-info svelte-9gotkc"><span class="preset-name svelte-9gotkc">${escape_html(opt.name)}</span> <span class="preset-meta svelte-9gotkc">${escape_html(opt.meta)}</span></span> <span class="preset-budget mono tabular svelte-9gotkc">+${escape_html(presetBudgetGb(opt).toFixed(1))} GB</span></label>`);
+      }
+      $$renderer2.push(`<!--]--></div>`);
+    }
+    $$renderer2.push(`<!--]--> <div class="workload-block svelte-9gotkc"><h3 class="control-title svelte-9gotkc">2. Primary Workload</h3> <div class="workload-bar svelte-9gotkc" role="group" aria-label="Primary workload"><!--[-->`);
+    const each_array_1 = ensure_array_like(workloadOptions);
+    for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+      let opt = each_array_1[$$index_1];
+      $$renderer2.push(`<button type="button"${attr_class("work-btn svelte-9gotkc", void 0, { "active": workload === opt.id })}>${escape_html(opt.label)}</button>`);
+    }
+    $$renderer2.push(`<!--]--></div></div></div> <div class="result-card svelte-9gotkc"><div class="metrics-bar svelte-9gotkc"><div class="metric-cell svelte-9gotkc"><span class="metric-label svelte-9gotkc">Nodes</span> <span class="metric-value tabular svelte-9gotkc">${escape_html(totalNodes())}</span></div> <div class="metric-cell svelte-9gotkc"><span class="metric-label svelte-9gotkc">Usable Compute Pool</span> <span class="metric-value tabular accent-safe svelte-9gotkc">${escape_html(clusterPoolGb().toFixed(1))} GB</span></div> <div class="metric-cell svelte-9gotkc"><span class="metric-label svelte-9gotkc">Models Unlocked</span> <span class="metric-value tabular svelte-9gotkc">${escape_html(fittingModels().length)} / ${escape_html(rankedModels().length)}</span></div></div> `);
+    if (totalNodes() === 0) {
+      $$renderer2.push(`<!--[0--><div class="empty-verdict svelte-9gotkc">Select at least one preset or switch to Quick Custom to calculate your best Harmony model.</div>`);
+    } else if (bestMatch()) {
+      $$renderer2.push(`<!--[1--><div class="best-model-box svelte-9gotkc"><div class="best-top svelte-9gotkc"><span class="best-eyebrow mono svelte-9gotkc">RECOMMENDED BEST MODEL</span> <div class="best-badges mono svelte-9gotkc"><span class="param-badge svelte-9gotkc">${escape_html(bestMatch().model.paramLabel)}</span> <span class="meta-badge svelte-9gotkc">${escape_html(bestMatch().model.totalLayers)}L · ${escape_html(bestMatch().model.spdxLicense)}</span></div></div> <h3 class="best-title svelte-9gotkc">${escape_html(bestMatch().model.displayName)}</h3> <p class="best-desc svelte-9gotkc">${escape_html(bestMatch().model.summary)}</p> <div class="verdict-bar svelte-9gotkc"><span class="verdict-label mono svelte-9gotkc">SHARD / REPLICA VERDICT</span> <strong class="verdict-value svelte-9gotkc">${escape_html(bestMatch().topologySummary)}</strong></div></div> `);
+      if (alsoUnlocked().length > 0) {
+        $$renderer2.push(`<!--[0--><div class="also-box svelte-9gotkc"><span class="also-label mono svelte-9gotkc">ALSO UNLOCKED</span> <div class="also-pills svelte-9gotkc"><!--[-->`);
+        const each_array_2 = ensure_array_like(alsoUnlocked());
+        for (let $$index_2 = 0, $$length = each_array_2.length; $$index_2 < $$length; $$index_2++) {
+          let item = each_array_2[$$index_2];
+          $$renderer2.push(`<div class="also-pill svelte-9gotkc"><span class="also-name svelte-9gotkc">${escape_html(item.model.displayName)}</span> <span class="also-tag mono svelte-9gotkc">${escape_html(item.shortLayoutLabel)}</span></div>`);
+        }
+        $$renderer2.push(`<!--]--></div></div>`);
+      } else {
+        $$renderer2.push("<!--[-1-->");
+      }
+      $$renderer2.push(`<!--]-->`);
+    } else {
+      $$renderer2.push(`<!--[-1--><div class="empty-verdict svelte-9gotkc">Current pool (${escape_html(clusterPoolGb().toFixed(1))} GB usable) is below the smallest 1.5B pipeline
+						(1.3 GB). Add RAM or switch to Dedicated mode in the full planner.</div>`);
+    }
+    $$renderer2.push(`<!--]--> <div class="cta-row svelte-9gotkc"><a${attr("href", fullPlannerHref())} class="btn-primary full-planner-btn svelte-9gotkc">Open Full Capacity &amp; Replica Planner →</a></div></div></div></div></section>`);
+  });
 }
 function EditionsCompare($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {
@@ -212,7 +340,7 @@ function _page($$renderer, $$props) {
     $$renderer2.push(`<!----> `);
     InteractiveCliWizard($$renderer2, {});
     $$renderer2.push(`<!----> `);
-    HardwarePoolSimulator($$renderer2);
+    HardwarePreview($$renderer2);
     $$renderer2.push(`<!----> `);
     AgenticWorkloadsSection($$renderer2, {});
     $$renderer2.push(`<!----> `);

@@ -4,7 +4,7 @@
   import SitelinkFeatureGrid from "$lib/components/SitelinkFeatureGrid.svelte";
   import HowItWorksTransition from "$lib/components/HowItWorksTransition.svelte";
   import InteractiveCliWizard from "$lib/components/InteractiveCliWizard.svelte";
-  import HardwarePoolSimulator from "$lib/components/HardwarePoolSimulator.svelte";
+  import HardwarePreview from "$lib/components/HardwarePreview.svelte";
   import EcosystemLinks from "$lib/components/EcosystemLinks.svelte";
   import AgenticWorkloadsSection from "$lib/components/AgenticWorkloadsSection.svelte";
   import EditionsCompare from "$lib/components/EditionsCompare.svelte";
@@ -112,7 +112,7 @@
   <SitelinkFeatureGrid />
   <HowItWorksTransition />
   <InteractiveCliWizard />
-  <HardwarePoolSimulator />
+  <HardwarePreview />
   <AgenticWorkloadsSection />
   <EcosystemLinks />
   <EditionsCompare />

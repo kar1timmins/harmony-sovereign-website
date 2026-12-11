@@ -184,6 +184,7 @@ kubectl port-forward svc/harmony-gateway 8000:80
 - **Office & Enterprise:** `COMMERCIAL.md` — commercial exemption for corporate, office, and proprietary production deployments without network-copyleft source disclosure, plus SSO/OIDC/SAML, PKCS#11/HSM keys, FinOps export, and SLAs.
 - **Documentation & Discovery Links:**
   - Website: https://harmonysovereign.com/
+  - Hardware Planner: https://harmonysovereign.com/hardware
   - Docs: https://harmonysovereign.com/docs
   - Sitemap: https://harmonysovereign.com/sitemap.xml
   - Search Index: https://harmonysovereign.com/search-index.json

@@ -18,6 +18,9 @@
 		"src/routes/docs/[slug]/+page.ts",
 		"src/routes/+layout.ts"
 	],
+	"/hardware": [
+		"src/routes/+layout.ts"
+	],
 	"/quickstart": [
 		"src/routes/+layout.ts"
 	],

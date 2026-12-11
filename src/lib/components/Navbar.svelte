@@ -44,7 +44,7 @@
 			<div class="desktop-search">
 				<AgenticSearch />
 			</div>
-			<a href="/#pool-simulator" class="btn-primary nav-cta">Size Your Hardware</a>
+			<a href="/hardware" class="btn-primary nav-cta">Size Your Hardware</a>
 			<button
 				type="button"
 				class="menu-toggle"
@@ -76,7 +76,7 @@
 						{#if item.external}<span class="ext-arrow" aria-hidden="true">↗</span>{/if}
 					</a>
 				{/each}
-				<a href="/#pool-simulator" class="btn-primary mobile-cta" onclick={closeMenu}>
+				<a href="/hardware" class="btn-primary mobile-cta" onclick={closeMenu}>
 					Size Your Hardware
 				</a>
 			</div>
