@@ -46,6 +46,6 @@ declare module "$app/types" {
 		};
 		Pathname(): "/" | "/architecture" | "/configuration" | "/docs" | `/docs/${string}` & {} | `/docs/${string}/` & {} | "/quickstart" | "/sdks" | "/search-index.json" | "/sitemap.xml";
 		ResolvedPathname(): `${"" | `/${string}`}${ReturnType<AppTypes['Pathname']>}`;
-		Asset(): "/.nojekyll" | "/apple-touch-icon.png" | "/CNAME" | "/favicon.ico" | "/favicon.svg" | "/icon-512.png" | "/llms-full.txt" | "/llms.txt" | "/og-image.png" | "/og-image.svg" | "/robots.txt" | "/site.webmanifest" | string & {};
+		Asset(): "/.nojekyll" | "/apple-touch-icon.png" | "/CNAME" | "/favicon-32x32.png" | "/favicon.ico" | "/favicon.svg" | "/icon-192.png" | "/icon-512.png" | "/llms-full.txt" | "/llms.txt" | "/new_logo_harmony.jpeg" | "/og-image.png" | "/og-image.svg" | "/robots.txt" | "/site.webmanifest" | string & {};
 	}
 }
