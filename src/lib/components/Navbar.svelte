@@ -13,13 +13,15 @@
 <header class="site-header">
 	<div class="container nav-inner">
 		<a href="/" class="brand" aria-label="{SITE_CONFIG.name} Home">
-			<svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-				<rect width="32" height="32" rx="4" fill="#111315" />
-				<rect x="5" y="5" width="9" height="9" rx="1.5" stroke="#0F766E" stroke-width="2" />
-				<rect x="18" y="5" width="9" height="9" rx="1.5" stroke="#F7F6F2" stroke-width="2" />
-				<rect x="11.5" y="18" width="9" height="9" rx="1.5" stroke="#D94E1F" stroke-width="2" />
-				<path d="M14 9.5H18M9.5 14V18L11.5 20M22.5 14V18L20.5 20" stroke="#D8D4CC" stroke-width="1.5" />
-			</svg>
+			<img
+				src="/icon-512.png"
+				class="brand-mark"
+				width="24"
+				height="24"
+				alt=""
+				aria-hidden="true"
+				decoding="async"
+			/>
 			<span class="brand-name">{SITE_CONFIG.name}</span>
 		</a>
 
@@ -109,6 +111,11 @@
 		font-size: 1.05rem;
 		letter-spacing: -0.02em;
 		flex-shrink: 0;
+	}
+
+	.brand-mark {
+		display: block;
+		border-radius: 4px;
 	}
 
 	.desktop-nav {

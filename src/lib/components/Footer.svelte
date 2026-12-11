@@ -6,12 +6,15 @@
 	<div class="container footer-grid">
 		<div class="footer-brand-col">
 			<div class="footer-brand">
-				<svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-					<rect width="32" height="32" rx="4" fill="#111315" />
-					<rect x="5" y="5" width="9" height="9" rx="1.5" stroke="#0F766E" stroke-width="2" />
-					<rect x="18" y="5" width="9" height="9" rx="1.5" stroke="#F7F6F2" stroke-width="2" />
-					<rect x="11.5" y="18" width="9" height="9" rx="1.5" stroke="#D94E1F" stroke-width="2" />
-				</svg>
+				<img
+					src="/icon-512.png"
+					class="footer-brand-mark"
+					width="22"
+					height="22"
+					alt=""
+					aria-hidden="true"
+					decoding="async"
+				/>
 				<span>{SITE_CONFIG.name}</span>
 			</div>
 			<p class="footer-summary">
@@ -113,6 +116,11 @@
 		font-weight: 700;
 		font-size: 1.05rem;
 		margin-bottom: 12px;
+	}
+
+	.footer-brand-mark {
+		display: block;
+		border-radius: 4px;
 	}
 
 	.footer-summary {
