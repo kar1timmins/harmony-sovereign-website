@@ -3,7 +3,6 @@ import { N as Navbar, F as Footer } from "../../chunks/Footer.js";
 import { C as CodeCopyBlock } from "../../chunks/CodeCopyBlock.js";
 import { T as TOP_LEVEL_ROUTES, S as SITE_CONFIG } from "../../chunks/siteConfig.js";
 import { H as HowItWorksTransition, A as AgenticWorkloadsSection } from "../../chunks/AgenticWorkloadsSection.js";
-import { D as DownloadHeroBar } from "../../chunks/DownloadHeroBar.js";
 import { I as InteractiveCliWizard } from "../../chunks/InteractiveCliWizard.js";
 import { H as HardwarePoolSimulator } from "../../chunks/HardwarePoolSimulator.js";
 import { E as EcosystemLinks } from "../../chunks/EcosystemLinks.js";
@@ -210,8 +209,6 @@ function _page($$renderer, $$props) {
     SitelinkFeatureGrid($$renderer2);
     $$renderer2.push(`<!----> `);
     HowItWorksTransition($$renderer2);
-    $$renderer2.push(`<!----> `);
-    DownloadHeroBar($$renderer2, {});
     $$renderer2.push(`<!----> `);
     InteractiveCliWizard($$renderer2, {});
     $$renderer2.push(`<!----> `);

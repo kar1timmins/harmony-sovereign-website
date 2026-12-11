@@ -5,7 +5,7 @@
 		HARMONY_RELEASES_LATEST_URL,
 		HARMONY_SHA256SUMS_URL,
 		PLATFORM_DOWNLOADS,
-		detectVisitorPlatform,
+		detectVisitorPlatformContext,
 		getPlatformDownload,
 		type PlatformId
 	} from '$lib/downloads';
@@ -16,13 +16,20 @@
 
 	let { embedded = false }: Props = $props();
 
-	let selectedId = $state<PlatformId>('windows-x64');
+	let platformId = $state<PlatformId>('windows-x64');
 	let detectedId = $state<PlatformId | null>(null);
+	let mobileVisitor = $state(false);
+	let userOverrodePlatform = $state(false);
 	let showAllPlatforms = $state(false);
 	let copiedCmd = $state(false);
 	let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
-	let selected = $derived(getPlatformDownload(selectedId));
+	let selected = $derived(getPlatformDownload(platformId));
+	let selectedBadgeText = $derived(
+		detectedId
+			? `${userOverrodePlatform ? 'Selected' : 'Auto-detected'}: ${selected.shortLabel}`
+			: null
+	);
 	let supportsCudaToggle = $derived(
 		selected.osFamily === 'windows' ||
 			selected.id === 'linux-x64' ||
@@ -30,20 +37,28 @@
 	);
 
 	onMount(async () => {
-		const detected = await detectVisitorPlatform();
-		detectedId = detected;
-		selectedId = detected;
+		const detected = await detectVisitorPlatformContext();
+		detectedId = detected.platformId;
+		platformId = detected.platformId;
+		mobileVisitor = detected.isMobile;
+		showAllPlatforms = detected.isMobile;
+		userOverrodePlatform = false;
 	});
+
+	function setPlatform(nextId: PlatformId) {
+		platformId = nextId;
+		userOverrodePlatform = detectedId !== null && nextId !== detectedId;
+	}
 
 	function toggleCudaVariant() {
 		if (selected.id === 'windows-x64') {
-			selectedId = 'windows-x64-cuda';
+			setPlatform('windows-x64-cuda');
 		} else if (selected.id === 'windows-x64-cuda') {
-			selectedId = 'windows-x64';
+			setPlatform('windows-x64');
 		} else if (selected.id === 'linux-x64') {
-			selectedId = 'linux-x64-cuda';
+			setPlatform('linux-x64-cuda');
 		} else if (selected.id === 'linux-x64-cuda') {
-			selectedId = 'linux-x64';
+			setPlatform('linux-x64');
 		}
 	}
 
@@ -73,19 +88,25 @@
 				<div class="download-copy">
 					<div class="download-meta mono">
 						<span class="release-pill">STANDALONE BINARIES · {HARMONY_RELEASE_VERSION}</span>
-						{#if detectedId}
+						{#if selectedBadgeText}
 							<span class="detected-pill">
-								Auto-detected: {getPlatformDownload(detectedId).shortLabel}
+								{selectedBadgeText}
 							</span>
 						{/if}
 					</div>
 					<h2 id={embedded ? undefined : 'download-heading'}>
-						One-click binary download &amp; terminal install
+						Download &amp; launch in zero flags
 					</h2>
 					<p class="download-lead">
 						Prebuilt pure-Rust binaries from GitHub Releases—no Rust toolchain required on
 						Windows x64, Apple Silicon, or Linux.
 					</p>
+					{#if mobileVisitor}
+						<p class="mobile-helper-note">
+							Viewing on mobile — choose the OS of the computer or server you're installing
+							Harmony on
+						</p>
+					{/if}
 				</div>
 
 				<div class="download-actions">
@@ -135,11 +156,11 @@
 				<div id="all-platforms-drawer" class="platforms-drawer">
 					<div class="platform-grid" role="group" aria-label="Select target operating system">
 						{#each PLATFORM_DOWNLOADS as item}
-							<div class="platform-item" class:active={item.id === selectedId}>
+							<div class="platform-item" class:active={item.id === platformId}>
 								<button
 									type="button"
 									class="platform-select-btn"
-									onclick={() => (selectedId = item.id)}
+									onclick={() => setPlatform(item.id)}
 								>
 									<span class="plat-name">{item.label}</span>
 									<span class="plat-arch mono">{item.archLabel}</span>
@@ -262,6 +283,12 @@
 	.download-lead {
 		color: var(--ink-muted);
 		font-size: 0.96rem;
+	}
+
+	.mobile-helper-note {
+		margin-top: 8px;
+		font-size: 0.82rem;
+		color: var(--ink-subtle);
 	}
 
 	.download-actions {

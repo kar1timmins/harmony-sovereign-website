@@ -176,65 +176,125 @@ interface NavigatorUADataLike {
 	}>;
 }
 
-export function detectVisitorPlatformSync(): PlatformId {
+export interface VisitorPlatformDetection {
+	platformId: PlatformId;
+	isMobile: boolean;
+}
+
+function isMobileVisitor(
+	nav: Navigator & { userAgentData?: NavigatorUADataLike },
+	userAgent: string,
+	platform: string
+): boolean {
+	if (nav.userAgentData?.mobile === true) {
+		return true;
+	}
+
+	if (/Android|iPhone|iPad|iPod/i.test(userAgent)) {
+		return true;
+	}
+
+	return platform.toLowerCase() === 'macintel' && /Mobile/i.test(userAgent);
+}
+
+function getMobileDefaultPlatform(userAgent: string, platformHint: string): PlatformId {
+	const combined = `${userAgent} ${platformHint}`.toLowerCase();
+	return combined.includes('android') ? 'linux-x64' : 'windows-x64';
+}
+
+export function detectVisitorPlatformContextSync(): VisitorPlatformDetection {
 	if (typeof navigator === 'undefined') {
-		return 'windows-x64';
+		return { platformId: 'windows-x64', isMobile: false };
 	}
 
 	const nav = navigator as Navigator & { userAgentData?: NavigatorUADataLike };
+	const userAgent = navigator.userAgent ?? '';
+	const platform = navigator.platform ?? '';
+	const mobile = isMobileVisitor(nav, userAgent, platform);
+	if (mobile) {
+		return {
+			platformId: getMobileDefaultPlatform(userAgent, `${nav.userAgentData?.platform ?? ''} ${platform}`),
+			isMobile: true
+		};
+	}
+
 	const uaDataPlatform = (nav.userAgentData?.platform ?? '').toLowerCase();
-	const platform = (navigator.platform ?? '').toLowerCase();
-	const ua = (navigator.userAgent ?? '').toLowerCase();
-	const combined = `${uaDataPlatform} ${platform} ${ua}`;
+	const normalizedPlatform = platform.toLowerCase();
+	const ua = userAgent.toLowerCase();
+	const combined = `${uaDataPlatform} ${normalizedPlatform} ${ua}`;
 
 	if (combined.includes('win')) {
-		return 'windows-x64';
+		return { platformId: 'windows-x64', isMobile: false };
 	}
 
 	if (combined.includes('mac') || combined.includes('darwin')) {
 		if (combined.includes('x86_64') && !combined.includes('arm') && !combined.includes('macintel')) {
-			return 'macos-intel';
+			return { platformId: 'macos-intel', isMobile: false };
 		}
-		return 'macos-arm64';
+		return { platformId: 'macos-arm64', isMobile: false };
 	}
 
 	if (combined.includes('linux') || combined.includes('x11')) {
 		if (combined.includes('aarch64') || combined.includes('arm64')) {
-			return 'linux-arm64';
+			return { platformId: 'linux-arm64', isMobile: false };
 		}
-		return 'linux-x64';
+		return { platformId: 'linux-x64', isMobile: false };
 	}
 
-	return 'windows-x64';
+	if (normalizedPlatform.includes('mac')) {
+		return { platformId: 'macos-arm64', isMobile: false };
+	}
+
+	return { platformId: 'windows-x64', isMobile: false };
 }
 
-export async function detectVisitorPlatform(): Promise<PlatformId> {
-	const fallback = detectVisitorPlatformSync();
+export function detectVisitorPlatformSync(): PlatformId {
+	return detectVisitorPlatformContextSync().platformId;
+}
+
+export async function detectVisitorPlatformContext(): Promise<VisitorPlatformDetection> {
+	const fallback = detectVisitorPlatformContextSync();
 	if (typeof navigator === 'undefined') {
 		return fallback;
 	}
 
 	const nav = navigator as Navigator & { userAgentData?: NavigatorUADataLike };
+	const userAgent = navigator.userAgent ?? '';
+	const platform = navigator.platform ?? '';
+	if (isMobileVisitor(nav, userAgent, platform)) {
+		return {
+			platformId: getMobileDefaultPlatform(userAgent, `${nav.userAgentData?.platform ?? ''} ${platform}`),
+			isMobile: true
+		};
+	}
+
 	if (typeof nav.userAgentData?.getHighEntropyValues === 'function') {
 		try {
 			const hints = await nav.userAgentData.getHighEntropyValues(['platform', 'architecture']);
 			const plat = (hints.platform ?? nav.userAgentData.platform ?? '').toLowerCase();
 			const arch = (hints.architecture ?? '').toLowerCase();
+			const mobile = nav.userAgentData?.mobile === true || /Android|iPhone|iPad|iPod/i.test(userAgent);
+			if (mobile) {
+				return {
+					platformId: getMobileDefaultPlatform(userAgent, plat),
+					isMobile: true
+				};
+			}
 
 			if (plat.includes('win')) {
-				return 'windows-x64';
+				return { platformId: 'windows-x64', isMobile: false };
 			}
 			if (plat.includes('mac')) {
 				if (arch === 'x86') {
-					return 'macos-intel';
+					return { platformId: 'macos-intel', isMobile: false };
 				}
-				return 'macos-arm64';
+				return { platformId: 'macos-arm64', isMobile: false };
 			}
 			if (plat.includes('linux')) {
 				if (arch === 'arm' || arch === 'arm64' || arch === 'aarch64') {
-					return 'linux-arm64';
+					return { platformId: 'linux-arm64', isMobile: false };
 				}
-				return 'linux-x64';
+				return { platformId: 'linux-x64', isMobile: false };
 			}
 		} catch {
 			return fallback;
@@ -242,4 +302,9 @@ export async function detectVisitorPlatform(): Promise<PlatformId> {
 	}
 
 	return fallback;
+}
+
+export async function detectVisitorPlatform(): Promise<PlatformId> {
+	const result = await detectVisitorPlatformContext();
+	return result.platformId;
 }

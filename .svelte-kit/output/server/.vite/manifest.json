@@ -39,21 +39,6 @@
       "_app/immutable/assets/CodeCopyBlock.CbyzFRfN.css"
     ]
   },
-  "_DownloadHeroBar.CUiaSn7x.css": {
-    "file": "_app/immutable/assets/DownloadHeroBar.CUiaSn7x.css",
-    "src": "_DownloadHeroBar.CUiaSn7x.css"
-  },
-  "_DownloadHeroBar.js": {
-    "file": "chunks/DownloadHeroBar.js",
-    "name": "DownloadHeroBar",
-    "imports": [
-      "_root.js",
-      "_downloads.js"
-    ],
-    "css": [
-      "_app/immutable/assets/DownloadHeroBar.CUiaSn7x.css"
-    ]
-  },
   "_EcosystemLinks.BOP89JT8.css": {
     "file": "_app/immutable/assets/EcosystemLinks.BOP89JT8.css",
     "src": "_EcosystemLinks.BOP89JT8.css"
@@ -118,9 +103,9 @@
       "_app/immutable/assets/HardwarePoolSimulator.CnrBF5Ra.css"
     ]
   },
-  "_InteractiveCliWizard.C9s8rFvG.css": {
-    "file": "_app/immutable/assets/InteractiveCliWizard.C9s8rFvG.css",
-    "src": "_InteractiveCliWizard.C9s8rFvG.css"
+  "_InteractiveCliWizard.C2OosA3k.css": {
+    "file": "_app/immutable/assets/InteractiveCliWizard.C2OosA3k.css",
+    "src": "_InteractiveCliWizard.C2OosA3k.css"
   },
   "_InteractiveCliWizard.js": {
     "file": "chunks/InteractiveCliWizard.js",
@@ -130,7 +115,7 @@
       "_downloads.js"
     ],
     "css": [
-      "_app/immutable/assets/InteractiveCliWizard.C9s8rFvG.css"
+      "_app/immutable/assets/InteractiveCliWizard.C2OosA3k.css"
     ]
   },
   "_SpecTable.KAFUnIsG.css": {
@@ -281,7 +266,6 @@
       "_CodeCopyBlock.js",
       "_siteConfig.js",
       "_AgenticWorkloadsSection.js",
-      "_DownloadHeroBar.js",
       "_InteractiveCliWizard.js",
       "_HardwarePoolSimulator.js",
       "_EcosystemLinks.js",
@@ -397,7 +381,6 @@
     "imports": [
       "_Footer.js",
       "_schema.js",
-      "_DownloadHeroBar.js",
       "_InteractiveCliWizard.js",
       "_CodeCopyBlock.js",
       "_SpecTable.js",
