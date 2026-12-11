@@ -23,6 +23,20 @@ export interface BlueprintFit {
 
 export const MODEL_CATALOG: ModelBlueprint[] = [
 	{
+		id: 'qwen2.5-1.5b',
+		displayName: 'Qwen 2.5 1.5B',
+		repoId: 'Qwen/Qwen2.5-1.5B-Instruct',
+		spdxLicense: 'Apache-2.0',
+		architecture: 'qwen2',
+		totalLayers: 28,
+		weightGb: 1.1,
+		fp16WeightGb: 3.1,
+		minRamPerNodeGb: 1.5,
+		requiresHfToken: false,
+		workloads: ['general', 'all-rounder'],
+		summary: 'Fast, ultra-lightweight general assistant for edge laptops and mini-PCs.'
+	},
+	{
 		id: 'qwen2.5-coder-1.5b',
 		displayName: 'Qwen 2.5 Coder 1.5B',
 		repoId: 'Qwen/Qwen2.5-Coder-1.5B-Instruct',
@@ -35,6 +49,20 @@ export const MODEL_CATALOG: ModelBlueprint[] = [
 		requiresHfToken: false,
 		workloads: ['coding', 'all-rounder'],
 		summary: 'Ultra-lightweight code completion and shell assistant for edge laptops.'
+	},
+	{
+		id: 'qwen2.5-3b',
+		displayName: 'Qwen 2.5 3B',
+		repoId: 'Qwen/Qwen2.5-3B-Instruct',
+		spdxLicense: 'Qwen-Research',
+		architecture: 'qwen2',
+		totalLayers: 36,
+		weightGb: 2.2,
+		fp16WeightGb: 6.2,
+		minRamPerNodeGb: 2.0,
+		requiresHfToken: false,
+		workloads: ['security', 'general', 'all-rounder'],
+		summary: 'Compact 36-layer model for everyday chat, local RAG, and security triage.'
 	},
 	{
 		id: 'qwen2.5-7b',
@@ -155,26 +183,12 @@ export const MODEL_CATALOG: ModelBlueprint[] = [
 		spdxLicense: 'Llama-3.3',
 		architecture: 'llama',
 		totalLayers: 80,
-		weightGb: 41.0,
+		weightGb: 42.5,
 		fp16WeightGb: 141.0,
 		minRamPerNodeGb: 8.0,
 		requiresHfToken: true,
 		workloads: ['security', 'general', 'all-rounder'],
 		summary: 'Frontier 80-layer reasoning & security model across pooled GPU + RAM clusters (needs HF_TOKEN).'
-	},
-	{
-		id: 'qwen2.5-72b',
-		displayName: 'Qwen 2.5 72B',
-		repoId: 'Qwen/Qwen2.5-72B-Instruct',
-		spdxLicense: 'Apache-2.0',
-		architecture: 'qwen2',
-		totalLayers: 80,
-		weightGb: 43.0,
-		fp16WeightGb: 145.0,
-		minRamPerNodeGb: 8.0,
-		requiresHfToken: false,
-		workloads: ['general', 'all-rounder'],
-		summary: 'Flagship 80-layer Apache-2.0 open-weight model unlocked by pooling multi-machine LAN memory.'
 	}
 ];
 

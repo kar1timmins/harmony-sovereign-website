@@ -29,7 +29,7 @@
 		'hardware-sizing': {
 			title: 'Hardware Sizing & Memory Math — Harmony Docs',
 			description:
-				'Understand how harmony scan reserves OS RAM and display VRAM, computes Light/Balanced/Maximum budgets, and sizes 1 to 3+ pipeline replicas.'
+				'Understand how harmony scan reserves OS RAM and display VRAM, computes Light/Balanced/Dedicated budgets, and sizes 1 to 3+ pipeline replicas.'
 		},
 		'quic-security': {
 			title: 'QUIC Transport, mTLS & RAG — Harmony Docs',
@@ -39,7 +39,7 @@
 		'mcp-integration': {
 			title: 'MCP v2 Server Integration — Harmony Docs',
 			description:
-				'Connect Claude Desktop, Cursor, Windsurf, Cline, and VS Code Copilot to local Harmony Federated RAG and deep research via @harmony/mcp-server.'
+				'Connect Claude Desktop, Cursor, Windsurf, Cline, and VS Code Copilot to local Harmony Federated RAG and deep research via @harmony-sovereign/mcp-server.'
 		},
 		'api-reference': {
 			title: 'OpenAI & Swarm HTTP API — Harmony Docs',

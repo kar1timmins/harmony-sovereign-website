@@ -36,7 +36,7 @@ export const GET: RequestHandler = () => {
 			url: '/#pool-simulator',
 			category: 'overview',
 			summary:
-				'Calculate combined RAM and VRAM budgets across heterogeneous machines to size Qwen 2.5 (1.5B–72B), Foundation-Sec 8B, Devstral 24B, and Llama 3.3 70B pipelines.',
+				'Calculate combined RAM and VRAM budgets across heterogeneous machines to size Qwen 2.5 (1.5B–32B), Foundation-Sec 8B, Devstral 24B, and Llama 3.3 70B pipelines.',
 			keywords: [
 				'hardware pooler',
 				'calculator',
@@ -47,6 +47,7 @@ export const GET: RequestHandler = () => {
 				'llama 3.3 70b',
 				'balanced',
 				'light',
+				'dedicated',
 				'maximum'
 			],
 			content:
@@ -77,7 +78,7 @@ export const GET: RequestHandler = () => {
 				'air-gapped'
 			],
 			content:
-				'User Prompt -> Harmony Local Inference & Federated RAG <-> MCP v2 / OpenAI Tool Calls -> External Web Search / Third-Party APIs / A2A Peers. harmony-node makes zero unsolicited outbound network calls by default. Connect Claude Desktop, Cursor, Cline, and Windsurf via npx -y @harmony-sovereign/mcp-server with HARMONY_GATEWAY_URL=http://127.0.0.1:8787.'
+				'User Prompt -> Harmony Local Inference & Federated RAG <-> MCP v2 / OpenAI Tool Calls -> External Web Search / Third-Party APIs / A2A Peers. The core harmony daemon (node-daemon) and harmony-node make zero unsolicited outbound network calls by default. Connect Claude Desktop, Cursor, Cline, and Windsurf via npx -y @harmony-sovereign/mcp-server with HARMONY_GATEWAY_URL=http://127.0.0.1:8787.'
 		},
 		{
 			id: 'architecture-agentic-workloads',
@@ -157,7 +158,7 @@ export const GET: RequestHandler = () => {
 			url: '/#ecosystem',
 			category: 'package',
 			summary:
-				'Install the Python SDK with `pip install harmony-sovereign` to call your local Harmony cluster, ingest RAG documents, and invoke Starlark deep research.',
+				'Install the Python SDK (`pip install harmony-sovereign`) for sync/async HarmonySovereignClient access to rag, research, cluster status, and Ed25519 receipts.',
 			keywords: ['pypi', 'python', 'harmony-sovereign', 'pip install', 'sdk'],
 			content: `pip install harmony-sovereign (${SITE_CONFIG.pythonUrl})`
 		},
@@ -167,7 +168,7 @@ export const GET: RequestHandler = () => {
 			url: '/#ecosystem',
 			category: 'package',
 			summary:
-				'Install the typed TypeScript/JavaScript SDK with `npm install @harmony-sovereign/sdk` for streaming completions, tool calling, and RAG workflows.',
+				'Install the typed TypeScript/JavaScript SDK (`npm install @harmony-sovereign/sdk`) for HarmonySovereignClient rag, research, cluster status, and receipt verification.',
 			keywords: ['npm', 'typescript', 'javascript', '@harmony-sovereign/sdk', 'sdk'],
 			content: `npm install @harmony-sovereign/sdk (${SITE_CONFIG.npmSdkUrl})`
 		},

@@ -60,7 +60,7 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
 		osFamily: 'windows',
 		label: 'Windows x64 (NVIDIA CUDA)',
 		shortLabel: 'Windows x64 CUDA',
-		archLabel: 'x86_64 · NVIDIA CUDA 12.4',
+		archLabel: 'x86_64 · NVIDIA CUDA 12.6',
 		targetTriple: 'x86_64-pc-windows-msvc',
 		filename: 'harmony-windows-x86_64-cuda.exe',
 		downloadUrl: latestAssetUrl('harmony-windows-x86_64-cuda.exe'),
@@ -70,7 +70,7 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
 		shellLabel: 'PowerShell',
 		installCommand: `irm ${latestAssetUrl('harmony-windows-x86_64-cuda.exe')} -OutFile harmony.exe; .\\harmony.exe`,
 		runCommand: '.\\harmony.exe',
-		note: 'Requires NVIDIA GPU drivers (CUDA 12.4 runtime). No Rust or Visual Studio toolchain required.'
+		note: 'Requires NVIDIA GPU drivers (CUDA 12.6 runtime). No Rust or Visual Studio toolchain required.'
 	},
 	{
 		id: 'macos-arm64',
@@ -128,7 +128,7 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
 		osFamily: 'linux',
 		label: 'Linux x86_64 (NVIDIA CUDA)',
 		shortLabel: 'Linux x86_64 CUDA',
-		archLabel: 'x86_64 · NVIDIA CUDA 12.4',
+		archLabel: 'x86_64 · NVIDIA CUDA 12.6',
 		targetTriple: 'x86_64-unknown-linux-gnu',
 		filename: 'harmony-linux-x86_64-cuda',
 		downloadUrl: latestAssetUrl('harmony-linux-x86_64-cuda'),
@@ -138,7 +138,7 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
 		shellLabel: 'macOS / Linux Terminal',
 		installCommand: `curl -fL ${latestAssetUrl('harmony-linux-x86_64-cuda')} -o harmony && chmod +x harmony && ./harmony`,
 		runCommand: './harmony',
-		note: 'Linux x86_64 binary compiled with NVIDIA CUDA 12.4 support.'
+		note: 'Linux x86_64 binary compiled with NVIDIA CUDA 12.6 support.'
 	},
 	{
 		id: 'linux-arm64',

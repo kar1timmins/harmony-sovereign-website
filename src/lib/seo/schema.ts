@@ -99,7 +99,7 @@ export function buildPageSchemaGraph(opts: PageSchemaOptions): Array<Record<stri
 			installUrl: `${SITE_CONFIG.origin}/#download-harmony`,
 			downloadUrl: [HARMONY_RELEASES_LATEST_URL, ...PREBUILT_DOWNLOAD_URLS, HARMONY_SHA256SUMS_URL],
 			softwareRequirements:
-				'Prebuilt binaries require no Rust toolchain. Windows x64 works on CPU out of the box or with NVIDIA CUDA 12.4 drivers. macOS/Linux binaries run via chmod +x harmony && ./harmony.',
+				'Prebuilt binaries require no Rust toolchain. Windows x64 works on CPU out of the box or with NVIDIA CUDA 12.6 drivers. macOS/Linux binaries run via chmod +x harmony && ./harmony.',
 			releaseNotes: HARMONY_RELEASES_LATEST_URL,
 			image: { '@id': primaryImageId },
 			publisher: { '@id': `${SITE_CONFIG.origin}/#organization` },

@@ -57,7 +57,7 @@ export function getHarmonyInstallCommands(
 			label: 'Python SDK (PyPI: harmony-sovereign)',
 			command: 'pip install harmony-sovereign',
 			sourceUrl: SITE_CONFIG.pythonUrl,
-			notes: 'Typed Python client for gateway inference, RAG ingestion, and deep research.'
+			notes: 'Typed sync/async Python client (HarmonySovereignClient) for Federated RAG, Starlark deep research, cluster status, and Ed25519 receipt verification.'
 		},
 		{
 			id: 'npm-sdk',
@@ -90,10 +90,10 @@ export function getHarmonyInstallCommands(
 			id: 'docker-sim',
 			target: 'docker',
 			os: 'all',
-			label: 'Docker Compose Multi-Node Simulation',
-			command: 'cp .env.example .env && docker compose -f docker-compose.sim.yml up -d --build',
+			label: 'Docker Compose Multi-Node Stack',
+			command: 'cp .env.example .env && docker compose up -d --build',
 			sourceUrl: `${SITE_CONFIG.origin}/docs/docker`,
-			notes: 'Spins up two layer-sliced workers (0-14, 14-28) and OpenAI gateway on port 8000.'
+			notes: 'Spins up two layer-sliced workers (0-14, 14-28), OpenAI gateway (:8000), Prometheus (:9090), and Grafana (:3000).'
 		}
 	];
 

@@ -99,7 +99,7 @@
 		},
 		{
 			id: 4,
-			label: '4. Harmony Ready (One-Time Key & Dashboard)',
+			label: '4. Harmony Sovereign Ready (One-Time Key & Dashboard)',
 			hostTitle: 'Dashboard opens with one-time API token reveal',
 			hostExplain:
 				'After /healthz is live, Harmony reveals a one-time 256-bit API token, opens the dashboard, and prints the Join URI for Machine 2.',
@@ -468,15 +468,16 @@
 
 		if (machineView === 'host') {
 			return [
-				{ kind: 'stream', lineMs: streamMs, lines: ['=== Harmony Ready (One-Time Reveal) ==='] },
+				{ kind: 'stream', lineMs: streamMs, lines: ['=== Harmony Sovereign Ready ==='] },
 				{
 					kind: 'stream',
 					lineMs: streamMs,
 					lines: [
-						'API Token (256-bit, shown once): hs_5d8f4f8ce78c0f4d2a1490f72a7567f3',
 						'Dashboard: http://127.0.0.1:8787/dashboard',
-						`Join URI: ${JOIN_URI}`,
-						'  ✓ Saved encrypted token cache to ~/.harmony/token.cache',
+						'API Token: 5d8f4f8ce78c0f4d2a1490f72a7567f38a91b2c4d6e8f0123456789abcdef012',
+						'QUIC Mesh: 0.0.0.0:7777',
+						`Join URI:  ${JOIN_URI}`,
+						'  ✓ Saved restricted credentials to ~/.harmony/node-profile.json (0600)',
 						`Next node: run \`${launchCmd}\` on another terminal/machine and choose [2] Join an existing Swarm.`
 					]
 				}
@@ -484,14 +485,13 @@
 		}
 
 		return [
-			{ kind: 'stream', lineMs: streamMs, lines: ['=== Harmony Ready (One-Time Reveal) ==='] },
+			{ kind: 'stream', lineMs: streamMs, lines: ['=== Harmony Worker Active ==='] },
 			{
 				kind: 'stream',
 				lineMs: streamMs,
 				lines: [
-					'API Token: accepted (host-issued one-time key)',
-					'Dashboard: http://127.0.0.1:8787/dashboard',
-					`Join URI: ${JOIN_URI}`,
+					'Cluster Secret: verified via mutual-TLS admission handshake',
+					'QUIC Mesh: 0.0.0.0:7777 (WorkerOnly)',
 					'  ✓ Connected to Gateway 192.168.1.42:7777 (RTT 0.8ms)',
 					'  ✓ Full pipeline covered across Machine 1 + Machine 2'
 				]

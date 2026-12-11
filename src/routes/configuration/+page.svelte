@@ -71,16 +71,16 @@
 			columns={['Setting / Flag', 'Behavior']}
 			rows={[
 				['--preset light', '25% free RAM, 50% usable VRAM (background-safe during active desktop work)'],
-				['--preset balanced', '50% free RAM, 80% usable VRAM (default after 2048 MB OS & 350 MB display reserves)'],
-				['--preset maximum', '75% free RAM, 90% usable VRAM (dedicated homelab nodes & mini-PCs)'],
+				['--preset balanced', '50% free RAM, 85% usable VRAM (default CLI scanner preset after 2048 MB OS & 350 MB display reserves)'],
+				['--preset dedicated', '80% free RAM, 100% usable VRAM (dedicated homelab nodes & mini-PCs; wizard Maximum uses 75% / 90%)'],
 				['--wire-dtype f16 | int8', 'f16 saves 50% activation wire bandwidth (default); int8 saves ~75% over WAN'],
 				['--cluster-secret / --allowed-peers-file', 'Restricts QUIC mesh admission to authorized PeerId SHA-256 digests']
 			]}
 		/>
 		<div class="code-wrap">
 			<CodeCopyBlock
-				label="Docker Simulation & Kubernetes Deployment"
-				code={'# Multi-container local simulation\ncp .env.example .env && docker compose -f docker-compose.sim.yml up -d --build\n\n# Kubernetes StatefulSet + Headless UDP Seed\nkubectl create secret generic harmony-cluster --from-literal=cluster-secret="$(openssl rand -hex 32)"\nkubectl apply -k deploy/k8s/'}
+				label="Docker Compose & Kubernetes Deployment"
+				code={'# Multi-container local cluster stack (MockBackend out of the box)\ncp .env.example .env && docker compose up -d --build\n\n# Kubernetes StatefulSet + Headless UDP Seed\nkubectl create secret generic harmony-cluster --from-literal=cluster-secret="$(openssl rand -hex 32)"\nkubectl apply -k deploy/k8s/'}
 			/>
 		</div>
 	</section>

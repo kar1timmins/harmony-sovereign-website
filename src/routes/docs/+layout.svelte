@@ -61,12 +61,17 @@
 				<ul class="sidebar-list">
 					<li>
 						<a href={SITE_CONFIG.pythonUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
-							PyPI: @harmony/cli ↗
+							PyPI: {SITE_CONFIG.pythonPackage} ↗
+						</a>
+					</li>
+					<li>
+						<a href={SITE_CONFIG.npmSdkUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
+							SDK: {SITE_CONFIG.npmSdkPackage} ↗
 						</a>
 					</li>
 					<li>
 						<a href={SITE_CONFIG.npmMcpUrl} target="_blank" rel="noopener noreferrer" class="sidebar-link">
-							MCP Server ↗
+							MCP: {SITE_CONFIG.npmMcpPackage} ↗
 						</a>
 					</li>
 					<li>

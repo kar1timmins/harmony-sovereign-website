@@ -1,7 +1,7 @@
 export const GPU_DISPLAY_RESERVE_MB = 350;
 export const OS_RAM_RESERVE_MB = 2048;
 
-export type ResourcePreset = 'light' | 'balanced' | 'maximum';
+export type ResourcePreset = 'light' | 'balanced' | 'dedicated';
 
 export interface PresetRatio {
 	id: ResourcePreset;
@@ -23,15 +23,15 @@ export const RESOURCE_PRESETS: Record<ResourcePreset, PresetRatio> = {
 		id: 'balanced',
 		label: 'Balanced',
 		ramShare: 0.5,
-		vramShare: 0.8,
-		description: 'Default CLI preset (50% free RAM, 80% usable VRAM after 350 MB display reserve).'
+		vramShare: 0.85,
+		description: 'Default CLI scanner preset (50% free RAM, 85% usable VRAM after 350 MB display reserve).'
 	},
-	maximum: {
-		id: 'maximum',
-		label: 'Maximum',
-		ramShare: 0.75,
-		vramShare: 0.9,
-		description: 'Dedicated node mode (75% free RAM, 90% usable VRAM after 350 MB display reserve).'
+	dedicated: {
+		id: 'dedicated',
+		label: 'Dedicated',
+		ramShare: 0.8,
+		vramShare: 1.0,
+		description: 'Dedicated node mode (--preset dedicated: 80% free RAM, 100% usable VRAM after 350 MB display reserve).'
 	}
 };
 

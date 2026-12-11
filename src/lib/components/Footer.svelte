@@ -51,12 +51,12 @@
 				</li>
 				<li>
 					<a href={SITE_CONFIG.npmMcpUrl} target="_blank" rel="noopener noreferrer">
-						MCP: @harmony/mcp-server ↗
+						MCP: {SITE_CONFIG.npmMcpPackage} ↗
 					</a>
 				</li>
 				<li>
 					<a href={SITE_CONFIG.npmSdkUrl} target="_blank" rel="noopener noreferrer">
-						SDK: @harmony/sdk ↗
+						SDK: {SITE_CONFIG.npmSdkPackage} ↗
 					</a>
 				</li>
 				<li>

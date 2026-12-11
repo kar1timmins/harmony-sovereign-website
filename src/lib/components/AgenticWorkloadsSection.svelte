@@ -37,7 +37,7 @@
 			num: '03',
 			badge: 'A2A & SOVEREIGNTY',
 			title: 'Agent-to-Agent (A2A) & Air-Gapped Boundaries',
-			body: 'harmony-node makes zero unsolicited outbound network calls by default—preserving air-gapped sovereignty—while controlled external tool access happens explicitly at the SDK/MCP gateway layer with optional cryptographic execution receipts (HARMONY_RECEIPTS_PATH).'
+			body: 'The core harmony runtime (node-daemon and harmony-node) makes zero unsolicited outbound network calls by default—preserving air-gapped sovereignty—while external tool access happens explicitly at the SDK/MCP gateway layer with Ed25519 WorkReceipts (--audit-log-path / HARMONY_RECEIPTS_PATH).'
 		}
 	];
 </script>
@@ -54,7 +54,7 @@
 			<h2 id="agentic-workloads-heading">Agentic Workloads: Local Reasoning + External Action</h2>
 			<p class="section-lead">
 				Keep private weights, embeddings, and corporate documents inside an air-gapped
-				<code>harmony-node</code> mesh while orchestrating explicit JSON tool calls, Starlark
+				<code>harmony</code> mesh while orchestrating explicit JSON tool calls, Starlark
 				deep research, and A2A peer tasks at the SDK/MCP boundary.
 			</p>
 		</div>
@@ -84,7 +84,7 @@
 				<text x="106" y="144" text-anchor="middle" class="svg-mono">SDK or Chat UI</text>
 				<line x1="194" y1="102" x2="236" y2="102" stroke="#111315" stroke-width="2" marker-end="url(#arrow-end)" />
 				<rect x="240" y="28" width="276" height="148" rx="2" fill="#E0F0EE" stroke="#0F766E" stroke-width="2" />
-				<text x="378" y="54" text-anchor="middle" class="svg-tag-teal">AIR-GAPPED HARMONY-NODE MESH</text>
+				<text x="378" y="54" text-anchor="middle" class="svg-tag-teal">AIR-GAPPED HARMONY MESH</text>
 				<text x="378" y="84" text-anchor="middle" class="svg-title-teal">Harmony Local Inference</text>
 				<text x="378" y="106" text-anchor="middle" class="svg-title-teal">&amp; Federated RAG</text>
 				<text x="378" y="132" text-anchor="middle" class="svg-mono-teal">QUIC mTLS · /v1/rag/query</text>
@@ -127,9 +127,10 @@
 				<h3>Connect Claude Desktop, Cursor, Cline, or Windsurf in one config block</h3>
 				<p>
 					Point <code>HARMONY_GATEWAY_URL</code> at your local gateway (default
-					<code>http://127.0.0.1:8787</code>) in <code>claude_desktop_config.json</code> or
-					<code>.cursor/mcp.json</code>. Set optional <code>HARMONY_RECEIPTS_PATH</code> to
-					persist cryptographic execution receipts for auditable tool and research runs.
+					<code>http://127.0.0.1:8787</code>) and optionally set <code>HARMONY_API_KEY</code> in
+					<code>claude_desktop_config.json</code> or <code>.cursor/mcp.json</code>. Pass
+					<code>--audit-log-path</code> on the gateway to emit Ed25519 <code>WorkReceipt</code>
+					records verified offline via <code>HARMONY_RECEIPTS_PATH</code>.
 				</p>
 				<div class="mcp-links">
 					<a href="/docs/mcp-integration" class="btn-secondary">Read MCP v2 Guide →</a>

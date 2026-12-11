@@ -42,8 +42,8 @@ export const SITE_CONFIG = {
     "https://github.com/harmony-sovereign/harmony/blob/main/COMMERCIAL.md",
   claUrl: "https://github.com/harmony-sovereign/harmony/blob/main/CLA.md",
   discordUrl: "https://discord.gg/kB9Jh6M6u",
-  npmSdkPackage: "@harmony/sdk",
-  npmMcpPackage: "@harmony/mcp-server",
+  npmSdkPackage: "@harmony-sovereign/sdk",
+  npmMcpPackage: "@harmony-sovereign/mcp-server",
   npmMcpUrl: "https://www.npmjs.com/package/@harmony-sovereign/mcp-server",
   npmSdkUrl: "https://www.npmjs.com/package/@harmony-sovereign/sdk",
   pypiSdkUrl: "https://pypi.org/project/harmony-sovereign/",
@@ -92,7 +92,7 @@ export const TOP_LEVEL_ROUTES: TopLevelRoute[] = [
     href: "/configuration",
     title: "Hardware Budgets, config.toml & Cluster Deploy",
     summary:
-      "Tune Light/Balanced/Maximum memory presets, 2 GB OS RAM / 350 MB VRAM reserves, Docker Compose files, and Kubernetes manifests.",
+      "Tune Light/Balanced/Dedicated memory presets, 2 GB OS RAM / 350 MB VRAM reserves, Docker Compose files, and Kubernetes manifests.",
     anchorText: "Configure hardware sizing, config.toml & cluster deploys",
   },
 ];
@@ -107,21 +107,21 @@ export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
   {
     id: "mcp-server",
     name: "MCP v2 Server",
-    packageOrHandle: "@harmony/mcp-server",
+    packageOrHandle: "@harmony-sovereign/mcp-server",
     summary:
       "Connect Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot to federated RAG and deep research.",
-    command: "npx -y @harmony/mcp-server",
+    command: "npx -y @harmony-sovereign/mcp-server",
     href: SITE_CONFIG.npmMcpUrl,
     external: true,
     ctaLabel: "MCP Package",
   },
   {
     id: "ts-sdk",
-    name: "TypeScript & Python SDKs",
-    packageOrHandle: "@harmony/sdk",
+    name: "TypeScript SDK",
+    packageOrHandle: "@harmony-sovereign/sdk",
     summary:
       "Typed client libraries under AGPL-3.0-only for home/OSS, or COMMERCIAL.md for proprietary apps.",
-    command: "npm install @harmony/sdk",
+    command: "npm install @harmony-sovereign/sdk",
     href: SITE_CONFIG.npmSdkUrl,
     external: true,
     ctaLabel: "View SDK",
@@ -150,7 +150,7 @@ export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
   {
     id: "github",
     name: "Source & Issues",
-    packageOrHandle: "github.com/harmony",
+    packageOrHandle: "github.com/harmony-sovereign/harmony",
     summary:
       "Pure-Rust inference engine, runtime, wire protocol, and SDKs (AGPL-3.0-only / COMMERCIAL.md).",
     href: SITE_CONFIG.repoUrl,

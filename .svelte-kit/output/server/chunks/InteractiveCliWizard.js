@@ -27,7 +27,7 @@ function DownloadHeroBar($$renderer, $$props) {
     }
     $$renderer2.push(`<!--]--> `);
     if (supportsCudaToggle()) {
-      $$renderer2.push(`<!--[0--><button type="button" class="btn-secondary cuda-toggle-btn mono svelte-7zfk2l"${attr("aria-pressed", selected().isCudaVariant)}>${escape_html(selected().isCudaVariant ? "✓ NVIDIA CUDA 12.4" : "Switch to NVIDIA CUDA")}</button>`);
+      $$renderer2.push(`<!--[0--><button type="button" class="btn-secondary cuda-toggle-btn mono svelte-7zfk2l"${attr("aria-pressed", selected().isCudaVariant)}>${escape_html(selected().isCudaVariant ? "✓ NVIDIA CUDA 12.6" : "Switch to NVIDIA CUDA")}</button>`);
     } else {
       $$renderer2.push("<!--[-1-->");
     }
@@ -88,7 +88,7 @@ function InteractiveCliWizard($$renderer, $$props) {
       },
       {
         id: 4,
-        label: "4. Harmony Ready (One-Time Key & Dashboard)",
+        label: "4. Harmony Sovereign Ready (One-Time Key & Dashboard)",
         hostTitle: "Dashboard opens with one-time API token reveal",
         hostExplain: "After /healthz is live, Harmony reveals a one-time 256-bit API token, opens the dashboard, and prints the Join URI for Machine 2.",
         joinTitle: "Machine 2 joins with issued token and URI",

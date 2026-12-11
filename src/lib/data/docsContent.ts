@@ -26,7 +26,7 @@ export const DOC_PAGES: DocPage[] = [
 		title: 'Quickstart: Interactive CLI Wizard & Binary Setup',
 		shortTitle: 'Quickstart',
 		summary:
-			'Launch the binary with zero flags (./harmony or .\\harmony.exe) to scan hardware, save ~/.harmony/config.toml, pair a second machine via harmony://, or run explicit subcommands.',
+			'Launch the binary with zero flags (./harmony or .\\harmony.exe) to scan hardware, save ~/.harmony/config.toml, pair a second machine via swarm://, or run explicit subcommands.',
 		sections: [
 			{
 				heading: '1. Running the binary (Windows PowerShell, macOS & Linux)',
@@ -51,14 +51,14 @@ export const DOC_PAGES: DocPage[] = [
 			{
 				heading: '2. Zero-flag wizard & saved config reload',
 				paragraphs: [
-					'Running ./harmony or .\\harmony.exe with zero flags opens the 3-step guided setup: [Step 1/3] harmony Role, [Step 2/3] Model Weights & Layer Slice, and [Step 3/3] Resource Allocation. It writes ~/.harmony/identity.key, cluster.secret, and ~/.harmony/config.toml.',
+					'Running ./harmony or .\\harmony.exe with zero flags opens the 3-step guided setup: [Step 1/3] Swarm Role, [Step 2/3] Model Weights & Layer Slice, and [Step 3/3] Resource Allocation. It writes ~/.harmony/identity.key, cluster.secret, ~/.harmony/node-profile.json, and ~/.harmony/config.toml.',
 					'On subsequent launches, press [Enter] to reload ~/.harmony/config.toml immediately, press [r] to reconfigure, or run ./harmony setup (or .\\harmony.exe setup).'
 				]
 			},
 			{
 				heading: '3. Pairing extra machines & testing two terminals locally',
 				paragraphs: [
-					'The host prints === Harmony Ready === with a copyable Join URI: harmony://<PEER_ID>@<HOST>:<PORT>?token=<HEX_SECRET>. Run the binary on a second laptop, choose [2] Join an existing harmony (Worker only), and paste that URI.',
+					'The host prints === Harmony Sovereign Ready === with a copyable Join URI: swarm://<PEER_ID>@<HOST>:<PORT>?token=<HEX_SECRET>. Run the binary on a second laptop, choose [2] Join an existing Swarm (Worker only), and paste that URI.',
 					'If UDP :7777 is already bound (such as running two terminals on one machine), harmony automatically steps to 7778+ and isolates keys per port in ~/.harmony/identity-<PORT>.key.'
 				],
 				code: {
@@ -77,7 +77,7 @@ export const DOC_PAGES: DocPage[] = [
 					rows: [
 						['./harmony (or .\\harmony.exe)', 'Zero-flag interactive wizard (or [Enter] reload from ~/.harmony/config.toml)'],
 						['./harmony serve --open', 'Start OpenAI-compatible gateway (:8787) and open /dashboard'],
-						['./harmony contribute', 'Join an existing harmony and host an assigned or auto-sized layer slice'],
+						['./harmony contribute', 'Join an existing swarm and host an assigned or auto-sized layer slice'],
 						['./harmony scan', 'Probe local RAM/VRAM/GPUs and rank models for your cluster'],
 						['./harmony setup', 'Re-run the 3-step guided configuration wizard'],
 						['./harmony chat "text"', 'Ask one question directly from the terminal'],
@@ -103,18 +103,18 @@ export const DOC_PAGES: DocPage[] = [
 		title: 'Docker & Docker Compose Deployment',
 		shortTitle: 'Docker & Compose',
 		summary:
-			'Run a multi-container local harmony simulation or deploy individual gateway and GPU worker containers with mounted model weights and RAG volumes.',
+			'Run a multi-container local Harmony cluster stack or deploy individual gateway and GPU worker containers with mounted model weights and RAG volumes.',
 		sections: [
 			{
-				heading: '1. Multi-container local simulation (docker-compose.sim.yml)',
+				heading: '1. Multi-container Compose stacks (docker-compose.yml & docker-compose.sim.yml)',
 				paragraphs: [
-					'The repository ships docker-compose.sim.yml to spin up two isolated layer-sliced workers (worker-1 holding 0-14, worker-2 holding 14-28) plus an HTTP gateway on port 8000 over a dedicated bridge network.',
-					'Configure MODEL_DIR and HARMONY_CLUSTER_SECRET in .env before launching.'
+					'The default docker-compose.yml stack runs out of the box with MockBackend (plus Prometheus on :9090 and Grafana on :3000) when ./models is empty, while docker-compose.sim.yml spins up two isolated layer-sliced workers (worker-1 holding 0-14, worker-2 holding 14-28) plus an HTTP gateway on :8000 backed by real local weights from MODEL_DIR (default ./models/qwen_2_5_1_5).',
+					'Configure MODEL_DIR and a strong HARMONY_CLUSTER_SECRET (never a placeholder like "change-me", which the node rejects) in .env before launching.'
 				],
 				code: {
-					label: '.env + Compose Simulation',
+					label: '.env + Compose Stacks',
 					snippet:
-						'cp .env.example .env\n# Set MODEL_DIR=./models/qwen_2_5_1_5 (or leave ./models empty for MockBackend)\n\ndocker compose -f docker-compose.sim.yml up -d --build\ncurl http://127.0.0.1:8000/v1/models'
+						'cp .env.example .env\n# Default stack (MockBackend out of the box, plus Prometheus :9090 & Grafana :3000)\ndocker compose up -d --build\ncurl http://127.0.0.1:8000/v1/models\n\n# Real-weight 3-node bridge simulation (requires MODEL_DIR, default ./models/qwen_2_5_1_5)\ndocker compose -f docker-compose.sim.yml up -d --build'
 				}
 			},
 			{
@@ -125,18 +125,18 @@ export const DOC_PAGES: DocPage[] = [
 				code: {
 					label: 'Standalone Gateway & GPU Worker',
 					snippet:
-						'# Gateway container (CPU)\ndocker run --rm -p 8787:8787 -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v harmony-data:/var/lib/harmony \\\n  -e HARMONY_CLUSTER_SECRET="change-me" \\\n  ghcr.io/example/harmony:latest \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --tokenizer-path /models/tokenizer.json \\\n  --layers auto --data-dir /var/lib/harmony serve --http-listen-addr 0.0.0.0:8787\n\n# GPU Worker container (--gpus all)\ndocker run --rm --gpus all -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v harmony-hf:/var/lib/aiharmony/.cache/huggingface \\\n  -e HARMONY_CLUSTER_SECRET="change-me" \\\n  ghcr.io/example/harmony:cuda \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --layers auto \\\n  --bootstrap-peers 192.168.1.10:7777 contribute'
+						'export HARMONY_CLUSTER_SECRET="$(openssl rand -hex 32)"\n\n# Gateway container (official multi-arch CPU image)\ndocker run --rm -p 8787:8787 -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v harmony-data:/var/lib/harmony \\\n  -e HARMONY_CLUSTER_SECRET="$HARMONY_CLUSTER_SECRET" \\\n  ghcr.io/harmony-sovereign/harmony:latest \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --tokenizer-path /models/tokenizer.json \\\n  --layers auto --data-dir /var/lib/harmony serve --http-listen-addr 0.0.0.0:8787\n\n# Build & run GPU Worker container (--gpus all, CUDA kernels)\ndocker build --build-arg FEATURES=compute-plane/cuda -t harmony:cuda .\ndocker run --rm --gpus all -p 7777:7777/udp \\\n  -v "$PWD/models:/models:ro" -v harmony-hf:/var/lib/harmony/.cache/huggingface \\\n  -e HARMONY_CLUSTER_SECRET="$HARMONY_CLUSTER_SECRET" \\\n  harmony:cuda \\\n  --listen-addr 0.0.0.0:7777 --candle-model /models --layers auto \\\n  --bootstrap-peers 192.168.1.10:7777 contribute'
 				}
 			},
 			{
 				heading: '3. Production GPU Compose override',
 				paragraphs: [
-					'For multi-GPU Docker hosts, layer deploy/compose/docker-compose.gpu.yml on top of docker-compose.yml to pass NVIDIA devices and CUDA image tags cleanly.'
+					'For multi-GPU Docker hosts, layer deploy/compose/docker-compose.gpu.yml on top of docker-compose.yml with --build to build CUDA worker images and pass NVIDIA devices cleanly.'
 				],
 				code: {
 					label: 'GPU Compose Stack',
 					snippet:
-						'docker compose -f docker-compose.yml -f deploy/compose/docker-compose.gpu.yml up -d'
+						'docker compose -f docker-compose.yml -f deploy/compose/docker-compose.gpu.yml up -d --build'
 				}
 			}
 		]
@@ -146,7 +146,7 @@ export const DOC_PAGES: DocPage[] = [
 		title: 'Kubernetes Cluster Deployment',
 		shortTitle: 'Kubernetes',
 		summary:
-			'Deploy an Harmony Gateway Deployment, StatefulSet Workers, headless DNS seed service, cluster secrets, and local WSL2 hostPath mounts.',
+			'Deploy a Harmony Gateway Deployment, StatefulSet Workers, headless DNS seed service, cluster secrets, and local WSL2 hostPath mounts.',
 		sections: [
 			{
 				heading: '1. Core manifests & DNS service discovery',
@@ -201,8 +201,8 @@ export const DOC_PAGES: DocPage[] = [
 					columns: ['Preset', 'RAM Share', 'Usable VRAM Share', 'Intended Use'],
 					rows: [
 						['light', '25% free RAM', '50% usable VRAM', 'Background-safe during active desktop work'],
-						['balanced', '50% free RAM', '80% usable VRAM', 'Default CLI setting (after 350 MB display reserve)'],
-						['maximum', '75% free RAM', '90% usable VRAM', 'Dedicated nodes, mini-PCs, and homelab towers']
+						['balanced', '50% free RAM', '85% usable VRAM (80% in wizard)', 'Default CLI setting (after 2048 MB OS & 350 MB display reserves)'],
+						['dedicated', '80% free RAM (75% in wizard Maximum)', '100% usable VRAM (90% in wizard)', 'Dedicated nodes, mini-PCs, and homelab towers (--preset dedicated)']
 					]
 				}
 			},
@@ -216,14 +216,14 @@ export const DOC_PAGES: DocPage[] = [
 					columns: ['Model', 'Working Footprint', 'Layers', 'Min per Node'],
 					rows: [
 						['Qwen/Qwen2.5-Coder-1.5B-Instruct', '1.1 GB', '28L', '1.5 GB'],
+						['Qwen/Qwen2.5-3B-Instruct', '2.2 GB', '36L', '2.0 GB'],
 						['Qwen/Qwen2.5-7B-Instruct', '5.2 GB', '28L', '3.0 GB'],
 						['fdtn-ai/Foundation-Sec-8B-Instruct', '5.5 GB', '32L', '3.5 GB'],
 						['Qwen/Qwen2.5-14B-Instruct', '9.0 GB', '48L', '4.0 GB'],
 						['mistralai/Devstral-Small-2505', '14.5 GB', '40L', '6.0 GB'],
 						['Qwen/Qwen2.5-32B-Instruct', '19.5 GB', '64L', '6.0 GB'],
 						['Qwen/Qwen2.5-Coder-32B-Instruct', '19.5 GB', '64L', '6.0 GB'],
-						['meta-llama/Llama-3.3-70B-Instruct', '41.0 GB', '80L', '8.0 GB'],
-						['Qwen/Qwen2.5-72B-Instruct', '43.0 GB', '80L', '8.0 GB']
+						['meta-llama/Llama-3.3-70B-Instruct', '42.5 GB', '80L', '8.0 GB']
 					]
 				}
 			}
@@ -258,8 +258,8 @@ export const DOC_PAGES: DocPage[] = [
 			{
 				heading: '3. Dual Licensing & Governance (AGPL-3.0-only + COMMERCIAL.md)',
 				paragraphs: [
-					'The harmony runtime, wire protocol, TypeScript/Python SDKs, and MCP server are free for personal home labs, individual developers, research, and open-source projects under LICENSE-AGPL (AGPL-3.0-only): https://github.com/harmony/harmony/blob/main/LICENSE-AGPL.',
-					'Commercial, office, or corporate production deployments that do not disclose network-service source under AGPL-3.0 require a Commercial License under COMMERCIAL.md (https://github.com/harmony/harmony/blob/main/COMMERCIAL.md). Upstream contributions follow CLA.md (https://github.com/harmony/harmony/blob/main/CLA.md). Open-weight models loaded by users (e.g. Qwen 2.5, Llama 3.3) retain their own upstream licenses.'
+					'The harmony runtime, wire protocol, TypeScript/Python SDKs, and MCP server are free for personal home labs, individual developers, research, and open-source projects under LICENSE-AGPL (AGPL-3.0-only): https://github.com/harmony-sovereign/harmony/blob/main/LICENSE-AGPL.',
+					'Commercial, office, or corporate production deployments that do not disclose network-service source under AGPL-3.0 require a Commercial License under COMMERCIAL.md (https://github.com/harmony-sovereign/harmony/blob/main/COMMERCIAL.md). Upstream contributions follow CLA.md (https://github.com/harmony-sovereign/harmony/blob/main/CLA.md). Open-weight models loaded by users (e.g. Qwen 2.5, Llama 3.3) retain their own upstream licenses.'
 				]
 			}
 		]
@@ -269,39 +269,39 @@ export const DOC_PAGES: DocPage[] = [
 		title: 'MCP v2 Server & Editor Integration',
 		shortTitle: 'MCP Integration',
 		summary:
-			'Connect Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot to your local Harmony gateway via @harmony/mcp-server.',
+			'Connect Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot to your local Harmony gateway via @harmony-sovereign/mcp-server.',
 		sections: [
 			{
 				heading: '1. Exposed MCP tools (AGPL-3.0-only / COMMERCIAL.md)',
 				paragraphs: [
-					'The official @harmony/mcp-server package bridges your AI coding assistant to your private federated RAG corpus and recursive Starlark deep-research engine over stdio or Streamable HTTP (/mcp).'
+					'The official @harmony-sovereign/mcp-server package bridges your AI coding assistant to your private federated RAG corpus and recursive Starlark deep-research engine over stdio or Streamable HTTP (/mcp).'
 				],
 				table: {
 					columns: ['MCP Tool', 'Parameters', 'Behavior'],
 					rows: [
-						['harmony_search_knowledge', 'query, top_k (1..32), document_ids?', 'LSH-routed federated BM25 + vector search with peer attributions'],
-						['harmony_deep_research', 'question, max_iterations (1..5), document_ids?', 'Distributed Starlark recursive sub-query decomposition'],
+						['swarm_search_knowledge', 'query, top_k? (1..32, default 5), document_ids?', 'LSH-routed federated BM25 + vector search with peer attributions'],
+						['swarm_deep_research', 'question, max_iterations? (1..5, default 3), document_ids?', 'Distributed Starlark recursive sub-query decomposition'],
 						['rag_ingest_document', 'filename, content | content_base64, tags?', 'Upload and BLAKE3-deduplicate a document into the mesh'],
-						['rag_list_documents', 'limit?, offset?', 'List ingested documents and chunk counts'],
-						['rag_delete_document', 'document_id', 'Delete a document from the RAG corpus']
+						['rag_list_documents', 'tag?', 'List ingested documents, chunk counts, and tags (optional tag filter)'],
+						['rag_delete_document', 'document_id, tag?', 'Delete a document or detach a single tag without removing shared content']
 					]
 				}
 			},
 			{
 				heading: '2. Claude Desktop / Cursor / VS Code configuration',
 				paragraphs: [
-					'Point HARMONY_GATEWAY_URL at your running node (http://127.0.0.1:8787 for bare-metal serve, or http://127.0.0.1:8000 for Docker Compose). Optionally set HARMONY_RECEIPTS_PATH to record cryptographic execution receipts.'
+					'Point HARMONY_GATEWAY_URL at your running node (http://127.0.0.1:8787 for bare-metal serve, or http://127.0.0.1:8000 for Docker Compose). Optionally set HARMONY_API_KEY if your gateway enforces Bearer authentication.'
 				],
 				code: {
 					label: 'mcpServers JSON',
 					snippet:
-						'{\n  "mcpServers": {\n    "harmony": {\n      "command": "npx",\n      "args": ["-y", "@harmony-sovereign/mcp-server"],\n      "env": {\n        "HARMONY_GATEWAY_URL": "http://127.0.0.1:8787",\n        "HARMONY_RECEIPTS_PATH": "~/.harmony/receipts.jsonl"\n      }\n    }\n  }\n}'
+						'{\n  "mcpServers": {\n    "harmony": {\n      "command": "npx",\n      "args": ["-y", "@harmony-sovereign/mcp-server"],\n      "env": {\n        "HARMONY_GATEWAY_URL": "http://127.0.0.1:8787",\n        "HARMONY_API_KEY": "optional-bearer-token"\n      }\n    }\n  }\n}'
 				}
 			},
 			{
 				heading: '3. Outbound tool calling & air-gapped sovereignty',
 				paragraphs: [
-					'harmony-node makes zero unsolicited outbound network calls by default—keeping weights, KV caches, and --knowledge-dir indexes air-gapped on your LAN.',
+					'The core harmony daemon (node-daemon) and embeddable harmony-node contributor crate make zero unsolicited outbound network calls by default—keeping weights, KV caches, and --knowledge-dir indexes air-gapped on your LAN. Pass --audit-log-path on the gateway to emit Ed25519-signed WorkReceipt JSONL records verifiable offline via HARMONY_RECEIPTS_PATH.',
 					'When workflows need live web search (SearXNG, Brave, Tavily), SQL databases, or external SaaS APIs, local models emit structured OpenAI JSON tool calls on POST /v1/chat/completions that your @harmony-sovereign/sdk or harmony-sovereign orchestrator executes explicitly at the gateway boundary.'
 				]
 			}
@@ -365,17 +365,17 @@ export const DOC_PAGES: DocPage[] = [
 					},
 					{
 						method: 'GET',
-						path: '/v1/harmony/status',
+						path: '/v1/swarm/status',
 						summary: 'Inspect connected peers, assigned layer spans, and pipeline coverage.'
 					},
 					{
 						method: 'GET',
-						path: '/v1/harmony/recommend',
+						path: '/v1/swarm/recommend',
 						summary: 'Return ranked SetupRecommendation blueprints for the live cluster.'
 					},
 					{
 						method: 'POST',
-						path: '/v1/harmony/profile',
+						path: '/v1/swarm/profile',
 						summary: 'Persist updated node-profile.json workload or donation preset settings.'
 					},
 					{

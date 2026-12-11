@@ -12,6 +12,23 @@
 	const pageDesc =
 		'Connect TypeScript (@harmony-sovereign/sdk), Python (harmony-sovereign), and MCP v2 (@harmony-sovereign/mcp-server) to your private AI cluster.';
 
+	const tsClientSnippet = `import { HarmonySovereignClient } from '@harmony-sovereign/sdk';
+
+const client = new HarmonySovereignClient({
+  baseUrl: 'http://127.0.0.1:8787'
+});
+
+const status = await client.cluster.status();
+const hits = await client.rag.query({ query: 'QUIC mTLS PeerId pinning', topK: 5 });
+const research = await client.research.deep({ query: 'Summarize LAN architecture', maxIterations: 3 });`;
+
+	const pyClientSnippet = `from harmony_sovereign import HarmonySovereignClient
+
+with HarmonySovereignClient(base_url="http://127.0.0.1:8787") as client:
+    status = client.cluster.status()
+    hits = client.rag.query("QUIC mTLS PeerId pinning", top_k=5)
+    research = client.research.deep("Summarize LAN architecture", max_iterations=3)`;
+
 	const jsonLd = buildPageSchemaGraph({
 		canonicalPath: '/sdks',
 		title: pageTitle,
@@ -70,6 +87,10 @@
 			<CodeCopyBlock label="TypeScript SDK (npm)" code="npm install @harmony-sovereign/sdk" />
 			<CodeCopyBlock label="MCP v2 Server (npm)" code="npx -y @harmony-sovereign/mcp-server" />
 		</div>
+		<div class="sdk-code-grid">
+			<CodeCopyBlock label="TypeScript Client (HarmonySovereignClient)" code={tsClientSnippet} />
+			<CodeCopyBlock label="Python Client (base_url for :8787)" code={pyClientSnippet} />
+		</div>
 	</section>
 
 	<EcosystemLinks />
@@ -78,6 +99,11 @@
 		<h2>2. Core OpenAI, RAG &amp; A2A gateway endpoints</h2>
 		<EndpointSpec
 			endpoints={[
+				{
+					method: 'GET',
+					path: '/v1/swarm/status',
+					summary: 'Live mesh peer table, assigned layer slices, and healthy pipeline replica count.'
+				},
 				{
 					method: 'POST',
 					path: '/v1/chat/completions',
@@ -119,5 +145,6 @@
 	.page-section { margin-top: 36px; margin-bottom: 36px; }
 	.page-section h2 { font-size: 1.32rem; margin-bottom: 14px; }
 	.install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+	.sdk-code-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
 	.related-links { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid var(--hairline); }
 </style>

@@ -10,7 +10,7 @@ Harmony cleanly separates **air-gapped local reasoning** from **opt-in external 
 
 ### 1. Inbound Agent Access (MCP v2, A2A & Starlark Deep Research)
 
-- **MCP v2 Server (`@harmony-sovereign/mcp-server`):** External IDEs and coding agents (Claude Desktop, Cursor, Cline, Windsurf, VS Code Copilot) connect over `stdio` or Streamable HTTP (`/mcp`) to run `harmony_search_knowledge`, `harmony_deep_research`, and `rag_*` document tools against your local cluster.
+- **MCP v2 Server (`@harmony-sovereign/mcp-server`):** External IDEs and coding agents (Claude Desktop, Cursor, Cline, Windsurf, VS Code Copilot) connect over `stdio` or Streamable HTTP (`/mcp`) to run `swarm_search_knowledge`, `swarm_deep_research`, and `rag_*` document tools against your local cluster.
 - **Starlark Deep Research (`POST /v1/research/deep`):** Executes sandboxed recursive Starlark sub-query workflows across Federated RAG (`/v1/rag/query`) without exposing raw local documents outside your LAN.
 - **Agent-to-Agent (`A2A`):** Advertises capabilities at `GET /.well-known/agent.json` and accepts asynchronous task delegation via `POST /v1/a2a/tasks` and `GET /v1/a2a/tasks/{id}`.
 
@@ -21,14 +21,14 @@ Harmony cleanly separates **air-gapped local reasoning** from **opt-in external 
 
 ### 3. Security Boundary & Air-Gapped Receipts
 
-- **Strict Air-Gapped Core:** `harmony-node` makes **zero unsolicited outbound network calls** by default. Weights, KV caches, and `--knowledge-dir` indexes stay strictly on your local machines over zero-CA mutual TLS 1.3 QUIC (`UDP :7777`).
+- **Strict Air-Gapped Core:** The `harmony` daemon (`node-daemon`) and embeddable `harmony-node` contributor crate make **zero unsolicited outbound network calls** by default. Weights, KV caches, and `--knowledge-dir` indexes stay strictly on your local machines over zero-CA mutual TLS 1.3 QUIC (`UDP :7777`).
 - **Opt-In Orchestration Layer:** External web search and SaaS integrations occur explicitly at the SDK or MCP client layer—never silently inside the inference daemon.
-- **Cryptographic Receipts (`HARMONY_RECEIPTS_PATH`):** Set `HARMONY_RECEIPTS_PATH` to persist signed/verifiable execution receipts (`Ed25519` WorkReceipts and tool-run audit trails) for compliance and reproducibility.
+- **Cryptographic Receipts (`--audit-log-path` / `HARMONY_RECEIPTS_PATH`):** Pass `--audit-log-path` on the gateway to emit `Ed25519`-signed `WorkReceipt` JSONL logs verifiable offline via `HARMONY_RECEIPTS_PATH` in the SDKs for compliance and reproducibility.
 
 ```mermaid
 flowchart LR
-    U["User Prompt (IDE / CLI / App)"] --> H["Harmony Local Inference & Federated RAG (harmony-node)"]
-    H <-->|"Inbound MCP v2 (stdio / /mcp) & Outbound OpenAI tools"| G["SDK / MCP Orchestration Gateway (:8787 · HARMONY_RECEIPTS_PATH)"]
+    U["User Prompt (IDE / CLI / App)"] --> H["Harmony Local Inference & Federated RAG (harmony / node-daemon)"]
+    H <-->|"Inbound MCP v2 (stdio / /mcp) & Outbound OpenAI tools"| G["SDK / MCP Orchestration Gateway (:8787 · --audit-log-path)"]
     G -->|"Opt-in External Calls"| E["Web Search (SearXNG / Brave / Tavily) · SQL · Third-Party MCP · A2A Peers"]
 ```
 
@@ -42,7 +42,7 @@ flowchart LR
       "args": ["-y", "@harmony-sovereign/mcp-server"],
       "env": {
         "HARMONY_GATEWAY_URL": "http://127.0.0.1:8787",
-        "HARMONY_RECEIPTS_PATH": "~/.harmony/receipts.jsonl"
+        "HARMONY_API_KEY": "optional-bearer-token"
       }
     }
   }

@@ -8,9 +8,9 @@ This document outlines both the **Harmony Sovereign hybrid agentic workload arch
 
 Harmony enforces a clean separation between **air-gapped local inference/RAG** and **explicit external tool execution**:
 
-1. **Air-Gapped Inference & Federated RAG (`harmony-node`):** Transformer layer slices (`[start..end)`) run across local peers over CA-less mutual TLS 1.3 QUIC (`UDP :7777`). Private documents indexed via `--knowledge-dir` remain on their owning host and are queried locally through RAGRoute (`64-bit LSH` + `2048-bit Bloom` + Tantivy BM25 + TurboQuant 3.5-bit vectors) at `POST /v1/rag/query` or recursive Starlark loops (`POST /v1/research/deep`). `harmony-node` makes zero unsolicited outbound network calls.
+1. **Air-Gapped Inference & Federated RAG (`harmony` / `node-daemon` + `harmony-node`):** Transformer layer slices (`[start..end)`) run across local peers over CA-less mutual TLS 1.3 QUIC (`UDP :7777`) via the `harmony` (`node-daemon`) runtime, while `harmony-node` provides the embeddable Rust knowledge-contributor crate. Private documents indexed via `--knowledge-dir` remain on their owning host and are queried locally through RAGRoute (`64-bit LSH` + `2048-bit Bloom` + Tantivy BM25 + TurboQuant 3.5-bit vectors) at `POST /v1/rag/query` or recursive Starlark loops (`POST /v1/research/deep`). Both runtimes make zero unsolicited outbound network calls.
 2. **Explicit SDK / MCP Orchestration Layer:** Inbound IDE agents (`Claude Desktop`, `Cursor`, `Cline`, `Windsurf`) connect via `npx -y @harmony-sovereign/mcp-server` (`stdio` or `/mcp`), while outbound function calling (`tools` on `POST /v1/chat/completions`) and `A2A` delegation (`POST /v1/a2a/tasks`) execute strictly inside the SDK/MCP orchestrator.
-3. **Verifiable Execution Receipts:** When `HARMONY_RECEIPTS_PATH` is configured, tool invocations, model inference steps, and research runs emit cryptographic execution receipts (`Ed25519` WorkReceipts).
+3. **Verifiable Execution Receipts:** When `--audit-log-path` is configured on the gateway, tool invocations, model inference steps, and research runs emit `Ed25519`-signed `WorkReceipt` JSONL logs verifiable offline via `HARMONY_RECEIPTS_PATH`.
 
 ### Agentic Sequence Diagram
 
@@ -19,7 +19,7 @@ sequenceDiagram
     autonumber
     participant U as "User"
     participant O as "Agent Orchestrator / IDE Client"
-    participant H as "Local harmony-node (Air-Gapped)"
+    participant H as "Local harmony Runtime (Air-Gapped)"
     participant E as "External Web Search / Third-Party API"
     participant R as "Federated RAG (/v1/rag/query)"
 
@@ -32,7 +32,7 @@ sequenceDiagram
     O->>R: Query private local corpus (/v1/rag/query or /v1/research/deep)
     R-->>O: Return LSH-routed local chunks + peer attributions
     O->>H: POST /v1/chat/completions (tool result + local RAG context)
-    H-->>O: Grounded synthesis + cryptographic receipt (HARMONY_RECEIPTS_PATH)
+    H-->>O: Grounded synthesis + Ed25519 receipt (--audit-log-path / HARMONY_RECEIPTS_PATH)
     O-->>U: Final cited response with local + external provenance
 ```
 

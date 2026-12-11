@@ -136,7 +136,7 @@
 							aria-pressed={selected.isCudaVariant}
 							onclick={toggleCudaVariant}
 						>
-							{selected.isCudaVariant ? '✓ NVIDIA CUDA 12.4' : 'Switch to NVIDIA CUDA'}
+							{selected.isCudaVariant ? '✓ NVIDIA CUDA 12.6' : 'Switch to NVIDIA CUDA'}
 						</button>
 					{/if}
 
