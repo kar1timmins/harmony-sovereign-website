@@ -21,6 +21,12 @@
 	"/hardware": [
 		"src/routes/+layout.ts"
 	],
+	"/llms-full.txt": [
+		"src/routes/llms-full.txt/+server.ts"
+	],
+	"/llms.txt": [
+		"src/routes/llms.txt/+server.ts"
+	],
 	"/quickstart": [
 		"src/routes/+layout.ts"
 	],

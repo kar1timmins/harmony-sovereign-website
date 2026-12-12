@@ -7,10 +7,10 @@ function __memo(fn) {
 return {
 	appDir: "_app",
 	appPath: "_app",
-	assets: new Set([".nojekyll","apple-touch-icon.png","CNAME","favicon-32x32.png","favicon.ico","favicon.svg","icon-192.png","icon-512.png","llms-full.txt","llms.txt","new_logo_harmony.jpeg","og-image.png","og-image.svg","robots.txt","site.webmanifest"]),
-	mimeTypes: {".png":"image/png",".svg":"image/svg+xml",".txt":"text/plain",".jpeg":"image/jpeg",".webmanifest":"application/manifest+json"},
+	assets: new Set([".nojekyll","apple-touch-icon.png","CNAME","favicon-32x32.png","favicon.ico","favicon.svg","icon-192.png","icon-512.png","new_logo_harmony.jpeg","og-image.png","og-image.svg","robots.txt","site.webmanifest"]),
+	mimeTypes: {".png":"image/png",".svg":"image/svg+xml",".jpeg":"image/jpeg",".txt":"text/plain",".webmanifest":"application/manifest+json"},
 	_: {
-		client: {start:"_app/immutable/entry/start.hQGxxjtB.js",app:"_app/immutable/entry/app.Cnf_jJpy.js",imports:["_app/immutable/entry/start.hQGxxjtB.js","_app/immutable/chunks/B5krtNHg.js","_app/immutable/chunks/DbfIBmqO.js","_app/immutable/chunks/DktooVsq.js","_app/immutable/chunks/DF8UgfK2.js","_app/immutable/chunks/-UyI9lYi.js","_app/immutable/entry/app.Cnf_jJpy.js","_app/immutable/chunks/DbfIBmqO.js","_app/immutable/chunks/DF8UgfK2.js","_app/immutable/chunks/OoOYIIsp.js","_app/immutable/chunks/D4Ll0zCR.js","_app/immutable/chunks/yMRSZ-9e.js","_app/immutable/chunks/BTtmLa05.js","_app/immutable/chunks/CtIKlk6q.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
+		client: {start:"_app/immutable/entry/start.BfIMCKe3.js",app:"_app/immutable/entry/app.CDNQ9APP.js",imports:["_app/immutable/entry/start.BfIMCKe3.js","_app/immutable/chunks/DqQyNfgu.js","_app/immutable/chunks/DbfIBmqO.js","_app/immutable/chunks/mm9MVsaP.js","_app/immutable/chunks/DF8UgfK2.js","_app/immutable/chunks/-UyI9lYi.js","_app/immutable/entry/app.CDNQ9APP.js","_app/immutable/chunks/DbfIBmqO.js","_app/immutable/chunks/DF8UgfK2.js","_app/immutable/chunks/OoOYIIsp.js","_app/immutable/chunks/D4Ll0zCR.js","_app/immutable/chunks/yMRSZ-9e.js","_app/immutable/chunks/BTtmLa05.js","_app/immutable/chunks/CtIKlk6q.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
 		nodes: [
 			__memo(() => import('./nodes/0.js')),
 			__memo(() => import('./nodes/1.js')),
@@ -69,6 +69,20 @@ return {
 				params: [],
 				page: { layouts: [0,], errors: [1,], leaf: 8 },
 				endpoint: null
+			},
+			{
+				id: "/llms-full.txt",
+				pattern: /^\/llms-full\.txt\/?$/,
+				params: [],
+				page: null,
+				endpoint: __memo(() => import('./entries/endpoints/llms-full.txt/_server.ts.js'))
+			},
+			{
+				id: "/llms.txt",
+				pattern: /^\/llms\.txt\/?$/,
+				params: [],
+				page: null,
+				endpoint: __memo(() => import('./entries/endpoints/llms.txt/_server.ts.js'))
 			},
 			{
 				id: "/quickstart",

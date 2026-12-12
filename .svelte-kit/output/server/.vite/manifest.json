@@ -167,6 +167,10 @@
       "_server.js"
     ]
   },
+  "_llmsTxt.js": {
+    "file": "chunks/llmsTxt.js",
+    "name": "llmsTxt"
+  },
   "_root.js": {
     "file": "chunks/root.js",
     "name": "root"
@@ -382,6 +386,26 @@
     ],
     "css": [
       "_app/immutable/assets/_page.Dn4nhP08.css"
+    ]
+  },
+  "src/routes/llms-full.txt/+server.ts": {
+    "file": "entries/endpoints/llms-full.txt/_server.ts.js",
+    "name": "entries/endpoints/llms-full.txt/_server.ts",
+    "src": "src/routes/llms-full.txt/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_downloads.js",
+      "_llmsTxt.js"
+    ]
+  },
+  "src/routes/llms.txt/+server.ts": {
+    "file": "entries/endpoints/llms.txt/_server.ts.js",
+    "name": "entries/endpoints/llms.txt/_server.ts",
+    "src": "src/routes/llms.txt/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_downloads.js",
+      "_llmsTxt.js"
     ]
   },
   "src/routes/quickstart/+page.svelte": {

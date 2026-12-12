@@ -16,6 +16,7 @@ import {
 } from '../src/lib/downloads.ts';
 
 test('release URLs are pinned to HARMONY_RELEASE_VERSION instead of /releases/latest/download', () => {
+	assert.equal(HARMONY_REPO_BASE, 'https://github.com/harmony-sovereign/harmony');
 	assert.equal(
 		HARMONY_DOWNLOAD_BASE_URL,
 		`https://github.com/harmony-sovereign/harmony/releases/download/${HARMONY_RELEASE_VERSION}`
