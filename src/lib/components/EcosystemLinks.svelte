@@ -24,12 +24,12 @@
 			<h2 id="ecosystem-heading">Ecosystem packages, SDKs &amp; community</h2>
 			<p class="section-lead">
 				Connect existing editor agents, TypeScript or Python services, and cluster nodes with
-				AGPL-3.0-only / COMMERCIAL.md dual-licensed client libraries and MCP tooling.
+				Apache-2.0 client libraries and MCP tooling (core runtime dual-licensed under AGPL-3.0-only / COMMERCIAL.md).
 			</p>
 		</div>
 
 		<div class="ledger-table">
-			{#each ECOSYSTEM_ITEMS as item}
+			{#each ECOSYSTEM_ITEMS as item (item.id)}
 				<div class="ledger-row">
 					<div class="ledger-identity">
 						<h3>{item.name}</h3>

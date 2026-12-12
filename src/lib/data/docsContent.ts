@@ -258,7 +258,7 @@ export const DOC_PAGES: DocPage[] = [
 			{
 				heading: '3. Dual Licensing & Governance (AGPL-3.0-only + COMMERCIAL.md)',
 				paragraphs: [
-					'The harmony runtime, wire protocol, TypeScript/Python SDKs, and MCP server are free for personal home labs, individual developers, research, and open-source projects under LICENSE-AGPL (AGPL-3.0-only): https://github.com/harmony-sovereign/harmony/blob/main/LICENSE-AGPL.',
+					'The harmony runtime (node-daemon, compute-plane, latency-engine) is free for personal home labs, individual developers, research, and open-source projects under LICENSE-AGPL (AGPL-3.0-only): https://github.com/harmony-sovereign/harmony/blob/main/LICENSE-AGPL. The wire protocol (protocol), embeddable contributor crate (harmony-node), TypeScript/Python SDKs, and MCP server are permissively licensed under Apache-2.0 (LICENSE-APACHE).',
 					'Commercial, office, or corporate production deployments that do not disclose network-service source under AGPL-3.0 require a Commercial License under COMMERCIAL.md (https://github.com/harmony-sovereign/harmony/blob/main/COMMERCIAL.md). Upstream contributions follow CLA.md (https://github.com/harmony-sovereign/harmony/blob/main/CLA.md). Open-weight models loaded by users (e.g. Qwen 2.5, Llama 3.3) retain their own upstream licenses.'
 				]
 			}
@@ -272,7 +272,7 @@ export const DOC_PAGES: DocPage[] = [
 			'Connect Claude Desktop, Cursor, Windsurf, Cline, or VS Code Copilot to your local Harmony gateway via @harmony-sovereign/mcp-server.',
 		sections: [
 			{
-				heading: '1. Exposed MCP tools (AGPL-3.0-only / COMMERCIAL.md)',
+				heading: '1. Exposed MCP tools (Apache-2.0)',
 				paragraphs: [
 					'The official @harmony-sovereign/mcp-server package bridges your AI coding assistant to your private federated RAG corpus and recursive Starlark deep-research engine over stdio or Streamable HTTP (/mcp).'
 				],

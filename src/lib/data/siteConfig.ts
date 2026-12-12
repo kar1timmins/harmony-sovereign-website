@@ -120,7 +120,7 @@ export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
     name: "TypeScript SDK",
     packageOrHandle: "@harmony-sovereign/sdk",
     summary:
-      "Typed client libraries under AGPL-3.0-only for home/OSS, or COMMERCIAL.md for proprietary apps.",
+      "Typed client libraries under Apache-2.0 for commercial, proprietary, and open-source apps.",
     command: "npm install @harmony-sovereign/sdk",
     href: SITE_CONFIG.npmSdkUrl,
     external: true,
@@ -131,7 +131,7 @@ export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
     name: "Python SDK",
     packageOrHandle: "harmony-sovereign",
     summary:
-      "Python client libraries under AGPL-3.0-only for home/OSS, or COMMERCIAL.md for proprietary apps.",
+      "Python client libraries under Apache-2.0 for commercial, proprietary, and open-source apps.",
     command: "pip install harmony-sovereign",
     href: SITE_CONFIG.pypiSdkUrl,
     external: true,

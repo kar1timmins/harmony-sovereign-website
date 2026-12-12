@@ -66,7 +66,7 @@ export function getHarmonyInstallCommands(
 			label: 'TypeScript SDK (npm: @harmony-sovereign/sdk)',
 			command: 'npm install @harmony-sovereign/sdk',
 			sourceUrl: SITE_CONFIG.npmSdkUrl,
-			notes: 'TypeScript/JavaScript SDK under AGPL-3.0-only / COMMERCIAL.md.'
+			notes: 'TypeScript/JavaScript SDK under Apache-2.0.'
 		},
 		{
 			id: 'npm-mcp',

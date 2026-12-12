@@ -9,7 +9,7 @@ import error from '../shared/error-template.js';
 export const options = {
 	app_template_contains_nonce: false,
 	async: false,
-	csp: {"mode":"auto","directives":{"upgrade-insecure-requests":false,"block-all-mixed-content":false},"reportOnly":{"upgrade-insecure-requests":false,"block-all-mixed-content":false}},
+	csp: {"mode":"hash","directives":{"default-src":["self"],"connect-src":["self"],"font-src":["self"],"img-src":["self","data:"],"object-src":["none"],"script-src":["self"],"style-src":["self","unsafe-inline"],"base-uri":["self"],"form-action":["self"],"upgrade-insecure-requests":false,"block-all-mixed-content":false},"reportOnly":{"upgrade-insecure-requests":false,"block-all-mixed-content":false}},
 	csrf_check_origin: true,
 	csrf_trusted_origins: [],
 	embedded: false,
@@ -23,10 +23,10 @@ export const options = {
 	service_worker_options: undefined,
 	server_error_boundaries: false,
 	templates: {
-		app: ({ head, body, assets, nonce, env }) => "<!doctype html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\" />\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\r\n\t\t<link rel=\"icon\" href=\"" + assets + "/favicon.ico\" sizes=\"any\" />\r\n\t\t<link rel=\"icon\" href=\"" + assets + "/favicon-32x32.png\" sizes=\"32x32\" type=\"image/png\" />\r\n\t\t<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"" + assets + "/apple-touch-icon.png\" />\r\n\t\t<link rel=\"manifest\" href=\"" + assets + "/site.webmanifest\" />\r\n\t\t<link rel=\"alternate\" type=\"text/markdown\" href=\"/llms.txt\" title=\"LLM Documentation Index\" />\r\n\t\t<meta name=\"theme-color\" content=\"#F7F6F2\" />\r\n\t\t<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n\t\t<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin=\"anonymous\" />\r\n\t\t<link\r\n\t\t\thref=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap\"\r\n\t\t\trel=\"stylesheet\"\r\n\t\t/>\r\n\t\t" + head + "\r\n\t</head>\r\n\t<body>\r\n\t\t<div style=\"display: contents\">" + body + "</div>\r\n\t</body>\r\n</html>\r\n",
+		app: ({ head, body, assets, nonce, env }) => "<!doctype html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\" />\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\r\n\t\t<link rel=\"icon\" href=\"" + assets + "/favicon.ico\" sizes=\"any\" />\r\n\t\t<link rel=\"icon\" href=\"" + assets + "/favicon-32x32.png\" sizes=\"32x32\" type=\"image/png\" />\r\n\t\t<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"" + assets + "/apple-touch-icon.png\" />\r\n\t\t<link rel=\"manifest\" href=\"" + assets + "/site.webmanifest\" />\r\n\t\t<link rel=\"alternate\" type=\"text/markdown\" href=\"/llms.txt\" title=\"LLM Documentation Index\" />\r\n\t\t<meta name=\"theme-color\" content=\"#F7F6F2\" />\r\n\t\t<meta name=\"referrer\" content=\"strict-origin-when-cross-origin\" />\r\n\t\t" + head + "\r\n\t</head>\r\n\t<body>\r\n\t\t<div style=\"display: contents\">" + body + "</div>\r\n\t</body>\r\n</html>\r\n",
 		error
 	},
-	version_hash: "166e73l"
+	version_hash: "16vkila"
 };
 
 export async function get_hooks() {
