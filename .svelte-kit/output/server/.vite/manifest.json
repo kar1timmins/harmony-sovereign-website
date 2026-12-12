@@ -392,6 +392,7 @@
     "imports": [
       "_Footer.js",
       "_schema.js",
+      "_downloads.js",
       "_InteractiveCliWizard.js",
       "_CodeCopyBlock.js",
       "_SpecTable.js",

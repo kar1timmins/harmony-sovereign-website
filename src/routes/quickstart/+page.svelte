@@ -73,7 +73,6 @@
 			VRAM, save <code>~/.harmony/config.toml</code>, and print a copyable <code>swarm://</code>
 			join URI for additional machines.
 		</p>
-		<DownloadHeroBar embedded={true} />
 		<InteractiveCliWizard embedded={true} />
 	</section>
 

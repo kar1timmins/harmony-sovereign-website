@@ -155,6 +155,5 @@ function InteractiveCliWizard($$renderer, $$props) {
   });
 }
 export {
-  DownloadHeroBar as D,
   InteractiveCliWizard as I
 };
