@@ -118,7 +118,14 @@ test('generated llms.txt and llms-full.txt use pinned release URLs and verified 
 		assert.ok(content.includes('sha256sum -c -'), `${name} must include sha256sum check`);
 		assert.ok(content.includes('shasum -a 256 -c -'), `${name} must include shasum check`);
 		assert.ok(content.includes('Get-FileHash'), `${name} must include PowerShell Get-FileHash check`);
+		assert.ok(content.includes('--air-gapped'), `${name} must document --air-gapped`);
+		assert.ok(content.includes('--rotate-token'), `${name} must document --rotate-token`);
+		assert.ok(content.includes('/readyz'), `${name} must document /readyz`);
 	}
+	assert.ok(
+		buildLlmsFullTxt(ctx).includes('Apache-2.0'),
+		'llms-full.txt must document Apache-2.0 licensing for SDKs/MCP/protocol'
+	);
 });
 
 test('HARMONY_RELEASE_VERSION defaults to v0.1.0 and respects env override across llms outputs', () => {

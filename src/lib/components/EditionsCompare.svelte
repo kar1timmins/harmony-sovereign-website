@@ -18,9 +18,9 @@
 		{
 			capability: 'Runtime, SDKs, MCP & wire protocol',
 			openSource:
-				'Full harmony runtime, wire protocol, TypeScript/Python SDKs & MCP server under GNU AGPLv3 (LICENSE-AGPL)',
+				'Core harmony runtime under AGPL-3.0-only (LICENSE-AGPL); wire protocol (protocol), harmony-node, TypeScript/Python SDKs & MCP server under Apache-2.0',
 			enterprise:
-				'Commercial exemption across harmony runtime, SDKs & MCP server plus Corporate CLA (CLA.md) & legal indemnification'
+				'Commercial exemption across core harmony runtime (Apache-2.0 SDKs/MCP/protocol already allow proprietary embedding) plus Corporate CLA (CLA.md) & legal indemnification'
 		},
 		{
 			capability: 'Identity & access control',
@@ -91,12 +91,14 @@
 		<p class="licensing-footnote">
 			<strong>Note on model weights &amp; contributors:</strong> Open-weight models loaded by users
 			(such as <span class="mono">Qwen 2.5</span> or <span class="mono">Llama 3.3</span>) retain
-			their respective upstream model licenses, while the <span class="mono">harmony</span> runtime
-			and SDKs are dual-licensed under
+			their respective upstream model licenses. The core <span class="mono">harmony</span> runtime
+			is dual-licensed under
 			<a href={SITE_CONFIG.licenseAgplUrl} target="_blank" rel="noopener noreferrer" class="inline-link mono">LICENSE-AGPL</a>
 			(<span class="mono">AGPL-3.0-only</span>) and
-			<a href={SITE_CONFIG.commercialUrl} target="_blank" rel="noopener noreferrer" class="inline-link mono">COMMERCIAL.md</a>.
-			Upstream contributions are governed by
+			<a href={SITE_CONFIG.commercialUrl} target="_blank" rel="noopener noreferrer" class="inline-link mono">COMMERCIAL.md</a>,
+			while <span class="mono">protocol</span>, <span class="mono">harmony-node</span>, and the
+			TypeScript/Python SDKs &amp; MCP server are permissively licensed under
+			<span class="mono">Apache-2.0</span>. Upstream contributions are governed by
 			<a href={SITE_CONFIG.claUrl} target="_blank" rel="noopener noreferrer" class="inline-link mono">CLA.md</a>.
 		</p>
 	</div>

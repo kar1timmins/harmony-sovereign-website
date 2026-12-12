@@ -26,7 +26,7 @@ export const options = {
 		app: ({ head, body, assets, nonce, env }) => "<!doctype html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\" />\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\r\n\t\t<link rel=\"icon\" href=\"" + assets + "/favicon.ico\" sizes=\"any\" />\r\n\t\t<link rel=\"icon\" href=\"" + assets + "/favicon-32x32.png\" sizes=\"32x32\" type=\"image/png\" />\r\n\t\t<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"" + assets + "/apple-touch-icon.png\" />\r\n\t\t<link rel=\"manifest\" href=\"" + assets + "/site.webmanifest\" />\r\n\t\t<link rel=\"alternate\" type=\"text/markdown\" href=\"/llms.txt\" title=\"LLM Documentation Index\" />\r\n\t\t<meta name=\"theme-color\" content=\"#F7F6F2\" />\r\n\t\t<meta name=\"referrer\" content=\"strict-origin-when-cross-origin\" />\r\n\t\t" + head + "\r\n\t</head>\r\n\t<body>\r\n\t\t<div style=\"display: contents\">" + body + "</div>\r\n\t</body>\r\n</html>\r\n",
 		error
 	},
-	version_hash: "16vkila"
+	version_hash: "1tnx9dg"
 };
 
 export async function get_hooks() {

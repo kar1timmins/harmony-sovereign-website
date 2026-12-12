@@ -22,7 +22,8 @@
 				home and office hardware.
 			</p>
 			<p class="footer-legal mono">
-				Runtime &amp; SDKs: <a href={SITE_CONFIG.licenseAgplUrl} target="_blank" rel="noopener noreferrer">AGPL-3.0-only</a> (Home Free) ·
+				Core Runtime: <a href={SITE_CONFIG.licenseAgplUrl} target="_blank" rel="noopener noreferrer">AGPL-3.0-only</a> (Home Free) ·
+				SDKs &amp; MCP: Apache-2.0 ·
 				<a href={SITE_CONFIG.commercialUrl} target="_blank" rel="noopener noreferrer">COMMERCIAL.md</a> (Office/Enterprise) ·
 				<a href={SITE_CONFIG.claUrl} target="_blank" rel="noopener noreferrer">CLA.md</a>
 			</p>

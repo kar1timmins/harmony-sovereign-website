@@ -207,8 +207,8 @@ function EditionsCompare($$renderer, $$props) {
       },
       {
         capability: "Runtime, SDKs, MCP & wire protocol",
-        openSource: "Full harmony runtime, wire protocol, TypeScript/Python SDKs & MCP server under GNU AGPLv3 (LICENSE-AGPL)",
-        enterprise: "Commercial exemption across harmony runtime, SDKs & MCP server plus Corporate CLA (CLA.md) & legal indemnification"
+        openSource: "Core harmony runtime under AGPL-3.0-only (LICENSE-AGPL); wire protocol (protocol), harmony-node, TypeScript/Python SDKs & MCP server under Apache-2.0",
+        enterprise: "Commercial exemption across core harmony runtime (Apache-2.0 SDKs/MCP/protocol already allow proprietary embedding) plus Corporate CLA (CLA.md) & legal indemnification"
       },
       {
         capability: "Identity & access control",
@@ -240,9 +240,10 @@ function EditionsCompare($$renderer, $$props) {
     }
     $$renderer2.push(`<!--]--></tbody></table></div> <p class="licensing-footnote svelte-1heo91a"><strong>Note on model weights &amp; contributors:</strong> Open-weight models loaded by users
 			(such as <span class="mono">Qwen 2.5</span> or <span class="mono">Llama 3.3</span>) retain
-			their respective upstream model licenses, while the <span class="mono">harmony</span> runtime
-			and SDKs are dual-licensed under <a${attr("href", SITE_CONFIG.licenseAgplUrl)} target="_blank" rel="noopener noreferrer" class="inline-link mono svelte-1heo91a">LICENSE-AGPL</a> (<span class="mono">AGPL-3.0-only</span>) and <a${attr("href", SITE_CONFIG.commercialUrl)} target="_blank" rel="noopener noreferrer" class="inline-link mono svelte-1heo91a">COMMERCIAL.md</a>.
-			Upstream contributions are governed by <a${attr("href", SITE_CONFIG.claUrl)} target="_blank" rel="noopener noreferrer" class="inline-link mono svelte-1heo91a">CLA.md</a>.</p></div></section>`);
+			their respective upstream model licenses. The core <span class="mono">harmony</span> runtime
+			is dual-licensed under <a${attr("href", SITE_CONFIG.licenseAgplUrl)} target="_blank" rel="noopener noreferrer" class="inline-link mono svelte-1heo91a">LICENSE-AGPL</a> (<span class="mono">AGPL-3.0-only</span>) and <a${attr("href", SITE_CONFIG.commercialUrl)} target="_blank" rel="noopener noreferrer" class="inline-link mono svelte-1heo91a">COMMERCIAL.md</a>,
+			while <span class="mono">protocol</span>, <span class="mono">harmony-node</span>, and the
+			TypeScript/Python SDKs &amp; MCP server are permissively licensed under <span class="mono">Apache-2.0</span>. Upstream contributions are governed by <a${attr("href", SITE_CONFIG.claUrl)} target="_blank" rel="noopener noreferrer" class="inline-link mono svelte-1heo91a">CLA.md</a>.</p></div></section>`);
   });
 }
 function _page($$renderer, $$props) {
@@ -288,7 +289,7 @@ function _page($$renderer, $$props) {
               name: "How is Harmony licensed for home labs vs. commercial offices?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Harmony is dual-licensed: free forever for personal home labs, research, and open-source projects under AGPL-3.0-only (LICENSE-AGPL), and available under COMMERCIAL.md for office, corporate, or proprietary production deployments without network-copyleft disclosure."
+                text: "The core Harmony runtime is dual-licensed: free forever for personal home labs, research, and open-source projects under AGPL-3.0-only (LICENSE-AGPL), and available under COMMERCIAL.md for office, corporate, or proprietary production deployments without network-copyleft disclosure. The wire protocol, harmony-node crate, TypeScript/Python SDKs, and MCP v2 server are permissively licensed under Apache-2.0."
               }
             }
           ]

@@ -57,7 +57,7 @@
             name: "How is Harmony licensed for home labs vs. commercial offices?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Harmony is dual-licensed: free forever for personal home labs, research, and open-source projects under AGPL-3.0-only (LICENSE-AGPL), and available under COMMERCIAL.md for office, corporate, or proprietary production deployments without network-copyleft disclosure.",
+              text: "The core Harmony runtime is dual-licensed: free forever for personal home labs, research, and open-source projects under AGPL-3.0-only (LICENSE-AGPL), and available under COMMERCIAL.md for office, corporate, or proprietary production deployments without network-copyleft disclosure. The wire protocol, harmony-node crate, TypeScript/Python SDKs, and MCP v2 server are permissively licensed under Apache-2.0.",
             },
           },
         ],

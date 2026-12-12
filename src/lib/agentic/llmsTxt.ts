@@ -46,7 +46,10 @@ Harmony turns heterogeneous local machines into one OpenAI-compatible inference 
 - Interactive 3-step wizard (zero flags): \`./harmony\` (macOS/Linux) or \`.\\harmony.exe\` (Windows PowerShell)
 - Scan hardware & rank models: \`./harmony scan --workload coding --preset balanced\`
 - Start OpenAI gateway + worker: \`./harmony --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --knowledge-dir ./docs serve\`
+- Issue time-bounded join invite: \`./harmony invite --ttl 1h\`
+- Rotate gateway API token: \`./harmony --rotate-token\`
 - Join another LAN node: \`./harmony --hf-model Qwen/Qwen2.5-14B-Instruct --layers auto --bootstrap-peers <HOST>:7777 contribute\`
+- Strict air-gapped enclave: \`./harmony --air-gapped --require-model-checksums --candle-model /opt/models/qwen --layers auto serve\`
 
 ## Documentation
 
@@ -60,9 +63,9 @@ Harmony turns heterogeneous local machines into one OpenAI-compatible inference 
 - [Docker & Docker Compose Deployment](https://harmonysovereign.com/docs/docker): Multi-container local cluster stacks (\`docker-compose.yml\` & \`docker-compose.sim.yml\`), standalone CPU/CUDA containers, and GPU Compose overrides.
 - [Kubernetes Cluster Deployment](https://harmonysovereign.com/docs/kubernetes): Gateway Deployment, Worker StatefulSet, headless DNS seed (\`--dns-seed\`), WSL2 hostPath setup, and UDP buffer sysctl tuning.
 - [Hardware Sizing & Memory Math](https://harmonysovereign.com/docs/hardware-sizing): 2048 MB OS RAM / 350 MB display VRAM reserves, Light/Balanced/Dedicated presets, \`pipeline_mem_gb = weight_gb * 1.20\`, and model catalog (1.5B–70B).
-- [QUIC Transport, mTLS Identity & RAG Privacy](https://harmonysovereign.com/docs/quic-security): CA-less mutual TLS 1.3 (\`PeerId = SHA-256(DER)\`), \`--cluster-secret\`, \`--allowed-peers-file\`, RAGRoute silo pruning, and AGPL-3.0-only / COMMERCIAL.md licensing.
+- [QUIC Transport, mTLS Identity & RAG Privacy](https://harmonysovereign.com/docs/quic-security): CA-less mutual TLS 1.3 (\`PeerId = SHA-256(DER)\`), \`--air-gapped\` (\`HARMONY_AIR_GAPPED=1\`), \`harmony invite --ttl\`, \`--cluster-secret-file\`, \`--api-key-file\`, \`--rotate-token\`, \`--allowed-peers-file\`, \`--http-tls-cert\`/\`--http-tls-key\`, \`--rag-private\`, \`--allow-remote-rag-write\`, \`POST /v1/swarm/peers/{peer_id}/revoke\`, and AGPL-3.0-only / COMMERCIAL.md + Apache-2.0 SDK licensing.
 - [MCP v2 Server & Editor Integration](https://harmonysovereign.com/docs/mcp-integration): Stdio and \`/mcp\` Streamable HTTP bridge for Claude Desktop, Cursor, Windsurf, Cline, and VS Code Copilot.
-- [OpenAI-Compatible & Swarm HTTP API](https://harmonysovereign.com/docs/api-reference): \`/v1/chat/completions\`, \`/v1/models\`, \`/v1/research/deep\`, \`/v1/rag/*\`, \`/v1/swarm/*\`, \`/.well-known/agent.json\`, \`/v1/a2a/tasks\`, and \`/metrics\`.
+- [OpenAI-Compatible & Swarm HTTP API](https://harmonysovereign.com/docs/api-reference): \`/v1/chat/completions\`, \`/v1/models\`, \`/v1/research/deep\`, \`/v1/rag/*\`, \`/v1/swarm/*\`, \`/.well-known/agent.json\`, \`/v1/a2a/tasks\`, \`/metrics\`, \`/healthz\`, and \`/readyz\`.
 
 ## Agentic Workloads & MCP Integration
 
@@ -180,7 +183,8 @@ Shared flags (\`--hf-model\`, \`--candle-model\`, \`--tokenizer-path\`, \`--list
 ## 3. Architecture: P2P QUIC Layer-Sliced Parallelism & Wire Protocol
 
 - **Zero-CA Mutual TLS 1.3 over QUIC (\`UDP :7777\`):** Every node generates an Ed25519/TLS leaf certificate (\`~/.harmony/identity.key\`) and derives its \`PeerId\` as the 64-character lowercase SHA-256 hex digest of its DER certificate.
-- **Admission & Discovery:** \`--cluster-secret\`, \`--allowed-peers-file\`, default UDP LAN discovery (\`--lan-discovery\`, disable with \`--no-lan-discovery\`), and repeatable \`--dns-seed <HOST[:PORT]>\` for Kubernetes or multi-subnet meshes.
+- **Admission, Air-Gap & Revocation:** Mandatory 256-bit admission (\`--cluster-secret-file\`, expiring \`harmony invite --ttl 1h\`), live \`PeerCertVerifier\` allowlist (\`--allowed-peers-file\`), \`POST /v1/swarm/peers/{peer_id}/revoke\` (\`revoked-peers.txt\`), \`--air-gapped\` (\`HARMONY_AIR_GAPPED=1\` blocking HF fetches, UDP beacons, and external DNS), \`--api-key-file\`, \`--rotate-token\`, native \`rustls\` HTTPS (\`--http-tls-cert\`/\`--http-tls-key\`), \`--rag-private\`, and \`--allow-remote-rag-write=false\` default.
+- **Discovery:** Default UDP LAN discovery (\`--lan-discovery\`, disable with \`--no-lan-discovery\` or \`--air-gapped\`), and repeatable \`--dns-seed <HOST[:PORT]>\` for Kubernetes or multi-subnet meshes.
 - **Layer-Sliced Pipeline Parallelism (\`CandleSliceBackend\`):** Each peer downloads and holds only its half-open transformer layer span \`[start..end)\`. Live \`--rebalance-on-join\` dynamically splits slices when new peers join.
 - **ASWT 40-Byte Zero-Copy Wire Framing:** Activations stream between peers with \`--wire-dtype f16\` (50% bandwidth savings vs FP32) or \`--wire-dtype int8\` (~75% bandwidth savings over WAN links).
 - **TurboQuant KV Compression:** \`--kv-quant auto\` (default) applies ~5x KV cache compression on CPU workers while keeping GPU stages in FP16.
@@ -265,19 +269,22 @@ kubectl port-forward svc/harmony-gateway 8000:80
 - \`GET /v1/rag/documents\` — List indexed documents.
 - \`DELETE /v1/rag/documents/{id}\` — Delete indexed document.
 - \`POST /v1/rag/query\` — Hybrid BM25 + TurboQuant federated retrieval.
-- \`GET /v1/swarm/status\` — Connected peers, assigned layer spans, and pipeline coverage.
+- \`GET /v1/swarm/status\` — Connected peers, assigned layer spans, \`air_gapped\` flag, and pipeline coverage.
 - \`GET /v1/swarm/recommend\` — Ranked \`SetupRecommendation\` blueprints for the live cluster.
 - \`POST /v1/swarm/profile\` — Persist \`node-profile.json\` workload or donation preset settings.
-- \`GET /.well-known/agent.json\` — Agent2Agent (A2A) capability card.
+- \`POST /v1/swarm/peers/{peer_id}/revoke\` — Permanently revoke a peer across TLS handshakes, active QUIC sessions, and \`revoked-peers.txt\`.
+- \`POST /v1/swarm/token/rotate\` — Rotate the 256-bit Bearer API token (requires \`X-Harmony-Action: rotate-token\` and same-origin check).
+- \`GET /.well-known/agent.json\` — Agent2Agent (A2A) capability card (Bearer-gated under \`--air-gapped\` or \`--require-auth-agent-card\`).
 - \`POST /v1/a2a/tasks\` & \`GET /v1/a2a/tasks/{id}\` — Asynchronous Agent2Agent task submission and inspection.
-- \`GET /metrics\` & \`GET /healthz\` — Prometheus exposition and readiness probe.
+- \`GET /metrics\`, \`GET /healthz\` & \`GET /readyz\` — Prometheus exposition, liveness probe, and unauthenticated Kubernetes pipeline readiness probe.
 
 ---
 
 ## 8. Dual Licensing & Governance
 
-- **Home, Research & Open Source:** \`AGPL-3.0-only\` (\`LICENSE-AGPL\`) — free forever for personal home labs, individual developers, research, and AGPL-compatible open-source projects.
-- **Office & Enterprise:** \`COMMERCIAL.md\` — commercial exemption for corporate, office, and proprietary production deployments without network-copyleft source disclosure, plus SSO/OIDC/SAML, PKCS#11/HSM keys, FinOps export, and SLAs.
+- **Core Runtime (Home, Research & Open Source):** \`AGPL-3.0-only\` (\`LICENSE-AGPL\`) — free forever for personal home labs, individual developers, research, and AGPL-compatible open-source projects.
+- **Permissive SDKs, MCP & Wire Protocol:** \`Apache-2.0\` (\`sdks/LICENSE-APACHE\`) — \`protocol\`, \`harmony-node\`, \`@harmony-sovereign/sdk\`, \`harmony-sovereign\` (Python), and \`@harmony-sovereign/mcp-server\` carry zero copyleft obligations for proprietary applications.
+- **Office & Enterprise:** \`COMMERCIAL.md\` — commercial exemption for corporate, office, and proprietary production deployments of the core runtime without network-copyleft source disclosure, plus SSO/OIDC/SAML, PKCS#11/HSM keys, FinOps export, and SLAs.
 - **Documentation & Discovery Links:**
   - Website: https://harmonysovereign.com/
   - Hardware Planner: https://harmonysovereign.com/hardware

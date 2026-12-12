@@ -152,7 +152,7 @@ export const ECOSYSTEM_ITEMS: EcosystemItem[] = [
     name: "Source & Issues",
     packageOrHandle: "github.com/harmony-sovereign/harmony",
     summary:
-      "Pure-Rust inference engine, runtime, wire protocol, and SDKs (AGPL-3.0-only / COMMERCIAL.md).",
+      "Pure-Rust inference runtime (AGPL-3.0-only / COMMERCIAL.md) plus Apache-2.0 wire protocol, harmony-node, SDKs, and MCP server.",
     href: SITE_CONFIG.repoUrl,
     external: true,
     ctaLabel: "GitHub Repo",

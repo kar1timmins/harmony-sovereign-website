@@ -55,6 +55,8 @@ const DOC_PAGES = [
             ["./harmony contribute", "Join an existing swarm and host an assigned or auto-sized layer slice"],
             ["./harmony scan", "Probe local RAM/VRAM/GPUs and rank models for your cluster"],
             ["./harmony setup", "Re-run the 3-step guided configuration wizard"],
+            ["./harmony invite --ttl 1h", "Generate an expiring signed swarm:// join URI without sharing raw cluster.secret"],
+            ["./harmony --rotate-token", "Rotate the 256-bit gateway Bearer API token in node-profile.json"],
             ['./harmony chat "text"', "Ask one question directly from the terminal"],
             ["./harmony bench", "Measure throughput, TTFT, and wire bandwidth savings"]
           ]
@@ -207,19 +209,27 @@ const DOC_PAGES = [
           "When dialing --bootstrap-peers <peer-id>@<host:port>, the transport pins the remote certificate digest and aborts immediately if an unexpected identity answers."
         ],
         code: {
-          label: "Pinned Cluster Admission",
-          snippet: './harmony \\\n  --cluster-secret "$HARMONY_CLUSTER_SECRET" \\\n  --allowed-peers-file ./allowed-peers.txt \\\n  --api-key "$HARMONY_API_KEY" \\\n  --rate-limit-rpm 120 \\\n  serve'
+          label: "Pinned Cluster Admission & HTTPS (Secret Files)",
+          snippet: "./harmony \\\n  --cluster-secret-file /etc/harmony/cluster.secret \\\n  --allowed-peers-file /etc/harmony/allowed-peers.txt \\\n  --api-key-file /etc/harmony/api.key \\\n  --http-tls-cert /etc/harmony/gateway.crt \\\n  --http-tls-key /etc/harmony/gateway.key \\\n  --rate-limit-rpm 120 \\\n  serve"
         }
       },
       {
-        heading: "2. Discovery & Federated RAG Silo Privacy",
+        heading: "2. Air-Gap Mode, Expiring Invites, Live Revocation & RAG Isolation",
         paragraphs: [
-          "On private or loopback listen addresses, nodes emit UDP LAN discovery beacons by default (--lan-discovery; disable with --no-lan-discovery). For multi-subnet or Kubernetes deployments, pass repeatable --dns-seed <HOST[:PORT]> flags.",
-          "Documents indexed via --knowledge-dir stay on the host that owns them. Peers advertise compact RAGRoute summaries (64-bit LSH centroids and 2048-bit lexical Bloom filters) so only relevant nodes are queried, combining Tantivy BM25 and TurboQuant 3.5-bit vectors."
+          "Pass --air-gapped (or set HARMONY_AIR_GAPPED=1) to enforce strict offline enclave operation: blocks Hugging Face HTTP fetches, disables UDP LAN discovery beacons, restricts model providers to local-filesystem local-mirror, rejects external --dns-seed resolution, gates GET /.well-known/agent.json behind Bearer auth, and defaults --rag-private=true.",
+          "Issue time-bounded invites via harmony invite --ttl 1h (swarm://...?exp=<UNIX>&sig=<BLAKE3>) so workers can join without exposing raw cluster.secret. Revoke compromised peers live via POST /v1/swarm/peers/{peer_id}/revoke (persisted to revoked-peers.txt and checked inside the TLS handshake), and rotate the gateway Bearer token at any time with harmony --rotate-token.",
+          "Documents indexed via --knowledge-dir stay on their owning host. Remote QUIC mutations are disabled by default (--allow-remote-rag-write=false), --rag-private + --rag-allowed-peers enforce read ACLs, and retrieved chunks are wrapped in <untrusted_context> XML tags with special-token neutralization."
         ]
       },
       {
-        heading: "3. Dual Licensing & Governance (AGPL-3.0-only + COMMERCIAL.md)",
+        heading: "3. Discovery & Federated RAG Silo Privacy",
+        paragraphs: [
+          "On private or loopback listen addresses, nodes emit UDP LAN discovery beacons by default (--lan-discovery; disable with --no-lan-discovery). For multi-subnet or Kubernetes deployments, pass repeatable --dns-seed <HOST[:PORT]> flags.",
+          "Peers advertise compact RAGRoute summaries (64-bit LSH centroids and 2048-bit lexical Bloom filters) so only relevant silos are queried, combining Tantivy BM25 and TurboQuant 3.5-bit vectors."
+        ]
+      },
+      {
+        heading: "4. Dual Licensing & Governance (AGPL-3.0-only + COMMERCIAL.md)",
         paragraphs: [
           "The harmony runtime (node-daemon, compute-plane, latency-engine) is free for personal home labs, individual developers, research, and open-source projects under LICENSE-AGPL (AGPL-3.0-only): https://github.com/harmony-sovereign/harmony/blob/main/LICENSE-AGPL. The wire protocol (protocol), embeddable contributor crate (harmony-node), TypeScript/Python SDKs, and MCP server are permissively licensed under Apache-2.0 (LICENSE-APACHE).",
           "Commercial, office, or corporate production deployments that do not disclose network-service source under AGPL-3.0 require a Commercial License under COMMERCIAL.md (https://github.com/harmony-sovereign/harmony/blob/main/COMMERCIAL.md). Upstream contributions follow CLA.md (https://github.com/harmony-sovereign/harmony/blob/main/CLA.md). Open-weight models loaded by users (e.g. Qwen 2.5, Llama 3.3) retain their own upstream licenses."
@@ -341,7 +351,7 @@ const DOC_PAGES = [
           {
             method: "GET",
             path: "/.well-known/agent.json",
-            summary: "Agent2Agent (A2A) capability card."
+            summary: "Agent2Agent (A2A) capability card (Bearer-gated when --air-gapped or --require-auth-agent-card is set)."
           },
           {
             method: "POST",
@@ -349,9 +359,19 @@ const DOC_PAGES = [
             summary: "Submit an asynchronous Agent2Agent task; inspect via GET /v1/a2a/tasks/{id}."
           },
           {
+            method: "POST",
+            path: "/v1/swarm/peers/{peer_id}/revoke",
+            summary: "Permanently revoke a peer across TLS handshakes, active QUIC sessions, and revoked-peers.txt."
+          },
+          {
+            method: "POST",
+            path: "/v1/swarm/token/rotate",
+            summary: "Rotate the 256-bit Bearer API token (requires X-Harmony-Action: rotate-token and same-origin check)."
+          },
+          {
             method: "GET",
             path: "/metrics",
-            summary: "Prometheus exposition endpoint (alongside GET /healthz readiness check)."
+            summary: "Prometheus exposition endpoint (alongside GET /healthz liveness and unauthenticated GET /readyz pipeline readiness)."
           }
         ]
       }
