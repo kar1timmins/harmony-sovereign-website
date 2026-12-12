@@ -35,7 +35,18 @@ function sitemapSummaryPlugin(): Plugin {
 	};
 }
 
+const nodeEnv = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process
+	?.env;
+const harmonyReleaseVersion =
+	nodeEnv?.HARMONY_RELEASE_VERSION?.trim() ||
+	nodeEnv?.VITE_HARMONY_RELEASE_VERSION?.trim() ||
+	'v0.1.0';
+
 export default defineConfig({
+	define: {
+		'process.env.HARMONY_RELEASE_VERSION': JSON.stringify(harmonyReleaseVersion),
+		'import.meta.env.VITE_HARMONY_RELEASE_VERSION': JSON.stringify(harmonyReleaseVersion)
+	},
 	plugins: [sveltekit(), sitemapSummaryPlugin()]
 });
 

@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import test from 'node:test';
+import { buildLlmsFullTxt, buildLlmsTxt } from '../src/lib/agentic/llmsTxt.ts';
 import {
 	HARMONY_DOWNLOAD_BASE_URL,
 	HARMONY_RELEASE_TAG_URL,
 	HARMONY_RELEASE_VERSION,
+	HARMONY_REPO_BASE,
 	HARMONY_SHA256SUMS_URL,
 	PLATFORM_DOWNLOADS,
 	PREBUILT_DOWNLOADS,
-	PREBUILT_DOWNLOAD_URLS
+	PREBUILT_DOWNLOAD_URLS,
+	getPlatformDownload
 } from '../src/lib/downloads.ts';
 
 test('release URLs are pinned to HARMONY_RELEASE_VERSION instead of /releases/latest/download', () => {
@@ -87,20 +90,61 @@ test('all prebuilt install commands verify SHA256SUMS.txt before chmod/execution
 	assert.ok(intel && !intel.isPrebuilt);
 });
 
-test('static llms.txt and llms-full.txt use pinned release URLs and verified commands', () => {
-	const rootDir = resolve(import.meta.dirname, '..');
-	for (const relPath of ['static/llms.txt', 'static/llms-full.txt']) {
-		const content = readFileSync(resolve(rootDir, relPath), 'utf8');
+test('generated llms.txt and llms-full.txt use pinned release URLs and verified commands', () => {
+	const ctx = {
+		releaseVersion: HARMONY_RELEASE_VERSION,
+		repoBase: HARMONY_REPO_BASE,
+		releaseTagUrl: HARMONY_RELEASE_TAG_URL,
+		sha256sumsUrl: HARMONY_SHA256SUMS_URL,
+		getPlatformDownload
+	};
+	for (const [name, content] of [
+		['llms.txt', buildLlmsTxt(ctx)],
+		['llms-full.txt', buildLlmsFullTxt(ctx)]
+	]) {
 		assert.ok(
 			!content.includes('/releases/latest/download/'),
-			`${relPath} must not contain unpinned /releases/latest/download/ URLs`
+			`${name} must not contain unpinned /releases/latest/download/ URLs`
 		);
 		assert.ok(
 			content.includes(`/releases/download/${HARMONY_RELEASE_VERSION}/SHA256SUMS.txt`),
-			`${relPath} must reference pinned SHA256SUMS.txt`
+			`${name} must reference pinned SHA256SUMS.txt`
 		);
-		assert.ok(content.includes('sha256sum -c -'), `${relPath} must include sha256sum check`);
-		assert.ok(content.includes('shasum -a 256 -c -'), `${relPath} must include shasum check`);
-		assert.ok(content.includes('Get-FileHash'), `${relPath} must include PowerShell Get-FileHash check`);
+		assert.ok(
+			content.includes(`/releases/tag/${HARMONY_RELEASE_VERSION}`),
+			`${name} must reference pinned release tag URL`
+		);
+		assert.ok(content.includes('sha256sum -c -'), `${name} must include sha256sum check`);
+		assert.ok(content.includes('shasum -a 256 -c -'), `${name} must include shasum check`);
+		assert.ok(content.includes('Get-FileHash'), `${name} must include PowerShell Get-FileHash check`);
 	}
+});
+
+test('HARMONY_RELEASE_VERSION defaults to v0.1.0 and respects env override across llms outputs', () => {
+	assert.equal(HARMONY_RELEASE_VERSION, 'v0.1.0');
+	const overridden = execFileSync(
+		process.execPath,
+		[
+			'--input-type=module',
+			'-e',
+			"import { buildLlmsTxt, buildLlmsFullTxt } from './src/lib/agentic/llmsTxt.ts'; import { HARMONY_RELEASE_VERSION, HARMONY_REPO_BASE, HARMONY_RELEASE_TAG_URL, HARMONY_DOWNLOAD_BASE_URL, HARMONY_SHA256SUMS_URL, getPlatformDownload } from './src/lib/downloads.ts'; const ctx = { releaseVersion: HARMONY_RELEASE_VERSION, repoBase: HARMONY_REPO_BASE, releaseTagUrl: HARMONY_RELEASE_TAG_URL, sha256sumsUrl: HARMONY_SHA256SUMS_URL, getPlatformDownload }; console.log(JSON.stringify({ HARMONY_RELEASE_VERSION, HARMONY_DOWNLOAD_BASE_URL, llms: buildLlmsTxt(ctx), llmsFull: buildLlmsFullTxt(ctx) }));"
+		],
+		{
+			cwd: resolve(import.meta.dirname, '..'),
+			env: { ...process.env, HARMONY_RELEASE_VERSION: 'v0.9.0' },
+			encoding: 'utf8'
+		}
+	);
+	const parsed = JSON.parse(overridden.trim());
+	assert.equal(parsed.HARMONY_RELEASE_VERSION, 'v0.9.0');
+	assert.equal(
+		parsed.HARMONY_DOWNLOAD_BASE_URL,
+		'https://github.com/harmony-sovereign/harmony/releases/download/v0.9.0'
+	);
+	assert.ok(parsed.llms.includes('Direct Binary Downloads (v0.9.0)'));
+	assert.ok(parsed.llms.includes('/releases/download/v0.9.0/SHA256SUMS.txt'));
+	assert.ok(!parsed.llms.includes('v0.1.0'));
+	assert.ok(parsed.llmsFull.includes('Direct Release Binaries (`v0.9.0`)'));
+	assert.ok(parsed.llmsFull.includes('/releases/download/v0.9.0/SHA256SUMS.txt'));
+	assert.ok(!parsed.llmsFull.includes('v0.1.0'));
 });

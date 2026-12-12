@@ -3,6 +3,8 @@ name: Deploy Website to GitHub Pages
 on:
   push:
     branches: ["main"]
+  repository_dispatch:
+    types: [harmony-release]
   workflow_dispatch:
 
 permissions:
@@ -31,6 +33,22 @@ jobs:
         uses: actions/configure-pages@v5
 
       - run: pnpm install --frozen-lockfile
+
+      - name: Resolve latest Harmony release version
+        env:
+          DISPATCH_VERSION: ${{ github.event.client_payload.version }}
+        run: |
+          TAG="$(curl -fsSL https://api.github.com/repos/harmony-sovereign/harmony/releases/latest | jq -r '.tag_name // empty' || true)"
+          if [ -z "$TAG" ]; then
+            TAG="${DISPATCH_VERSION}"
+          fi
+          if [ -z "$TAG" ]; then
+            TAG="v0.1.0"
+          fi
+          echo "Resolved Harmony release version: $TAG"
+          echo "HARMONY_RELEASE_VERSION=$TAG" >> "$GITHUB_ENV"
+          echo "VITE_HARMONY_RELEASE_VERSION=$TAG" >> "$GITHUB_ENV"
+
       - run: pnpm build
 
       - name: Upload Pages artifact
