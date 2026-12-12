@@ -38,7 +38,7 @@ jobs:
         env:
           DISPATCH_VERSION: ${{ github.event.client_payload.version }}
         run: |
-          TAG="$(curl -fsSL https://api.github.com/repos/harmony-sovereign/harmony/releases/latest | jq -r '.tag_name // empty' || true)"
+          TAG="$(curl -fsSL https://api.github.com/repos/kar1timmins/harmony-sovereign-harmony/releases/latest | jq -r '.tag_name // empty' || true)"
           if [ -z "$TAG" ]; then
             TAG="${DISPATCH_VERSION}"
           fi

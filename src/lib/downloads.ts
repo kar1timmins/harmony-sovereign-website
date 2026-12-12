@@ -8,7 +8,7 @@ const rawReleaseVersion =
 	'v0.1.0';
 
 export const HARMONY_RELEASE_VERSION: string = rawReleaseVersion.trim() || 'v0.1.0';
-export const HARMONY_REPO_BASE = 'https://github.com/harmony-sovereign/harmony';
+export const HARMONY_REPO_BASE = 'https://github.com/kar1timmins/harmony';
 export const HARMONY_RELEASES_LATEST_URL = `${HARMONY_REPO_BASE}/releases/latest`;
 export const HARMONY_RELEASE_TAG_URL = `${HARMONY_REPO_BASE}/releases/tag/${HARMONY_RELEASE_VERSION}`;
 export const HARMONY_DOWNLOAD_BASE_URL = `${HARMONY_REPO_BASE}/releases/download/${HARMONY_RELEASE_VERSION}`;
