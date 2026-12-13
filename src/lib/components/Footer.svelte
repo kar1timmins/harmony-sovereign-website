@@ -89,7 +89,15 @@
 					</a>
 				</li>
 				<li>
+					<a href={SITE_CONFIG.securityUrl} target="_blank" rel="noopener noreferrer">
+						SECURITY.md ↗
+					</a>
+				</li>
+				<li>
 					<a href="mailto:{SITE_CONFIG.licensingEmail}">{SITE_CONFIG.licensingEmail}</a>
+				</li>
+				<li>
+					<a href="mailto:{SITE_CONFIG.securityEmail}">{SITE_CONFIG.securityEmail}</a>
 				</li>
 			</ul>
 		</div>

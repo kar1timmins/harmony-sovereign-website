@@ -40,6 +40,7 @@ export const SITE_CONFIG = {
     "https://github.com/harmony-sovereign/harmony/blob/main/LICENSE-AGPL",
   commercialUrl:
     "https://github.com/harmony-sovereign/harmony/blob/main/COMMERCIAL.md",
+  securityUrl: "https://github.com/harmony-sovereign/harmony/blob/main/SECURITY.md",
   claUrl: "https://github.com/harmony-sovereign/harmony/blob/main/CLA.md",
   discordUrl: "https://discord.gg/kB9Jh6M6u",
   npmSdkPackage: "@harmony-sovereign/sdk",
@@ -52,6 +53,7 @@ export const SITE_CONFIG = {
   rustCrate: "harmony-node",
   licensingEmail: "sales@harmonysovereign.com",
   securityEmail: "security@harmonysovereign.com",
+
 } as const;
 
 export const TOP_LEVEL_ROUTES: TopLevelRoute[] = [
