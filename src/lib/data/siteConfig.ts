@@ -50,8 +50,8 @@ export const SITE_CONFIG = {
   pythonUrl: "https://pypi.org/project/harmony-sovereign/",
   pythonPackage: "harmony-sovereign",
   rustCrate: "harmony-node",
-  licensingEmail: "kot123@mailfence.com",
-  securityEmail: "kot123@mailfence.com",
+  licensingEmail: "sales@harmonysovereign.com",
+  securityEmail: "security@harmonysovereign.com",
 } as const;
 
 export const TOP_LEVEL_ROUTES: TopLevelRoute[] = [
