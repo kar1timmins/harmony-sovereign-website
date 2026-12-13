@@ -7,6 +7,8 @@
 		enterprise: string;
 	}
 
+	let showLicensingEmail = false;
+
 	const rows: EditionRow[] = [
 		{
 			capability: 'License & scope',
@@ -61,9 +63,9 @@
 				<a href={SITE_CONFIG.commercialUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
 					Read COMMERCIAL.md ↗
 				</a>
-				<a href="mailto:{SITE_CONFIG.licensingEmail}" class="btn-primary">
-					Contact Commercial Licensing
-				</a>
+				<button type="button" class="btn-primary" on:click={() => (showLicensingEmail = true)}>
+					{showLicensingEmail ? SITE_CONFIG.licensingEmail : 'Contact Commercial Licensing'}
+				</button>
 			</div>
 		</div>
 
