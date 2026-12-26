@@ -128,8 +128,8 @@ test('generated llms.txt and llms-full.txt use pinned release URLs and verified 
 	);
 });
 
-test('HARMONY_RELEASE_VERSION defaults to v0.1.0 and respects env override across llms outputs', () => {
-	assert.equal(HARMONY_RELEASE_VERSION, 'v0.1.0');
+test('HARMONY_RELEASE_VERSION defaults to v0.1.2 and respects env override across llms outputs', () => {
+	assert.equal(HARMONY_RELEASE_VERSION, 'v0.1.2');
 	const overridden = execFileSync(
 		process.execPath,
 		[
@@ -151,8 +151,8 @@ test('HARMONY_RELEASE_VERSION defaults to v0.1.0 and respects env override acros
 	);
 	assert.ok(parsed.llms.includes('Direct Binary Downloads (v0.9.0)'));
 	assert.ok(parsed.llms.includes('/releases/download/v0.9.0/SHA256SUMS.txt'));
-	assert.ok(!parsed.llms.includes('v0.1.0'));
+	assert.ok(!parsed.llms.includes('v0.1.2'));
 	assert.ok(parsed.llmsFull.includes('Direct Release Binaries (`v0.9.0`)'));
 	assert.ok(parsed.llmsFull.includes('/releases/download/v0.9.0/SHA256SUMS.txt'));
-	assert.ok(!parsed.llmsFull.includes('v0.1.0'));
+	assert.ok(!parsed.llmsFull.includes('v0.1.2'));
 });

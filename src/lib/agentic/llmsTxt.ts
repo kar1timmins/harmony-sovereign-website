@@ -252,8 +252,9 @@ Shared flags (\`--hf-model\`, \`--candle-model\`, \`--tokenizer-path\`, \`--list
 cp .env.example .env && docker compose up -d --build
 curl http://127.0.0.1:8000/v1/models
 
-# Kubernetes deployment
-kubectl create secret generic harmony-cluster --from-literal=cluster-secret="$(openssl rand -hex 32)"
+# Kubernetes deployment (persistent API key + gateway HTTPS TLS)
+kubectl create secret generic harmony-cluster --from-literal=cluster-secret="$(openssl rand -hex 32)" --from-literal=api-key="$(openssl rand -hex 32)"
+kubectl create secret tls harmony-gateway-tls --cert=/path/to/tls.crt --key=/path/to/tls.key
 kubectl apply -k deploy/k8s/
 kubectl port-forward svc/harmony-gateway 8000:80
 \`\`\`

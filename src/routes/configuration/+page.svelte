@@ -88,7 +88,7 @@
 		<div class="code-wrap">
 			<CodeCopyBlock
 				label="Docker Compose & Kubernetes Deployment"
-				code={'# Multi-container local cluster stack (MockBackend out of the box)\ncp .env.example .env && docker compose up -d --build\n\n# Kubernetes StatefulSet + Headless UDP Seed\nkubectl create secret generic harmony-cluster --from-literal=cluster-secret="$(openssl rand -hex 32)"\nkubectl apply -k deploy/k8s/'}
+				code={'# Multi-container local cluster stack (MockBackend out of the box)\ncp .env.example .env && docker compose up -d --build\n\n# Kubernetes StatefulSet + Headless UDP Seed + HTTPS Gateway\nkubectl create secret generic harmony-cluster --from-literal=cluster-secret="$(openssl rand -hex 32)" --from-literal=api-key="$(openssl rand -hex 32)"\nkubectl create secret tls harmony-gateway-tls --cert=/path/to/tls.crt --key=/path/to/tls.key\nkubectl apply -k deploy/k8s/'}
 			/>
 		</div>
 	</section>

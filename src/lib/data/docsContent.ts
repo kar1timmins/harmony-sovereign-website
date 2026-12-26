@@ -151,15 +151,15 @@ export const DOC_PAGES: DocPage[] = [
 			'Deploy a Harmony Gateway Deployment, StatefulSet Workers, headless DNS seed service, cluster secrets, and local WSL2 hostPath mounts.',
 		sections: [
 			{
-				heading: '1. Core manifests & DNS service discovery',
+				heading: '1. Core manifests, HTTPS gateway TLS & persistent API key',
 				paragraphs: [
-					'The deploy/k8s/ directory provides a Gateway Deployment (deploy/k8s/gateway-deployment.yaml), a Worker StatefulSet (deploy/k8s/worker-statefulset.yaml) using --layers auto (or deterministic hostname slicing 0-14 / 14-28), and a headless UDP service for --dns-seed harmony-headless.default.svc.cluster.local:7777.',
-					'Store the shared admission secret in a Kubernetes Secret (harmony-cluster with key cluster-secret) mounted at /var/run/secrets/harmony/cluster-secret.'
+					'The deploy/k8s/ directory provides a Gateway Deployment (deploy/k8s/gateway-deployment.yaml), a Worker StatefulSet (deploy/k8s/worker-statefulset.yaml) pinned to --hf-revision 2e1fd397ee46e1388853d2af2c993145b0f1098a for Qwen/Qwen2.5-Coder-1.5B-Instruct, and a headless UDP service for --dns-seed harmony-headless.default.svc.cluster.local:7777.',
+					'Store both the QUIC admission secret (cluster-secret) and persistent HTTP Bearer token (api-key, optional: false) in the harmony-cluster Secret so restarts preserve your saved browser localStorage token without --rotate-token. Mount the required harmony-gateway-tls Secret at /var/run/secrets/harmony-tls (--http-tls-cert / --http-tls-key) with scheme: HTTPS on /healthz and /readyz probes.'
 				],
 				code: {
-					label: 'Create Secret & Apply Kustomize',
+					label: 'Create Secrets & Apply Kustomize',
 					snippet:
-						'kubectl create secret generic harmony-cluster \\\n  --from-literal=cluster-secret="$(openssl rand -hex 32)"\n\nkubectl apply -k deploy/k8s/'
+						'kubectl create secret generic harmony-cluster \\\n  --from-literal=cluster-secret="$(openssl rand -hex 32)" \\\n  --from-literal=api-key="$(openssl rand -hex 32)"\n\nkubectl create secret tls harmony-gateway-tls \\\n  --cert=/path/to/tls.crt --key=/path/to/tls.key\n\nkubectl apply -k deploy/k8s/\n\n# Retrieve persisted API key\nkubectl get secret harmony-cluster -o jsonpath=\'{.data.api-key}\' | base64 -d'
 				}
 			},
 			{
@@ -183,6 +183,18 @@ export const DOC_PAGES: DocPage[] = [
 					label: 'Apply Optional UDP Sysctl DaemonSet',
 					snippet:
 						'kubectl apply -f deploy/k8s-local/host-network-sysctl-daemonset.example.yaml'
+				}
+			},
+			{
+				heading: '4. Verified 3-node mixed CPU + dual-GPU layout & scale-to-zero',
+				paragraphs: [
+					'Layer ranges use half-open [start, end) semantics: e.g., 0..8 on CPU (OptiPlex harmony-worker-0), 8..20 on Windows GTX 1660, and 20..28 on Windows GTX 1070 for 28-layer Qwen/Qwen2.5-Coder-1.5B-Instruct (pinned to --hf-revision 2e1fd397ee46e1388853d2af2c993145b0f1098a). Leaving an off-by-one gap (such as 20..28 + 21..28) leaves layer 20 uncovered and keeps /readyz at 503 warming_up; harmony-gateway does not host compute layers by default.',
+					'Verified reference run (environment-specific): 3-stage pipeline [0..8 CPU + 8..20 GTX 1660 + 20..28 GTX 1070], fp16 wire dtype, native HTTPS + Bearer auth enabled, achieving ~4.83 tok/s (3,519 ms total / 1,257 ms TTFT). Results vary by hardware, network MTU, and quantization.'
+				],
+				code: {
+					label: 'Scale Cluster to Zero When Idle',
+					snippet:
+						'kubectl scale deploy/harmony-gateway --replicas=0\nkubectl scale statefulset/harmony-worker --replicas=0'
 				}
 			}
 		]

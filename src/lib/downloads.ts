@@ -5,9 +5,9 @@ const rawReleaseVersion =
 		? import.meta.env.VITE_HARMONY_RELEASE_VERSION
 		: undefined) ||
 	process.env.HARMONY_RELEASE_VERSION ||
-	'v0.1.0';
+	'v0.1.2';
 
-export const HARMONY_RELEASE_VERSION: string = rawReleaseVersion.trim() || 'v0.1.0';
+export const HARMONY_RELEASE_VERSION: string = rawReleaseVersion.trim() || 'v0.1.2';
 export const HARMONY_REPO_BASE = 'https://github.com/harmony-sovereign/harmony';
 export const HARMONY_RELEASES_LATEST_URL = `${HARMONY_REPO_BASE}/releases/latest`;
 export const HARMONY_RELEASE_TAG_URL = `${HARMONY_REPO_BASE}/releases/tag/${HARMONY_RELEASE_VERSION}`;

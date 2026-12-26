@@ -35,7 +35,7 @@ export const SITE_CONFIG = {
   url: "https://harmonysovereign.com/",
   repoUrl: "https://github.com/harmony-sovereign/harmony",
   releasesUrl: "https://github.com/harmony-sovereign/harmony/releases/latest",
-  releaseVersion: "v0.1.0",
+  releaseVersion: "v0.1.2",
   licenseAgplUrl:
     "https://github.com/harmony-sovereign/harmony/blob/main/LICENSE-AGPL",
   commercialUrl:
