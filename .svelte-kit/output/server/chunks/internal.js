@@ -103,7 +103,7 @@ const options = {
     app: ({ head, body, assets, nonce, env }) => '<!doctype html>\n<html lang="en">\n	<head>\n		<meta charset="utf-8" />\n		<meta name="viewport" content="width=device-width, initial-scale=1" />\n		<link rel="icon" href="' + assets + '/favicon.ico" sizes="any" />\n		<link rel="icon" href="' + assets + '/favicon-32x32.png" sizes="32x32" type="image/png" />\n		<link rel="apple-touch-icon" sizes="180x180" href="' + assets + '/apple-touch-icon.png" />\n		<link rel="manifest" href="' + assets + '/site.webmanifest" />\n		<link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Documentation Index" />\n		<meta name="theme-color" content="#F7F6F2" />\n		<meta name="referrer" content="strict-origin-when-cross-origin" />\n		' + head + '\n	</head>\n	<body>\n		<div style="display: contents">' + body + "</div>\n	</body>\n</html>\n",
     error
   },
-  version_hash: "1yk6lo7"
+  version_hash: "1b9ukns"
 };
 async function get_hooks() {
   let handle;

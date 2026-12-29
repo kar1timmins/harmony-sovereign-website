@@ -80,7 +80,9 @@
 				['--preset balanced', '50% free RAM, 85% usable VRAM (default CLI scanner preset after 2048 MB OS & 350 MB display reserves)'],
 				['--preset dedicated', '80% free RAM, 100% usable VRAM (dedicated homelab nodes & mini-PCs; wizard Maximum uses 75% / 90%)'],
 				['--contribute-ram-gb / --contribute-vram-gb', 'Explicitly cap pledged system RAM or discrete GPU VRAM (GB) for a node'],
-				['--wire-dtype f16 | int8', 'f16 saves 50% activation wire bandwidth (default); int8 saves ~75% over WAN'],
+				['--wire-quant fp16 | aswt-int8 | auto', 'Activation wire quantization policy (aswt-int8 cuts WAN/cross-host activation bandwidth by ~50–75%)'],
+				['--offload-mode / --spillover-policy', 'Phase-aware CPU/GPU offload (--offload-mode auto) and hot-path placement (--spillover-policy gpu-preferred)'],
+				['--moe-split-mode / --moe-cpu-repack / --moe-expert-replicas', 'MoE partitioning (auto), CPU cache-line repacking (auto), and hot-expert replica slots (default 2)'],
 				['--cluster-secret / --allowed-peers-file', 'Restricts QUIC mesh admission to authorized PeerId SHA-256 digests'],
 				['~/.harmony/config.toml & node-profile.json', 'Stores saved CLI wizard role, model source, layer span, and restricted node credentials']
 			]}

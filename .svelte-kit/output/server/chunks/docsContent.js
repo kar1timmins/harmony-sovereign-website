@@ -63,13 +63,14 @@ const DOC_PAGES = [
         }
       },
       {
-        heading: "5. Pure-Rust builds & optional GPU kernels",
+        heading: "5. Pure-Rust builds, local GGUF/MoE & optional GPU kernels",
         paragraphs: [
-          "The default pure-Rust CandleSliceBackend requires no C++, cmake, or libclang. Optional Cargo features enable Apple Metal or NVIDIA CUDA kernels, and cargo install --path crates/node-daemon installs harmony globally on your PATH."
+          "The default pure-Rust CandleSliceBackend requires no C++, cmake, or libclang. Optional Cargo features enable Apple Metal or NVIDIA CUDA kernels, and cargo install --path crates/node-daemon installs harmony globally on your PATH.",
+          "To run local GGUF models—including MoE checkpoints such as Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf—place tokenizer.json and config.json in the same directory as the .gguf file and pass --candle-model <path-to-gguf>. CandleSliceBackend uses a device-aware MoeLayer::expert_cache (preventing Q4_K_M tensor math: Invalid storage errors), clamps non-CUDA layers to CPU-only, and reports structured layer/op/device error context."
         ],
         code: {
-          label: "Cargo Feature Builds & Optional PATH Install",
-          snippet: "cargo build --release                                  # Pure-Rust CPU + QUIC + RAG\ncargo build --release --features node-daemon/metal      # Apple Silicon GPU\ncargo build --release --features node-daemon/cuda       # NVIDIA CUDA kernels\ncargo install --path crates/node-daemon                # Optional global `harmony` on PATH"
+          label: "Local GGUF MoE & Cargo Feature Builds",
+          snippet: "# Local GGUF MoE with offload, repack, and ASWT INT8 wire quantization\n./harmony --candle-model /var/lib/harmony-models/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf \\\n  --offload-mode auto --moe-split-mode auto --moe-cpu-repack auto --moe-expert-replicas 2 \\\n  --wire-quant aswt-int8 --spillover-policy gpu-preferred --no-lan-discovery \\\n  --layers auto serve --http-listen-addr 127.0.0.1:8787\n\ncargo build --release                                  # Pure-Rust CPU + QUIC + RAG\ncargo build --release --features node-daemon/metal      # Apple Silicon GPU\ncargo build --release --features node-daemon/cuda       # NVIDIA CUDA kernels\ncargo install --path crates/node-daemon                # Optional global `harmony` on PATH"
         }
       }
     ]
@@ -162,14 +163,26 @@ kubectl get secret harmony-cluster -o jsonpath='{.data.api-key}' | base64 -d`
         }
       },
       {
-        heading: "4. Verified 3-node mixed CPU + dual-GPU layout & scale-to-zero",
+        heading: "4. Hybrid K3s + Windows Multi-GPU workflow & known limitations",
         paragraphs: [
-          "Layer ranges use half-open [start, end) semantics: e.g., 0..8 on CPU (OptiPlex harmony-worker-0), 8..20 on Windows GTX 1660, and 20..28 on Windows GTX 1070 for 28-layer Qwen/Qwen2.5-Coder-1.5B-Instruct (pinned to --hf-revision 2e1fd397ee46e1388853d2af2c993145b0f1098a). Leaving an off-by-one gap (such as 20..28 + 21..28) leaves layer 20 uncovered and keeps /readyz at 503 warming_up; harmony-gateway does not host compute layers by default.",
-          "Verified reference run (environment-specific): 3-stage pipeline [0..8 CPU + 8..20 GTX 1660 + 20..28 GTX 1070], fp16 wire dtype, native HTTPS + Bearer auth enabled, achieving ~4.83 tok/s (3,519 ms total / 1,257 ms TTFT). Results vary by hardware, network MTU, and quantization."
+          "K3s Gateway (harmony-gateway) serves the QUIC mesh (:7777) and HTTPS/HTTP API & dashboard (:8787, /readyz, /v1/swarm/status, /v1/models, /v1/chat/completions), loading local GGUF weights from its PVC. K3s CPU Worker (harmony-worker) mounts /var/lib/harmony-models read-only with a unique mountPath (remove any conflicting /models mount before patching) and acts as a CPU worker or Standby peer when GPUs cover all layers.",
+          "Windows Multi-GPU workers run one harmony.exe process per GPU using distinct --listen-addr ports (7777, 7778), separate --data-dir paths, --gpu-index 0 / --gpu-index 1, --no-lan-discovery, and MoE/offload flags (--offload-mode auto --moe-split-mode auto --moe-cpu-repack auto --moe-expert-replicas 2 --wire-quant aswt-int8 --spillover-policy gpu-preferred).",
+          "Startup order with --rebalance-on-join=false: (1) Start/restart harmony-gateway (with harmony-worker scaled to 0 if you want GPUs to lead); (2) start the Windows GPU workers and wait for connected to bootstrap peer; (3) scale harmony-worker to 1 once GPU workers are connected so plan_epoch=1 converges cleanly with overlaps=0, gaps=0.",
+          "Known limitations: On multi-GPU hosts, automatic VRAM pledging currently sums free VRAM across detected GPUs even when targeting a single --gpu-index (tune balance with manual --layers ranges or --contribute-vram-gb if needed). Peers that initially join as Standby under --rebalance-on-join=false may need a restart to pick up a later plan_epoch assignment after a coordinator replan."
         ],
         code: {
-          label: "Scale Cluster to Zero When Idle",
-          snippet: "kubectl scale deploy/harmony-gateway --replicas=0\nkubectl scale statefulset/harmony-worker --replicas=0"
+          label: "Verify Hybrid Cluster & Scale-to-Zero",
+          snippet: `# Confirm converged Cluster Plan Table & verify gateway endpoints
+kubectl logs deploy/harmony-gateway | grep -A 8 "Cluster Plan Table"
+curl -kfsS https://127.0.0.1:8787/readyz
+curl -kfsS -H "Authorization: Bearer <API_KEY>" https://127.0.0.1:8787/v1/swarm/status
+curl -kfsS -H "Authorization: Bearer <API_KEY>" -H "Content-Type: application/json" \\
+  https://127.0.0.1:8787/v1/chat/completions \\
+  -d '{"model":"swarm-auto","max_tokens":32,"messages":[{"role":"user","content":"ping"}]}'
+
+# Scale cluster to zero when idle
+kubectl scale deploy/harmony-gateway --replicas=0
+kubectl scale statefulset/harmony-worker --replicas=0`
         }
       }
     ]
